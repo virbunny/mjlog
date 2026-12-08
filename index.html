@@ -10,9 +10,9 @@
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
-<link rel="stylesheet" href="chatgpt-paste.css?v=0.6.1" />
-<link rel="stylesheet" href="nutrition-full.css?v=0.6.1" />
-<title>猛健錄 V0.6.1</title>
+<link rel="stylesheet" href="chatgpt-paste.css?v=0.6.2" />
+<link rel="stylesheet" href="nutrition-full.css?v=0.6.2" />
+<title>猛健錄 V0.6.2</title>
 <style>
 :root{--bg:#f7fbff;--card:#fff;--ink:#203040;--muted:#718096;--blue:#bfe8ff;--blue2:#e8f6ff;--pink:#ffd7e5;--green:#dff5de;--yellow:#fff1b8;--line:#dbe8f0;--accent:#4d9fd1;--danger:#d95f76}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eef9ff,#fff8fb);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;color:var(--ink)}
@@ -53,7 +53,7 @@
 </head>
 <body>
 <div class="app">
-  <div class="top"><div><div class="title">🐰 猛健錄</div><div class="ver">V0.6.1｜PWA 正式版・Local-first</div></div><span class="pill" id="todayPill"></span></div>
+  <div class="top"><div><div class="title">🐰 猛健錄</div><div class="ver">V0.6.2｜PWA 正式版・Local-first</div></div><span class="pill" id="todayPill"></span></div>
   <div class="system-strip update" id="updateStrip" hidden><div class="system-copy"><b>猛健錄有新版程式</b><br>資料仍留在本機；重新載入只更新程式，不會清空紀錄。</div><div class="system-actions"><button class="smallbtn actual" id="applyUpdate">重新載入更新</button></div></div>
   <div class="system-strip backup" id="backupStrip" hidden><div class="system-copy" id="backupStripText"><b>建議做一次完整備份</b></div><div class="system-actions"><button class="smallbtn" id="backupNow">立即匯出</button></div></div>
 
@@ -137,13 +137,13 @@
       <div class="card"><div class="label">累積購藥</div><div class="value">$<span id="totalPurchased">0</span></div><div class="hint">所有購入批次總價</div></div>
       <div class="card"><div class="label">已施打成本</div><div class="value">$<span id="totalUsedCost">0</span></div><div class="hint">只計有成功扣庫存的注射</div></div>
     </div>
-    <div class="section-title">新增購入批次</div>
-    <div class="form">
+    <div class="section-title" id="stockFormTitle">新增購入批次</div>
+    <div class="form" id="stockForm">
       <div class="row"><div class="field"><label>購入日期</label><input id="stockDate" type="date"></div><div class="field"><label>劑量規格</label><select id="stockDose"><option>2.5 mg</option><option>5 mg</option><option>7.5 mg</option><option>10 mg</option><option>12.5 mg</option><option>15 mg</option></select></div></div>
       <div class="row"><div class="field"><label>購入劑數</label><input id="stockQty" type="number" min="1" step="1" value="4"></div><div class="field"><label>這批總價 NT$</label><input id="stockCost" type="number" min="0" step="1" placeholder="例如 12000"></div></div>
       <div class="row"><div class="field"><label>來源／診所</label><input id="stockSource" placeholder="可留白"></div><div class="field"><label>效期</label><input id="stockExpiry" type="date"></div></div>
-      <button class="btn" id="addStock">＋ 加入庫存</button>
-      <div class="hint">新增注射紀錄時，只會扣除「購入日不晚於注射日」且劑量相同的庫存，依 FIFO 使用。若之後才補登較早購入的庫存，系統會自動回溯配對尚未扣庫存的歷史注射。</div>
+      <div class="actions"><button class="btn" id="addStock">＋ 加入庫存</button><button class="btn secondary" id="cancelStockEdit" type="button" style="display:none">取消修改</button></div>
+      <div class="hint">新增、修改或刪除批次後，會依購入日期＋劑量重新做 FIFO 配對並重算已施打成本。注射紀錄本身不會被刪除。</div>
     </div>
     <div class="section-title">庫存批次</div><div class="list" id="stockList"></div>
   </section>
@@ -322,10 +322,10 @@
 </div>
 
 <div class="footer"><div class="footer-inner"><button class="btn secondary" id="installBtn" style="display:none">安裝猛健錄</button><button class="btn" id="quickFood">記飲食</button><button class="btn secondary" id="quickShot">記一針</button></div></div>
-<script src="nutrition-full.js?v=0.6.1"></script>
-<script src="supplements.js?v=0.6.1"></script>
+<script src="nutrition-full.js?v=0.6.2"></script>
+<script src="supplements.js?v=0.6.2"></script>
 <script>
-const APP_VERSION='0.6.1';
+const APP_VERSION='0.6.2';
 const KEY='mengjianlu_v030';
 const PREV_KEYS=['mengjianlu_v024','mengjianlu_v023','mengjianlu_v022','mengjianlu_v021','mengjianlu_v020','mengjianlu_v016','mengjianlu_v015','mengjianlu_v014','mengjianlu_v013','mengjianlu_v012','mengjianlu_v011'];
 const LEGACY_KEY='mj_helper_v010';
@@ -518,10 +518,17 @@ function money(n){return Math.round(Number(n)||0).toLocaleString('zh-TW')}
 function unitCost(lot){return Number(lot.qty)>0?Number(lot.totalCost||0)/Number(lot.qty):0}
 function makeId(){return 'lot_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)}
 function eligibleInventoryLots(dose,shotDate){return db.inventory.filter(x=>x.dose===dose&&Number(x.remaining)>0&&(!shotDate||!x.date||x.date<=shotDate)).sort((a,b)=>((a.date||'').localeCompare(b.date||''))||String(a.id||'').localeCompare(String(b.id||'')))}
-function deductInventory(dose,shotDate){const lots=eligibleInventoryLots(dose,shotDate);if(!lots.length)return null;const lot=lots[0];lot.remaining=Number(lot.remaining)-1;return {lotId:lot.id,cost:unitCost(lot)} }
+function deductInventory(dose,shotDate){const lots=eligibleInventoryLots(dose,shotDate);if(!lots.length)return null;const lot=lots[0];lot.remaining=Number(lot.remaining)-1;return {lotId:lot.id,cost:unitCost(lot)}}
 function restoreShotInventory(shot){if(!shot?.inventoryLotId)return false;const lot=db.inventory.find(x=>x.id===shot.inventoryLotId);if(!lot)return false;lot.remaining=Math.min(Number(lot.qty||0),Number(lot.remaining||0)+1);return true}
 function reconcileUnlinkedShots(){let matched=0;const shots=[...db.shots].filter(s=>!s.inventoryLotId).sort((a,b)=>(String(a.date||'')+String(a.time||'')).localeCompare(String(b.date||'')+String(b.time||'')));for(const shot of shots){const used=deductInventory(shot.dose,shot.date);if(!used)continue;shot.inventoryLotId=used.lotId;shot.cost=used.cost;matched++}return matched}
 function repairInventoryAssignments(){let repaired=0;for(const shot of db.shots){if(!shot.inventoryLotId)continue;const lot=db.inventory.find(x=>x.id===shot.inventoryLotId);const invalid=!lot||lot.dose!==shot.dose||(lot.date&&shot.date&&lot.date>shot.date);if(!invalid)continue;if(lot)lot.remaining=Math.min(Number(lot.qty||0),Number(lot.remaining||0)+1);shot.inventoryLotId=null;shot.cost=0;repaired++}const matched=reconcileUnlinkedShots();return {repaired,matched,changed:repaired>0||matched>0}}
+function rebuildInventoryAssignments(){for(const lot of db.inventory){lot.qty=Math.max(0,Number(lot.qty||0));lot.remaining=lot.qty}for(const shot of db.shots){shot.inventoryLotId=null;shot.cost=0}let matched=0,unmatched=0;const shots=[...db.shots].sort((a,b)=>(String(a.date||'')+String(a.time||'')).localeCompare(String(b.date||'')+String(b.time||'')));for(const shot of shots){const used=deductInventory(shot.dose,shot.date);if(used){shot.inventoryLotId=used.lotId;shot.cost=used.cost;matched++}else unmatched++}return {matched,unmatched}}
+function stockUsageCount(id){return db.shots.filter(s=>s.inventoryLotId===id).length}
+let editStockId=null;
+function clearStockForm(){editStockId=null;stockFormTitle.textContent='新增購入批次';addStock.textContent='＋ 加入庫存';cancelStockEdit.style.display='none';stockDate.value=ymd();stockDose.value='2.5 mg';stockQty.value='4';stockCost.value='';stockSource.value='';stockExpiry.value=''}
+function openStockEdit(id){const lot=db.inventory.find(x=>x.id===id);if(!lot)return;editStockId=id;stockFormTitle.textContent='修改購入批次';addStock.textContent='儲存修改';cancelStockEdit.style.display='inline-block';stockDate.value=lot.date||'';stockDose.value=lot.dose||'2.5 mg';stockQty.value=String(Number(lot.qty||0));stockCost.value=String(Number(lot.totalCost||0));stockSource.value=lot.source||'';stockExpiry.value=lot.expiry||'';stockForm.scrollIntoView({behavior:'smooth',block:'start'});stockDate.focus()}
+function saveStockRecord(){const qty=Number(stockQty.value),cost=Number(stockCost.value);if(!stockDate.value||!Number.isInteger(qty)||qty<1||!Number.isFinite(cost)||cost<0||stockCost.value==='')return alert('請輸入有效的購入日期、整數劑數與總價');const editing=!!editStockId;const data={date:stockDate.value,dose:stockDose.value,qty,totalCost:cost,source:stockSource.value.trim(),expiry:stockExpiry.value||''};if(editing){const lot=db.inventory.find(x=>x.id===editStockId);if(!lot)return clearStockForm();Object.assign(lot,data)}else db.inventory.push({id:makeId(),remaining:qty,...data});const result=rebuildInventoryAssignments();save();const action=editing?'庫存批次已修改':'庫存已加入';clearStockForm();if(result.unmatched>0)alert(action+'，已重新計算 FIFO。另有 '+result.unmatched+' 筆注射找不到符合日期＋劑量的庫存，因此沒有計入庫存成本。')}
+function deleteStockRecord(id){const lot=db.inventory.find(x=>x.id===id);if(!lot)return;const used=stockUsageCount(id);let msg='確定刪除 '+fmtDate(lot.date)+'・'+lot.dose+' 這個購入批次？\n購入 '+Number(lot.qty)+' 劑，總價 $'+money(lot.totalCost)+'。';if(used)msg+='\n目前有 '+used+' 筆注射連結到這批；刪除後會自動重新配對其他庫存。';msg+='\n注射紀錄本身不會刪除。';if(!confirm(msg))return;db.inventory=db.inventory.filter(x=>x.id!==id);if(editStockId===id)clearStockForm();const result=rebuildInventoryAssignments();save();if(result.unmatched>0)alert('批次已刪除並重新計算 FIFO。另有 '+result.unmatched+' 筆注射找不到符合庫存，因此沒有計入庫存成本。')}
 let editShotId=null;
 function openShotEdit(id){const shot=db.shots.find(x=>x.id===id);if(!shot)return;editShotId=id;editShotDate.value=shot.date||ymd();editShotTime.value=shot.time||'';editShotDose.value=shot.dose||'2.5 mg';editShotSite.value=shot.site||'腹部';editShotNote.value=shot.note||'';editShotStockHint.textContent=shot.inventoryLotId?`目前這一針已連結庫存，成本 $${money(shot.cost||0)}。改變日期或劑量時會重新檢查庫存。`:'這一針目前沒有連結庫存；改變日期或劑量時會嘗試配對符合日期的庫存。';shotEditToast.classList.add('show');shotEditBackdrop.classList.add('show')}
 function closeShotEditor(){shotEditToast.classList.remove('show');shotEditBackdrop.classList.remove('show');editShotId=null}
@@ -614,7 +621,7 @@ function render(){
   const remaining=db.inventory.reduce((s,x)=>s+Number(x.remaining||0),0);const value=db.inventory.reduce((s,x)=>s+Number(x.remaining||0)*unitCost(x),0);const purchased=db.inventory.reduce((s,x)=>s+Number(x.totalCost||0),0);const used=db.shots.reduce((s,x)=>s+Number(x.cost||0),0);
   stockRemaining.textContent=remaining;stockValue.textContent=money(value);totalPurchased.textContent=money(purchased);totalUsedCost.textContent=money(used);
   const currentDose=ls?.dose;const currentCount=currentDose?db.inventory.filter(x=>x.dose===currentDose).reduce((s,x)=>s+Number(x.remaining||0),0):0;stockCurrentDose.textContent=currentDose?`${currentDose} 還有 ${currentCount} 劑`:'尚無目前劑量';
-  stockList.innerHTML=db.inventory.length?[...db.inventory].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<div class="item"><div class="item-top"><div class="item-title">${fmtDate(x.date)}・${esc(x.dose)}</div><span class="badge">剩 ${Number(x.remaining)}/${Number(x.qty)} 劑</span></div><div class="item-meta">單劑 $${money(unitCost(x))}｜總價 $${money(x.totalCost)}${x.source?'｜'+esc(x.source):''}${x.expiry?'｜效期 '+fmtDate(x.expiry):''}</div></div>`).join(''):'<div class="empty">還沒有藥物庫存</div>';
+  stockList.innerHTML=db.inventory.length?[...db.inventory].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>'<div class="item"><div class="item-top"><div class="item-title">'+fmtDate(x.date)+'・'+esc(x.dose)+'</div><span class="badge">剩 '+Number(x.remaining)+'/'+Number(x.qty)+' 劑</span></div><div class="item-meta">已用 '+Math.max(0,Number(x.qty)-Number(x.remaining))+' 劑｜單劑 $'+money(unitCost(x))+'｜總價 $'+money(x.totalCost)+(x.source?'｜'+esc(x.source):'')+(x.expiry?'｜效期 '+fmtDate(x.expiry):'')+'</div><div class="shot-actions"><button class="smallbtn" data-stock-edit="'+esc(x.id)+'">編輯</button><button class="smallbtn delete-shot" data-stock-delete="'+esc(x.id)+'">刪除</button></div></div>').join(''):'<div class="empty">還沒有藥物庫存</div>';
   reminderDays.value=String(db.reminder.daysBefore??0);reminderTime.value=db.reminder.time||'09:00';const ns2=getNext();const rt=reminderTarget();reminderStatus.textContent=db.reminder.enabled?'已開啟':'未開啟';reminderNext.textContent=ns2?(db.reminder.enabled?`預計 ${fmtDate(rt)} ${db.reminder.time} 提醒；下一針 ${fmtDate(ns2)}`:`下一針 ${fmtDate(ns2)}`):'尚未設定下一針';
   startWeight.value=sw;goalWeight.value=gw;targetKcal.value=db.settings.nutritionTargets.kcal;targetProtein.value=db.settings.nutritionTargets.protein;targetFiber.value=db.settings.nutritionTargets.fiber;targetCalcium.value=db.settings.nutritionTargets.calcium;targetIron.value=db.settings.nutritionTargets.iron;targetZinc.value=db.settings.nutritionTargets.zinc;targetSodiumWarn.value=db.settings.nutritionTargets.sodiumWarn??1500;targetSodium.value=db.settings.nutritionTargets.sodium??2000;travelOriginal.value=getBaseNext()||'';previewDelay();renderMenu();renderCycleWeek();renderSupplements();renderTodayDashboard();
   const realShots=db.shots.length>0;liveStrip.classList.toggle('active',realShots);if(realShots){const ld=cycleDay(today);liveCopy.textContent='正式療程進行中';liveModeText.textContent=ld!==null?`今天是 Day ${ld}｜最近一針 ${fmtDate(ls.date)}・${ls.dose}`:`最近一針 ${fmtDate(ls.date)}・${ls.dose}`;}else{liveCopy.textContent='正式療程尚未啟動';liveModeText.textContent='記下第一針後，猛健錄會自動開始 Day 0～6 追蹤。'}activateLive.textContent=realShots?'記下一針':'記第一針';goDaily.style.display=realShots?'inline-block':'none';
@@ -640,7 +647,7 @@ function activateTabPanel(name){
 }
 document.getElementById('openMenu').addEventListener('click',()=>{menuDate.value=ymd();activateTabPanel('menu');render();document.getElementById('menu').scrollIntoView({behavior:'smooth',block:'start'})});
 delayDays.oninput=previewDelay;applyDelay.onclick=()=>{const base=getBaseNext();if(!base)return alert('請先新增一筆注射紀錄');const n=Number(delayDays.value||0);if(n<1||n>14)return alert('請輸入 1～14 天');db.travelDelay={original:base,newDate:addDays(base,n),days:n};db.reminder.lastNotifiedKey=null;save()};clearDelay.onclick=()=>{db.travelDelay=null;db.reminder.lastNotifiedKey=null;save()};
-addStock.onclick=()=>{const qty=Number(stockQty.value),cost=Number(stockCost.value);if(!stockDate.value||qty<1||cost<0||stockCost.value==='')return alert('請輸入購入日期、劑數與總價');db.inventory.push({id:makeId(),date:stockDate.value,dose:stockDose.value,qty,remaining:qty,totalCost:cost,source:stockSource.value.trim(),expiry:stockExpiry.value||''});const matched=reconcileUnlinkedShots();save();stockSource.value='';stockCost.value='';if(matched>0)alert(`庫存已加入，並依購入日期＋劑量回溯補扣 ${matched} 筆尚未連結庫存的歷史注射。`)};
+addStock.onclick=saveStockRecord;cancelStockEdit.onclick=clearStockForm;stockList.onclick=e=>{const eb=e.target.closest('[data-stock-edit]');if(eb)return openStockEdit(eb.dataset.stockEdit);const dbtn=e.target.closest('[data-stock-delete]');if(dbtn)return deleteStockRecord(dbtn.dataset.stockDelete)};
 reminderDays.onchange=()=>{db.reminder.daysBefore=Number(reminderDays.value);db.reminder.lastNotifiedKey=null;save()};reminderTime.onchange=()=>{db.reminder.time=reminderTime.value||'09:00';db.reminder.lastNotifiedKey=null;save()};
 enableReminder.onclick=async()=>{if(!('Notification'in window))return alert('這個瀏覽器不支援系統通知。');const p=await Notification.requestPermission();if(p!=='granted')return alert('通知權限沒有開啟。請到瀏覽器／手機設定允許「猛健錄」通知。');db.reminder.enabled=true;db.reminder.daysBefore=Number(reminderDays.value);db.reminder.time=reminderTime.value||'09:00';db.reminder.lastNotifiedKey=null;save();await checkReminder()};
 disableReminder.onclick=()=>{db.reminder.enabled=false;db.reminder.lastNotifiedKey=null;save()};
@@ -685,6 +692,6 @@ async function registerPwa(){if(!('serviceWorker'in navigator)||location.protoco
 registerPwa();
 const t=ymd();todayPill.textContent=t;shotDate.value=t;weightDate.value=t;dailyDate.value=t;stockDate.value=t;menuDate.value=t;supplementDate.value=t;initSupplementsUI();const stockRepair=repairInventoryAssignments();if(stockRepair.changed)persistDb();render();updateStorageModeHint();updatePwaStatus();updateBackupStatus();refreshUndoMealsPatchButton();setTimeout(()=>checkReminder(),1200);setInterval(()=>checkReminder(),60000);
 </script>
-<script src="chatgpt-paste.js?v=0.6.1"></script>
+<script src="chatgpt-paste.js?v=0.6.2"></script>
 <script>if(window.CHATGPT_PASTE_APP_VERSION!==APP_VERSION||window.NUTRITION_FULL_VERSION!==APP_VERSION||window.SUPPLEMENTS_MODULE_VERSION!==APP_VERSION){console.error("模組版本不一致",window.CHATGPT_PASTE_APP_VERSION,window.NUTRITION_FULL_VERSION,window.SUPPLEMENTS_MODULE_VERSION,APP_VERSION);const b=document.getElementById("openChatgptPaste");if(b){b.disabled=true;b.title="模組版本不一致，請重新整理更新";}setTimeout(()=>alert("猛健錄偵測到程式模組版本不一致。請重新整理頁面後再操作；這次不會寫入任何資料。"),0)}</script>
 </body></html>

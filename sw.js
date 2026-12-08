@@ -1,4 +1,4 @@
-const CACHE_NAME='mengjianlu-pwa-v061';
+const CACHE_NAME='mengjianlu-pwa-v062';
 const PRECACHE=[
   './',
   './index.html',
@@ -7,11 +7,11 @@ const PRECACHE=[
   './icons/icon-192.png',
   './icons/icon-512.png',
   './飲食匯入格式範例.json',
-  './chatgpt-paste.css?v=0.6.1',
-  './nutrition-full.css?v=0.6.1',
-  './chatgpt-paste.js?v=0.6.1',
-  './nutrition-full.js?v=0.6.1',
-  './supplements.js?v=0.6.1',
+  './chatgpt-paste.css?v=0.6.2',
+  './nutrition-full.css?v=0.6.2',
+  './chatgpt-paste.js?v=0.6.2',
+  './nutrition-full.js?v=0.6.2',
+  './supplements.js?v=0.6.2',
   './猛健錄_ChatGPT飲食紀錄輸出格式規格_V1.md'
 ];
 
