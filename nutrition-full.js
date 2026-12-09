@@ -1,4 +1,4 @@
-window.NUTRITION_FULL_VERSION='0.6.3';
+window.NUTRITION_FULL_VERSION='0.6.4';
 const FULL_NUTRIENT_META=[
   {key:'kcal',label:'熱量',unit:'kcal',digits:0,group:'macro'},
   {key:'protein',label:'蛋白質',unit:'g',digits:1,group:'macro'},
@@ -144,6 +144,7 @@ function fullCollectSupplements(date){
 function fullTargetText(key){
   const t=db.settings?.nutritionTargets||{};
   if(key==='sodium')return '提醒 '+Number(t.sodiumWarn||1500).toLocaleString('zh-TW')+' / 上限 '+Number(t.sodium||2000).toLocaleString('zh-TW')+' mg';
+  if(key==='potassium')return '上限 '+Number(t.potassium||2500).toLocaleString('zh-TW')+' mg';
   if(['kcal','protein','fiber','calcium','iron','zinc'].includes(key)&&Number(t[key]||0)>0){const m=FULL_NUTRIENT_BY_KEY[key];return fullFormat(m,t[key])}
   return '—';
 }
