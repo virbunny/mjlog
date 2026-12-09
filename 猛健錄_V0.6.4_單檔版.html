@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#e8f6ff" />
+<meta name="application-name" content="猛健錄" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<style id="inline-chatgpt-paste-css">
+.chatgpt-paste-text{min-height:220px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.5}.paste-error{margin-top:9px;border:1px solid #f0b7c2;background:#fff2f5;color:#9f3c52;border-radius:12px;padding:9px 10px;font-size:12px;line-height:1.55}.paste-preview{margin-top:10px;display:grid;gap:9px}.paste-day{border:1px solid var(--line);border-radius:14px;background:#fbfdff;padding:10px}.paste-day-title{font-weight:850;display:flex;justify-content:space-between;gap:8px;align-items:center}.paste-day-total{font-size:11px;color:var(--muted);margin-top:4px}.paste-meal{margin-top:8px;border-top:1px dashed #d7e4ec;padding-top:8px}.paste-meal-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.paste-meal-name{font-weight:800}.paste-meal-meta{font-size:11px;color:var(--muted);line-height:1.55;margin-top:3px}.paste-foods{font-size:12px;line-height:1.55;margin-top:5px}.paste-conflict{margin-top:7px;background:#fff8e8;border:1px solid #ecd89b;border-radius:10px;padding:8px}.paste-conflict select{margin-top:5px;padding:8px 9px}.paste-ok{color:#397257}.paste-same{color:#777}.paste-summary{background:#eef9ff;border:1px solid #cfe8f5;border-radius:12px;padding:9px 10px;font-size:12px;line-height:1.6}.paste-bulk{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+
+.libsync-section{margin-top:12px;border-top:2px solid #d7e8f2;padding-top:12px}.libsync-title{font-weight:850;margin-bottom:6px}.libsync-list{display:grid;gap:8px;margin-top:8px}.libsync-item{border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 10px;font-size:12px;line-height:1.55}.libsync-item.conflict{background:#fffaf0;border-color:#ead7a1}.libsync-check{display:flex;gap:9px;align-items:flex-start}.libsync-check input{width:auto;margin-top:3px}.libsync-meta{font-size:11px;color:var(--muted)}.libsync-source{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:999px;background:#e8f7ee;color:#397257;font-size:10px;font-weight:800}.libsync-source.estimate{background:#fff1b8;color:#80621b}.libsync-item select{margin-top:7px;padding:8px 9px}.libsync-lock{margin-top:7px;color:#7a6a47}.food-source-badge{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:999px;background:#eef5f9;color:#526c7b;font-size:10px;font-weight:800}
+
+</style>
+<style id="inline-nutrition-full-css">
+.full-nutrition{margin-top:12px;border-top:1px dashed #cfdee7;padding-top:10px}.full-nutrition summary{cursor:pointer;font-weight:850}.full-nutrition-scroll{overflow-x:auto;margin-top:9px}.full-nutrition-table{width:100%;min-width:650px;border-collapse:collapse;font-size:12px}.full-nutrition-table th,.full-nutrition-table td{padding:8px 7px;border-bottom:1px solid #e7eef2;text-align:right;white-space:nowrap}.full-nutrition-table th:first-child,.full-nutrition-table td:first-child{text-align:left}.full-nutrition-table thead th{color:#526c7b;background:#f7fbff;position:sticky;top:0}.full-custom-title{font-weight:850;font-size:12px;margin-top:10px}.full-custom-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px}.full-custom-grid>div{display:flex;justify-content:space-between;gap:8px;background:#f7fbff;border:1px solid #e1edf4;border-radius:10px;padding:7px 8px;font-size:11px}.supplement-more{margin-top:4px}.supplement-more summary{cursor:pointer;font-size:12px;font-weight:850;color:#46606f}@media(max-width:620px){.full-custom-grid{grid-template-columns:1fr}}
+</style>
+<title>猛健錄 V0.6.4｜單檔版</title>
+<style>
+:root{--bg:#f7fbff;--card:#fff;--ink:#203040;--muted:#718096;--blue:#bfe8ff;--blue2:#e8f6ff;--pink:#ffd7e5;--green:#dff5de;--yellow:#fff1b8;--line:#dbe8f0;--accent:#4d9fd1;--danger:#d95f76}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eef9ff,#fff8fb);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;color:var(--ink)}
+.app{max-width:760px;margin:auto;padding:16px 14px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.title{font-weight:800;font-size:24px}.ver{font-size:12px;color:#7b93a4}.pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--blue2);font-size:13px;color:#397ba6}
+.hero{margin-top:14px;background:linear-gradient(135deg,#dff4ff,#ffe7ef);padding:18px;border-radius:22px;box-shadow:0 6px 22px rgba(58,103,130,.08)}
+.hero .big{font-size:36px;font-weight:850;line-height:1}.hero .sub{margin-top:8px;color:var(--muted)}
+.progress{margin-top:14px;height:14px;background:#fff;border-radius:999px;overflow:hidden;border:1px solid #e4edf3}.bar{height:100%;width:0;background:linear-gradient(90deg,#7ecdf7,#ff9dbc)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 5px 16px rgba(67,97,115,.05)}.label{font-size:12px;color:var(--muted)}.value{font-size:22px;font-weight:800;margin-top:4px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0 10px;padding-bottom:2px}.tab{white-space:nowrap;border:none;background:#edf5fa;padding:10px 12px;border-radius:12px;color:#46606f;font-weight:700}.tab.active{background:#bfe8ff;color:#245f83}
+.panel{display:none}.panel.active{display:block}.section-title{font-size:18px;font-weight:800;margin:14px 0 10px}.form{display:grid;gap:10px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid #cfdee7;border-radius:12px;padding:11px 12px;background:#fff;font:inherit;color:var(--ink)}textarea{min-height:76px;resize:vertical}.btn{border:none;border-radius:13px;padding:12px 14px;font-weight:800;background:#7fc9f0;color:#123c56}.btn.secondary{background:#eef5f9;color:#46606f}.btn.pink{background:#ffc8da;color:#7d3148}.btn.danger{background:#ffe4e8;color:#9f3c52}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.list{display:grid;gap:9px}.item{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px}.item-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.item-title{font-weight:800}.item-meta{font-size:13px;color:var(--muted);margin-top:5px}.badge{font-size:12px;padding:4px 8px;border-radius:999px;background:#eef5f9}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #cfdde6;border-radius:16px;background:#fbfdff}.hint{font-size:12px;color:var(--muted);line-height:1.55}.weight-chart-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;overflow:hidden}.weight-chart-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.weight-chart-head select{width:auto;min-width:110px;padding:7px 9px;border-radius:10px}.weight-chart-wrap{width:100%;overflow:hidden;margin-top:8px}.weight-chart-svg{display:block;width:100%;height:auto;min-height:230px}.weight-chart-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:7px}.weight-chart-legend span{display:inline-flex;align-items:center;gap:5px}.legend-line{display:inline-block;width:18px;height:3px;border-radius:999px;background:#4d9fd1}.legend-start{border-top:2px dashed #8ba0ad;width:18px}.legend-goal{border-top:2px dashed #72a978;width:18px}.weight-chart-summary{font-size:12px;color:#536d7c;line-height:1.55;margin-top:7px}.weight-chart-empty{padding:30px 12px;text-align:center;color:var(--muted)}.weight-chart-point-label{font-size:10px;fill:#526c7b;font-weight:700}.weight-chart-axis{font-size:10px;fill:#718096}.weight-chart-grid{stroke:#e8eef2;stroke-width:1}.weight-chart-line{fill:none;stroke:#4d9fd1;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.weight-chart-point{fill:#fff;stroke:#4d9fd1;stroke-width:3}.weight-chart-start{stroke:#8ba0ad;stroke-width:1.5;stroke-dasharray:6 5}.weight-chart-goal{stroke:#72a978;stroke-width:1.5;stroke-dasharray:6 5}.milestones{display:grid;gap:8px}.mile{display:flex;justify-content:space-between;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}.mile.done{background:#edf9ec}.bottom-note{margin-top:18px;font-size:12px;color:#7f8c95;line-height:1.5}.switch{display:flex;gap:8px;align-items:center}.switch input{width:auto}.footer{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-top:1px solid #e2edf3;padding:8px 14px}.footer-inner{max-width:760px;margin:auto;display:flex;gap:8px}.footer .btn{flex:1;padding:10px}.live-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.live-strip .btn{padding:9px 11px;font-size:13px}.menu-home{margin-top:12px;background:linear-gradient(135deg,#fffef6,#eef9ff);border:1px solid var(--line);border-radius:18px;padding:14px}.menu-home-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.menu-home-title{font-weight:850}.menu-home-list{margin-top:8px;display:grid;gap:5px;font-size:13px;color:#506a79}.menu-home-list div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.menu-day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.meal-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}.meal-row{display:flex;gap:10px;align-items:flex-start}.meal-check{width:22px;height:22px;flex:0 0 auto;margin-top:2px}.meal-main{min-width:0;flex:1}.meal-name{font-weight:850}.meal-text{font-size:14px;line-height:1.55;margin-top:3px}.meal-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.meal-chip{font-size:11px;padding:4px 7px;border-radius:999px;background:#eef6fb;color:#476879}.meal-swap{margin-top:4px}.menu-week{display:grid;gap:10px}.week-day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px}.week-day summary{cursor:pointer;font-weight:850}.week-meals{font-size:13px;color:#506a79;line-height:1.55;margin-top:8px;display:grid;gap:4px}.protein-progress{height:10px;background:#eef3f5;border-radius:999px;overflow:hidden;margin-top:8px}.protein-progress>div{height:100%;background:linear-gradient(90deg,#87d4a6,#7fc9f0);width:0}.smallbtn{border:none;border-radius:10px;padding:7px 9px;font-weight:800;background:#eef5f9;color:#46606f;font-size:12px}.shot-actions{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap;margin-top:9px}.smallbtn.edit-shot{background:#e8f6ff;color:#245f83}.smallbtn.delete-shot{background:#ffe8ec;color:#9f3c52}
+
+.nutrition-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.nutrition-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;transition:.15s}.nutrition-card.nutri-green{background:#eef9f0;border-color:#9fd3aa}.nutrition-card.nutri-yellow{background:#fffbea;border-color:#e8d77e}.nutrition-card.nutri-orange{background:#fff3e7;border-color:#e8b27c}.nutrition-card.nutri-red{background:#fff0f2;border-color:#e5a0ad}.nutrition-card.nutri-neutral{background:#f7f9fa;border-color:#d9e1e6}.nutrition-name{font-size:12px;color:var(--muted)}.nutrition-value{font-size:18px;font-weight:850;margin-top:2px}.nutrition-sub{font-size:11px;color:var(--muted);margin-top:3px}.nutrition-status{font-size:11px;font-weight:850;margin-top:4px}.nutrition-status.nutri-green{color:#2f7a51}.nutrition-status.nutri-yellow{color:#8a7217}.nutrition-status.nutri-orange{color:#a25c20}.nutrition-status.nutri-red{color:#b24b5f}.nutrition-status.nutri-neutral{color:#718096}.home-nutri-indicators{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.home-nutri-chip{font-size:11px;font-weight:800;padding:4px 7px;border-radius:999px;border:1px solid var(--line);background:#f7f9fa}.home-nutri-chip.nutri-green{background:#eef9f0;border-color:#9fd3aa;color:#2f7a51}.home-nutri-chip.nutri-yellow{background:#fffbea;border-color:#e8d77e;color:#8a7217}.home-nutri-chip.nutri-orange{background:#fff3e7;border-color:#e8b27c;color:#a25c20}.home-nutri-chip.nutri-red{background:#fff0f2;border-color:#e5a0ad;color:#b24b5f}.home-nutri-chip.nutri-neutral{color:#718096}.gap-box{margin-top:10px;background:#fffef7;border:1px solid #efe1aa;border-radius:14px;padding:11px 12px;font-size:13px;line-height:1.65}.gap-good{color:#2f7a51}.gap-near{color:#99721b}.gap-low{color:#b24b5f}.nutri-line{font-size:12px;color:#536d7c;line-height:1.65;margin-top:6px}.target-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.target-grid .field:last-child{grid-column:1/-1}
+.actual-badge{display:inline-block;margin-left:6px;padding:3px 7px;border-radius:999px;background:#e8f7ee;color:#397257;font-size:11px;font-weight:800}.meal-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}.smallbtn.actual{background:#e8f6ff;color:#245f83}.meal-check:disabled{opacity:.45}
+.toast-backdrop{position:fixed;inset:0;background:rgba(32,48,64,.28);z-index:80;opacity:0;pointer-events:none;transition:.18s}.toast-backdrop.show{opacity:1;pointer-events:auto}.actual-toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,calc(100% + 40px));width:min(680px,calc(100% - 24px));max-height:min(78vh,720px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 55px rgba(28,63,83,.25);z-index:90;padding:14px;opacity:0;pointer-events:none;transition:.22s ease}.actual-toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}.toast-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.toast-title{font-size:18px;font-weight:850}.toast-close{border:none;background:#eef5f9;border-radius:10px;width:34px;height:34px;font-size:18px;color:#486474}.toast-plan{margin-top:9px;background:#f7fbff;border:1px solid #e1edf4;border-radius:12px;padding:10px;font-size:13px;line-height:1.55;color:#526c7b}.toast-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}.toast-preset{border:1px solid #d5e4ec;background:#fff;border-radius:11px;padding:9px 6px;font-weight:800;color:#46606f}.toast-preset.active{background:#dff4ff;border-color:#8dcceb;color:#245f83}.toast-form{display:grid;gap:9px;margin-top:10px}.toast-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.toast-actions .btn{flex:1}.toast-note{font-size:11px;color:var(--muted);line-height:1.5}
+
+.food-calc{margin-top:10px;border-top:1px dashed #cfdee7;padding-top:10px}.food-picker{display:grid;grid-template-columns:1fr 92px auto;gap:7px;align-items:end}.calc-list{display:grid;gap:6px;margin-top:8px}.calc-item{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#f7fbff;border:1px solid #e0edf4;border-radius:11px;padding:8px 9px;font-size:12px}.calc-item b{font-size:13px}.calc-remove{border:none;background:#ffe8ec;color:#9f3c52;border-radius:9px;width:28px;height:28px;font-weight:900}.calc-total{margin-top:8px;background:#eef9ff;border:1px solid #d5e9f4;border-radius:12px;padding:9px;font-size:12px;line-height:1.65}.compare-box{margin-top:8px;background:#fffaf0;border:1px solid #efdfb6;border-radius:12px;padding:9px;font-size:12px;line-height:1.65}.suggest-box{margin-top:8px;background:#f4fbf3;border:1px solid #d8ead5;border-radius:12px;padding:9px;font-size:12px;line-height:1.65}.temp-food{margin-top:8px}.temp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.temp-grid .field:first-child,.temp-grid .field:nth-child(2){grid-column:span 2}.food-lib-list{display:grid;gap:7px;margin-top:10px}.food-lib-row{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px;background:#fff}.food-lib-meta{font-size:11px;color:var(--muted);margin-top:3px}.food-lib-tools{display:flex;gap:6px;flex-wrap:wrap}.diff-pos{color:#2f7a51}.diff-neg{color:#b24b5f}.diff-zero{color:#667d8a}
+@media(max-width:620px){.food-picker{grid-template-columns:1fr 88px}.food-picker .smallbtn{grid-column:1/-1}.temp-grid{grid-template-columns:repeat(2,1fr)}.temp-grid .field:first-child,.temp-grid .field:nth-child(2){grid-column:span 1}}
+@media(max-width:520px){.grid,.row{grid-template-columns:1fr 1fr}.title{font-size:21px}.hero .big{font-size:32px}}
+
+.live-strip{margin-top:12px;border:1px solid #9fcfe8;background:#f8fdff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.live-strip.active{background:#eefaf1;border-color:#acd8b4}.live-title{font-weight:850}.live-text{font-size:13px;color:#567180;line-height:1.5;margin-top:3px}.week-cycle{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.cycle-day{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 5px;text-align:center;min-height:70px}.cycle-day.current{background:#dff4ff;border-color:#8dcceb}.cycle-day.haslog{box-shadow:inset 0 -4px 0 #bfe8c7}.cycle-day .d{font-weight:900}.cycle-day .s{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.3}.symptom-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.symptom-checks label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;font-size:12px}.symptom-checks input{width:auto}.gap-now{margin-top:8px;background:#eef9ff;border:1px solid #d5e9f4;border-radius:12px;padding:10px;font-size:13px;line-height:1.65}.today-day-badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#dff5de;color:#397257;font-size:12px;font-weight:850;margin-left:6px}@media(max-width:620px){.week-cycle{grid-template-columns:repeat(4,1fr)}.symptom-checks{grid-template-columns:repeat(2,1fr)}}
+
+.supplement-list{display:grid;gap:8px;margin-top:10px}.supplement-row{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px}.supplement-row.inactive{opacity:.72;background:#f7f9fa}.supplement-check{display:flex;gap:9px;align-items:flex-start}.supplement-check input{width:auto;margin-top:4px}.supplement-name{font-weight:850}.supplement-meta{font-size:11px;color:var(--muted);line-height:1.55;margin-top:3px}.supplement-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.supplement-summary{margin-top:10px;background:#eef9ff;border:1px solid #d5e9f4;border-radius:12px;padding:9px 10px;font-size:12px;line-height:1.6}.supplement-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.supplement-grid .field:first-child,.supplement-grid .field:nth-child(2){grid-column:span 2}@media(max-width:620px){.supplement-grid{grid-template-columns:repeat(2,1fr)}.supplement-grid .field:first-child,.supplement-grid .field:nth-child(2){grid-column:span 1}}
+.system-strip{margin-top:10px;border:1px solid var(--line);border-radius:15px;padding:11px 12px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}.system-strip[hidden]{display:none}.system-strip.update{background:#eef9ff;border-color:#b7dff3}.system-strip.backup{background:#fffaf0;border-color:#ead7a1}.system-copy{font-size:12px;line-height:1.5;color:#526c7b}.system-copy b{color:#245f83}.system-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pwa-dot{display:inline-block;width:9px;height:9px;border-radius:999px;background:#9fb0bb;margin-right:6px}.pwa-dot.ok{background:#56a36d}.pwa-dot.warn{background:#d69c35}.pwa-dot.bad{background:#d95f76}
+
+.main-tabs{position:sticky;top:0;z-index:35;background:rgba(247,251,255,.94);backdrop-filter:blur(8px);padding-top:8px}
+.today-hero{margin-top:4px;background:linear-gradient(135deg,#e8f7ff,#fff0f5);border:1px solid #d6e8f1;border-radius:22px;padding:16px;box-shadow:0 6px 22px rgba(58,103,130,.08)}
+.today-hero-top,.today-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.today-title{font-size:22px;font-weight:900;margin:3px 0}
+.today-quick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.today-quick>div{background:rgba(255,255,255,.82);border:1px solid #dce9f0;border-radius:14px;padding:9px}.today-quick span,.today-quick small{display:block;font-size:10px;color:var(--muted)}.today-quick b{font-size:17px}
+.today-section{margin-top:13px}.today-section .section-title{margin:0 0 8px}.today-meal-list,.today-supp-list{display:grid;gap:7px}.today-meal{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border:1px solid #e1ebf0;border-radius:13px;padding:10px}.today-meal-main{min-width:0;flex:1}.today-meal-name{font-weight:850}.today-meal-text{font-size:12px;color:#526c7b;margin-top:2px;line-height:1.5}.today-meal-meta{font-size:10px;color:var(--muted);margin-top:3px}.today-status{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:999px;font-size:10px;background:#eef5f9;color:#6d7f89}.today-status.done{background:#e8f7ee;color:#397257}.today-actions{margin-top:8px}
+.today-supp{display:flex;gap:8px;align-items:flex-start;padding:7px 2px;border-bottom:1px solid #edf2f4}.today-supp:last-child{border-bottom:0}.today-supp input{width:auto;margin-top:3px}.today-supp b{font-size:13px}.today-supp .meta{font-size:10px;color:var(--muted);margin-top:2px}.today-supp-summary{font-size:11px;color:var(--muted);margin-top:7px}
+.today-nutri-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.today-nutri{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}.today-nutri.nutri-green{background:#eef9f0;border-color:#9fd3aa}.today-nutri.nutri-yellow{background:#fffbea;border-color:#e8d77e}.today-nutri.nutri-orange{background:#fff3e7;border-color:#e8b27c}.today-nutri.nutri-red{background:#fff0f2;border-color:#e5a0ad}.today-nutri.nutri-neutral{background:#f7f9fa}.today-nutri .k{font-size:11px;color:var(--muted)}.today-nutri .v{font-size:17px;font-weight:900;margin-top:2px}.today-nutri .s{font-size:10px;margin-top:3px;color:#647986}
+.today-gap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.today-gap{background:#f8fbfd;border:1px solid #e1ebf0;border-radius:12px;padding:9px}.today-gap span{display:block;font-size:10px;color:var(--muted)}.today-gap b{font-size:13px}.today-more summary,.reference-menu summary,.shot-sub summary{cursor:pointer;font-weight:850}.today-info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.today-info-grid>div{border:1px solid var(--line);border-radius:12px;padding:9px;background:#fff}.today-info-grid span{display:block;font-size:10px;color:var(--muted)}.today-info-grid b{font-size:13px}
+.reference-menu,.shot-sub{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px}.shot-sub-body{margin-top:8px}.shot-sub-body>.section-title:first-child{margin-top:4px}
+@media(max-width:620px){.today-quick,.today-nutri-grid{grid-template-columns:repeat(2,1fr)}.today-info-grid,.today-gap-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div><div class="title">🐰 猛健錄</div><div class="ver">V0.6.4｜PWA 正式版・Local-first</div></div><span class="pill" id="todayPill"></span></div>
+  <div class="system-strip update" id="updateStrip" hidden><div class="system-copy"><b>猛健錄有新版程式</b><br>資料仍留在本機；重新載入只更新程式，不會清空紀錄。</div><div class="system-actions"><button class="smallbtn actual" id="applyUpdate">重新載入更新</button></div></div>
+  <div class="system-strip backup" id="backupStrip" hidden><div class="system-copy" id="backupStripText"><b>建議做一次完整備份</b></div><div class="system-actions"><button class="smallbtn" id="backupNow">立即匯出</button></div></div>
+
+  <div class="hero" style="display:none">
+    <div class="label">目前體重</div><div class="big"><span id="currentWeight">85.0</span> kg</div>
+    <div class="sub">起始 <span id="startWeightTxt">85.0</span> kg → 目標 <span id="goalWeightTxt">70.0</span> kg｜已減 <b id="lossPct">0.0%</b></div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+  </div>
+
+  <div class="grid" style="display:none">
+    <div class="card"><div class="label">下一針</div><div class="value" id="nextShot">尚未設定</div><div class="hint" id="nextShotSub">新增第一筆注射紀錄後自動計算</div></div>
+    <div class="card"><div class="label">最近劑量</div><div class="value" id="lastDose">—</div><div class="hint" id="lastDoseSub">每週一次紀錄</div></div>
+    <div class="card"><div class="label">本週食慾</div><div class="value" id="appetiteSummary">—</div><div class="hint">0＝完全沒胃口，10＝和平常一樣</div></div>
+    <div class="card"><div class="label">距 70 kg</div><div class="value"><span id="remainKg">15.0</span> kg</div><div class="hint">只看趨勢，不要求固定速度</div></div>
+  </div>
+
+  <div class="live-strip" id="liveStrip" style="display:none">
+    <div><div class="live-title" id="liveCopy">正式療程尚未啟動</div><div class="live-text" id="liveModeText">記下第一針後，猛健錄會自動開始 Day 0～6 追蹤。</div></div>
+    <div class="live-actions"><button class="btn" id="activateLive">記第一針</button><button class="btn secondary" id="goDaily">記今天狀況</button></div>
+  </div>
+
+  <div class="menu-home" id="menuHome" style="display:none">
+    <div class="menu-home-top"><div><div class="label">今天吃什麼</div><div class="menu-home-title" id="menuHomeTitle">今日菜單</div></div><button class="smallbtn" id="openMenu" type="button">前往每日菜單</button></div>
+    <div class="menu-home-list" id="menuHomeList"></div>
+    <div class="hint" id="menuHomeProtein" style="margin-top:8px"></div>
+  </div>
+
+  <div class="tabs main-tabs">
+    <button class="tab active" data-tab="today">今天</button><button class="tab" data-tab="menu">飲食紀錄</button><button class="tab" data-tab="supplement">補充劑</button><button class="tab" data-tab="weight">體重</button><button class="tab" data-tab="shot">注射</button><button class="tab" data-tab="inventory">藥物庫存</button><button class="tab" data-tab="daily">每日狀況</button><button class="tab" data-tab="data">設定</button>
+  </div>
+
+
+  <section class="panel active" id="today">
+    <div class="today-hero">
+      <div class="today-hero-top"><div><div class="label" id="todayDashboardDate">今天</div><div class="today-title">先記實際吃了什麼</div><div class="hint">不要求照菜單；營養統計以實際飲食＋已吃補充劑為主。</div></div><button class="smallbtn actual" data-go-tab="menu">＋ 記一餐</button></div>
+      <div class="today-quick"><div><span>今日熱量</span><b id="todayKcal">0</b><small>kcal</small></div><div><span>蛋白質</span><b id="todayProtein">0</b><small>g</small></div><div><span>鈉</span><b id="todaySodium">0</b><small>mg</small></div><div><span>鉀</span><b id="todayPotassium">—</b><small>mg</small></div><div><span>補充劑</span><b id="todaySuppCount">0 / 0</b><small>已吃</small></div></div>
+    </div>
+    <div class="today-section"><div class="today-section-head"><div class="section-title">今天吃了什麼</div><button class="smallbtn" data-go-tab="menu">全部紀錄</button></div><div class="card today-meal-list" id="todayMealList"></div><div class="actions today-actions"><button class="btn" id="todayPasteChatgpt" type="button">貼上 ChatGPT 紀錄</button><button class="btn secondary" id="todayUndoImport" type="button">復原上次匯入</button></div></div>
+    <div class="today-section"><div class="today-section-head"><div class="section-title">今天補充劑</div><button class="smallbtn" data-go-tab="supplement">管理補充劑</button></div><div class="card"><div class="today-supp-list" id="todaySupplementList"></div><div class="today-supp-summary" id="todaySupplementSummary"></div></div></div>
+    <div class="today-section"><div class="today-section-head"><div class="section-title">今日營養</div><button class="smallbtn" data-go-tab="menu">完整營養</button></div><div class="today-nutri-grid" id="todayNutritionGrid"></div></div>
+    <div class="today-section"><div class="section-title">今天還差多少</div><div class="card today-gap-grid" id="todayGapGrid"></div></div>
+    <div class="today-section"><details class="today-more"><summary>其他今天資訊</summary><div class="today-info-grid"><div><span>體重</span><b id="todayWeightInfo">—</b></div><div><span>下一針</span><b id="todayShotInfo">—</b></div><div><span>食慾</span><b id="todayAppetiteInfo">—</b></div></div></details></div>
+  </section>
+  <section class="panel" id="shot">
+    <div class="section-title">新增注射紀錄</div>
+    <div class="form">
+      <div class="row"><div class="field"><label>日期</label><input id="shotDate" type="date"></div><div class="field"><label>時間</label><input id="shotTime" type="time" value="20:00"></div></div>
+      <div class="row"><div class="field"><label>劑量</label><select id="shotDose"><option>2.5 mg</option><option>5 mg</option><option>7.5 mg</option><option>10 mg</option><option>12.5 mg</option><option>15 mg</option></select></div><div class="field"><label>施打部位</label><select id="shotSite"><option>腹部</option><option>左大腿</option><option>右大腿</option><option>左上臂</option><option>右上臂</option><option>其他</option></select></div></div>
+      <div class="field"><label>備註</label><input id="shotNote" placeholder="例如：第一次、旅行前延後…"></div>
+      <button class="btn" id="addShot">＋ 儲存注射紀錄</button>
+    </div>
+    <div class="section-title">最近紀錄</div><div class="list" id="shotList"></div>
+      <div class="section-title">注射相關設定</div>
+    <details class="shot-sub"><summary>旅行／延後施打</summary><div class="shot-sub-body">
+    <div class="section-title">旅行延後這一針</div>
+    <div class="card"><div class="hint">只調整「下一針日期」，不會自動改藥物劑量。超過原本日期 4 天以上時，畫面會提醒你依醫師／仿單確認處理方式。</div></div>
+    <div class="form" style="margin-top:10px">
+      <div class="field"><label>原本下一針</label><input id="travelOriginal" type="date" disabled></div>
+      <div class="field"><label>想延後幾天</label><input id="delayDays" type="number" min="1" max="14" value="3"></div>
+      <button class="btn pink" id="applyDelay">套用這次延後</button>
+      <button class="btn secondary" id="clearDelay">取消旅行延後</button>
+      <div class="card" id="travelPreview"><div class="label">預覽</div><div class="value" id="travelNewDate">—</div><div class="hint" id="travelHint"></div></div>
+    </div>
+  </div></details>
+    <details class="shot-sub"><summary>施打提醒</summary><div class="shot-sub-body">
+    <div class="section-title">施打提醒</div>
+    <div class="card"><div class="hint">提醒日期會自動跟著「下一針」走；旅行延後後也會同步改。PWA 版會在開啟 App 時補檢查提醒；瀏覽器完全關閉時，背景通知仍受瀏覽器限制。要做到 Android 上完全準時的背景排程，仍需原生 APK。</div></div>
+    <div class="form" style="margin-top:10px">
+      <div class="row"><div class="field"><label>提前幾天提醒</label><select id="reminderDays"><option value="0">當天</option><option value="1">前 1 天</option><option value="2">前 2 天</option></select></div><div class="field"><label>提醒時間</label><input id="reminderTime" type="time" value="09:00"></div></div>
+      <div class="actions"><button class="btn" id="enableReminder">開啟通知</button><button class="btn secondary" id="testReminder">測試通知</button><button class="btn danger" id="disableReminder">關閉提醒</button></div>
+      <div class="card"><div class="label">目前狀態</div><div class="value" id="reminderStatus">未開啟</div><div class="hint" id="reminderNext">尚未設定下一針</div></div>
+    </div>
+  </div></details>
+</section>
+
+  <section class="panel" id="inventory">
+    <div class="section-title">藥物庫存與成本</div>
+    <div class="grid">
+      <div class="card"><div class="label">剩餘總劑數</div><div class="value"><span id="stockRemaining">0</span> 劑</div><div class="hint" id="stockCurrentDose">尚無庫存</div></div>
+      <div class="card"><div class="label">目前庫存價值</div><div class="value">$<span id="stockValue">0</span></div><div class="hint">依剩餘劑數 × 單劑成本</div></div>
+      <div class="card"><div class="label">累積購藥</div><div class="value">$<span id="totalPurchased">0</span></div><div class="hint">所有購入批次總價</div></div>
+      <div class="card"><div class="label">已施打成本</div><div class="value">$<span id="totalUsedCost">0</span></div><div class="hint">只計有成功扣庫存的注射</div></div>
+    </div>
+    <div class="section-title" id="stockFormTitle">新增購入批次</div>
+    <div class="form" id="stockForm">
+      <div class="row"><div class="field"><label>購入日期</label><input id="stockDate" type="date"></div><div class="field"><label>劑量規格</label><select id="stockDose"><option>2.5 mg</option><option>5 mg</option><option>7.5 mg</option><option>10 mg</option><option>12.5 mg</option><option>15 mg</option></select></div></div>
+      <div class="row"><div class="field"><label>購入劑數</label><input id="stockQty" type="number" min="1" step="1" value="4"></div><div class="field"><label>這批總價 NT$</label><input id="stockCost" type="number" min="0" step="1" placeholder="例如 12000"></div></div>
+      <div class="row"><div class="field"><label>來源／診所</label><input id="stockSource" placeholder="可留白"></div><div class="field"><label>效期</label><input id="stockExpiry" type="date"></div></div>
+      <div class="actions"><button class="btn" id="addStock">＋ 加入庫存</button><button class="btn secondary" id="cancelStockEdit" type="button" style="display:none">取消修改</button></div>
+      <div class="hint">新增、修改或刪除批次後，會依購入日期＋劑量重新做 FIFO 配對並重算已施打成本。注射紀錄本身不會被刪除。</div>
+    </div>
+    <div class="section-title">庫存批次</div><div class="list" id="stockList"></div>
+  </section>
+
+  <section class="panel" id="weight">
+    <div class="section-title">新增體重</div>
+    <div class="form"><div class="row"><div class="field"><label>日期</label><input id="weightDate" type="date"></div><div class="field"><label>體重 kg</label><input id="weightValue" type="number" step="0.1" value="85.0"></div></div><button class="btn" id="addWeight">＋ 儲存體重</button></div>
+    <div class="section-title">體重曲線</div>
+    <div class="weight-chart-card">
+      <div class="weight-chart-head"><div><b>體重趨勢</b><div class="hint">自動依目前紀錄縮放，細微變化也看得出來。</div></div><select id="weightChartRange" aria-label="體重曲線範圍"><option value="all">全部</option><option value="90">最近 90 天</option><option value="30">最近 30 天</option></select></div>
+      <div class="weight-chart-wrap" id="weightChart"></div>
+      <div class="weight-chart-legend"><span><i class="legend-line"></i>體重</span><span><i class="legend-start"></i>起始體重</span><span><i class="legend-goal"></i>目標體重（落在目前顯示範圍時畫線）</span></div>
+      <div class="weight-chart-summary" id="weightChartSummary"></div>
+    </div>
+    <div class="section-title">里程碑</div><div class="milestones" id="milestones"></div>
+    <div class="section-title">最近體重</div><div class="list" id="weightList"></div>
+  </section>
+
+  <section class="panel" id="menu">
+    <div class="section-title">飲食紀錄</div>
+    <div class="card"><div class="hint">這裡以「實際吃了什麼」為主。四個餐次都可直接新增／修改；原本的 7 日菜單降為下方的參考資料，不再是主要操作流程。</div></div>
+    <div class="form" style="margin-top:10px">
+      <div class="row"><div class="field"><label>查看日期</label><input id="menuDate" type="date"></div><div class="field"><label>參考菜單類型</label><input id="menuDayType" disabled></div></div>
+      <div class="card"><div class="label">今日營養總覽</div><div class="hint">只統計已記錄的實際飲食與已服用補充劑；參考菜單不會自動算進今天。</div><div class="nutrition-grid" id="nutritionGrid"></div><div class="gap-box" id="nutritionGap"></div><details class="full-nutrition" id="fullNutritionDetails"><summary>完整營養成分（飲食＋補充劑）</summary><div class="hint" style="margin-top:6px">只加總有記錄的數值；沒有資料顯示「—」，不會自動當成 0。</div><div id="fullNutritionTable"></div><div id="fullNutritionCustom"></div></details></div>
+      <div class="list" id="menuMealList"></div>
+      <div class="actions"><button class="btn" id="openChatgptPaste">貼上 ChatGPT 紀錄</button><button class="btn secondary" id="undoMealsPatchMenu" style="display:none">復原上次匯入</button></div>
+    </div>
+    <details class="reference-menu"><summary>參考菜單（選配）</summary><div class="hint" style="margin:8px 0">只供需要時參考，不會自動算進實際飲食。舊版「照菜單吃」的歷史勾選仍會保留。</div><div class="actions" style="margin-bottom:8px"><button class="btn secondary" id="resetTodayMenu">還原今天參考菜單</button><button class="btn danger" id="clearTodayMenu">清空今天參考菜單</button></div><div class="menu-week" id="menuWeek"></div></details>
+    <details class="reference-menu food-library-collapsible">
+      <summary>常吃食物庫</summary>
+      <div class="card" style="margin-top:8px"><div class="hint">實際執行時可直接選食物＋份數，猛健錄會現場加總營養。內建常用食物不用維護；自己常吃的品牌或固定份量可加在下面。</div>
+        <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:850">＋ 新增我的常吃食物</summary>
+          <div class="form" style="margin-top:10px">
+            <div class="row"><div class="field"><label>食物名稱</label><input id="libFoodName" placeholder="例如：我的高蛋白飲"></div><div class="field"><label>1 份是</label><input id="libFoodServing" placeholder="例如：1 瓶 / 300 ml"></div></div>
+            <div class="temp-grid"><div class="field"><label>熱量 kcal</label><input id="libKcal" type="number" min="0" step="1"></div><div class="field"><label>蛋白質 g</label><input id="libProtein" type="number" min="0" step="0.1"></div><div class="field"><label>碳水 g</label><input id="libCarbs" type="number" min="0" step="0.1"></div><div class="field"><label>脂肪 g</label><input id="libFat" type="number" min="0" step="0.1"></div><div class="field"><label>纖維 g</label><input id="libFiber" type="number" min="0" step="0.1"></div><div class="field"><label>鈣 mg</label><input id="libCalcium" type="number" min="0" step="1"></div><div class="field"><label>鐵 mg</label><input id="libIron" type="number" min="0" step="0.1"></div><div class="field"><label>鋅 mg</label><input id="libZinc" type="number" min="0" step="0.1"></div><div class="field"><label>鈉 mg</label><input id="libSodium" type="number" min="0" step="1" placeholder="不知道可留白"></div><div class="field"><label>鉀 mg</label><input id="libPotassium" type="number" min="0" step="1" placeholder="不知道可留白"></div></div>
+            <button class="btn secondary" id="addLibraryFood">加入常吃食物庫</button>
+          </div>
+        </details>
+        <div class="food-lib-list" id="foodLibraryList"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel" id="supplement">
+    <div class="section-title">每日固定補充劑</div>
+    <div class="card"><div class="hint">固定補充劑與膳食分開記錄。每天勾選「已吃」即可留下紀錄；若有填鈣／鐵／鋅／鈉，勾選後會一起計入當日營養統計。空白欄位代表「不計入統計」，不是自動當成 0。</div></div>
+    <div class="form" style="margin-top:10px">
+      <div class="field"><label>查看日期</label><input id="supplementDate" type="date"></div>
+      <div class="supplement-list" id="supplementTodayList"></div>
+      <div class="supplement-summary" id="supplementDaySummary"></div>
+    </div>
+
+    <div class="section-title">固定補充劑清單</div>
+    <div class="card">
+      <details id="supplementEditorDetails"><summary style="cursor:pointer;font-weight:850">＋ 新增固定補充劑</summary>
+        <div class="form" style="margin-top:10px">
+          <div class="row"><div class="field"><label>名稱</label><input id="supplementName" placeholder="例如：維生素 C"></div><div class="field"><label>每日用量</label><input id="supplementDose" placeholder="例如：1 顆 / 500 mg"></div></div>
+          <div class="row"><div class="field"><label>服用時段</label><select id="supplementTiming"><option value="早餐後">早餐後</option><option value="午餐後">午餐後</option><option value="晚餐後">晚餐後</option><option value="睡前">睡前</option><option value="任意時間">任意時間</option></select></div><div class="field"><label>主要成分／劑量</label><input id="supplementIngredients" placeholder="例如：維生素 D3 25 µg"></div></div>
+          <div class="supplement-grid"><div class="field"><label>鈣 mg</label><input id="supplementCalcium" type="number" min="0" step="1" placeholder="選填"></div><div class="field"><label>鐵 mg</label><input id="supplementIron" type="number" min="0" step="0.1" placeholder="選填"></div><div class="field"><label>鋅 mg</label><input id="supplementZinc" type="number" min="0" step="0.1" placeholder="選填"></div><div class="field"><label>鈉 mg</label><input id="supplementSodium" type="number" min="0" step="1" placeholder="選填"></div></div><details class="supplement-more"><summary>更多營養成分（選填）</summary><div class="supplement-grid" id="supplementExtendedFields" style="margin-top:8px"></div></details>
+          <div class="field"><label>備註</label><input id="supplementNote" placeholder="例如：飯後吃、品牌／品項"></div>
+          <div class="actions"><button class="btn" id="saveSupplementItem" type="button">加入固定補充劑</button><button class="btn secondary" id="cancelSupplementEdit" type="button" style="display:none">取消編輯</button></div>
+        </div>
+      </details>
+      <div class="supplement-list" id="supplementMasterList"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="daily">
+    <div class="section-title">本次施打週 <span class="today-day-badge" id="cycleBadge">尚未開始</span></div>
+    <div class="card"><div class="hint">Day 0＝施打當天。食慾、噁心與飽脹分開記；累積至少 4 週後，才適合判讀妳自己的規律。</div><div class="week-cycle" id="cycleWeekGrid"></div></div>
+    <div class="section-title">今天感覺如何？</div>
+    <div class="form">
+      <div class="row"><div class="field"><label>日期</label><input id="dailyDate" type="date"></div><div class="field"><label>食慾 0～10</label><input id="appetite" type="number" min="0" max="10" step="1" value="5"></div></div>
+      <div class="row"><div class="field"><label>噁心 0～10</label><input id="nausea" type="number" min="0" max="10" step="1" value="0"></div><div class="field"><label>飽脹 0～10</label><input id="fullness" type="number" min="0" max="10" step="1" value="0"></div></div>
+      <div class="field"><label>其他症狀</label><div class="symptom-checks"><label><input id="symVomiting" type="checkbox">嘔吐</label><label><input id="symConstipation" type="checkbox">便祕</label><label><input id="symDiarrhea" type="checkbox">腹瀉</label><label><input id="symFatigue" type="checkbox">疲倦</label><label><input id="symDizzy" type="checkbox">頭暈</label><label><input id="symOther" type="checkbox">其他</label></div></div>
+      <div class="row"><div class="field"><label>今日飲水 ml</label><input id="waterMl" type="number" min="0" step="100" placeholder="例如 2000"></div><div class="field"><label>蛋白質達標</label><select id="protein"><option value="yes">有</option><option value="no">沒有</option><option value="unknown">尚未確認</option></select></div></div>
+      <div class="field"><label>備註</label><textarea id="dailyNote" placeholder="例如：第 2 天胃脹、吃半份便當就飽…"></textarea></div>
+      <button class="btn" id="addDaily">＋ 儲存今日狀況</button>
+    </div>
+    <div class="section-title">最近狀況</div><div class="list" id="dailyList"></div>
+  </section>
+
+  
+
+  
+
+  <section class="panel" id="data">
+    <div class="section-title">設定與備份</div>
+    <div class="form">
+      <div class="row"><div class="field"><label>起始體重</label><input id="startWeight" type="number" step="0.1" value="85"></div><div class="field"><label>目標體重</label><input id="goalWeight" type="number" step="0.1" value="70"></div></div>
+      <div class="section-title" style="margin-top:6px">營養參考值</div>
+      <div class="hint">只用於「今日可能缺口」提示；不是醫療處方，可依營養師或醫師建議自行修改。</div>
+      <div class="target-grid">
+        <div class="field"><label>每日攝取參考值（kcal）</label><input id="targetKcal" type="number" min="0" step="50" value="1400"></div>
+        <div class="field"><label>蛋白質（g）</label><input id="targetProtein" type="number" min="0" step="1" value="80"></div>
+        <div class="field"><label>膳食纖維（g）</label><input id="targetFiber" type="number" min="0" step="1" value="25"></div>
+        <div class="field"><label>鈣（mg）</label><input id="targetCalcium" type="number" min="0" step="10" value="1000"></div>
+        <div class="field"><label>鐵（mg）</label><input id="targetIron" type="number" min="0" step="0.5" value="10"></div>
+        <div class="field"><label>鋅（mg）</label><input id="targetZinc" type="number" min="0" step="0.5" value="8"></div><div class="field"><label>鈉提醒值（mg）</label><input id="targetSodiumWarn" type="number" min="0" step="50" value="1500"></div><div class="field"><label>鈉每日上限（mg）</label><input id="targetSodium" type="number" min="0" step="50" value="2000"></div><div class="field"><label>鉀每日上限（mg）</label><input id="targetPotassium" type="number" min="0" step="50" value="2500"></div>
+      </div>
+      <button class="btn" id="saveSettings">儲存設定</button>
+      <div class="actions"><button class="btn secondary" id="exportJson">匯出 JSON 備份</button><label class="btn secondary" style="display:inline-block;cursor:pointer">匯入完整備份<input id="importJson" type="file" accept=".json,application/json" hidden></label></div>
+      <div class="card"><b>飲食／補充劑合併匯入</b><div class="hint" style="margin:5px 0 10px">只更新 JSON 指定日期／餐次的「實際執行」，不會改動注射、體重、藥物庫存、設定或每日症狀。重複匯入相同內容會自動略過；若該餐已有紀錄，匯入前會先提示衝突數量。</div><div class="actions"><label class="btn secondary" style="display:inline-block;cursor:pointer">選擇飲食紀錄 JSON<input id="importMealsPatch" type="file" accept=".json,application/json" hidden></label><button class="btn secondary" id="undoMealsPatch" style="display:none">復原上次飲食合併</button><a class="btn secondary" href="https://virbunny.github.io/mjlog/飲食匯入格式範例.json" download style="display:inline-block;text-decoration:none">下載格式範例</a></div></div>
+      <div class="card" id="storageModeCard"><b>本機資料保存</b><div class="hint" id="storageModeHint" style="margin-top:5px"></div></div>
+      <div class="card" id="pwaModeCard"><b>PWA 狀態</b><div class="hint" id="pwaModeHint" style="margin-top:5px"></div></div>
+      <div class="card" id="backupStatusCard"><b>完整備份</b><div class="hint" id="backupStatusHint" style="margin-top:5px"></div></div>
+      <button class="btn danger" id="resetAll">清空全部資料</button>
+    </div>
+    <div class="bottom-note">這是個人紀錄工具，不會替你判斷是否升劑量、停藥或補打。營養數字為菜單或食物庫估算，品牌、實際份量與烹調方式都會造成差異；涉及用藥調整時，仍以醫師與藥品仿單為準。</div>
+  </section>
+</div>
+
+<div class="toast-backdrop" id="shotEditBackdrop"></div>
+<div class="actual-toast" id="shotEditToast" role="dialog" aria-modal="true" aria-labelledby="shotEditTitle">
+  <div class="toast-head"><div><div class="label">編輯注射紀錄</div><div class="toast-title" id="shotEditTitle">修改這一針</div></div><button class="toast-close" id="closeShotEdit" aria-label="關閉">×</button></div>
+  <div class="toast-form">
+    <div class="row"><div class="field"><label>日期</label><input id="editShotDate" type="date"></div><div class="field"><label>時間</label><input id="editShotTime" type="time"></div></div>
+    <div class="row"><div class="field"><label>劑量</label><select id="editShotDose"><option>2.5 mg</option><option>5 mg</option><option>7.5 mg</option><option>10 mg</option><option>12.5 mg</option><option>15 mg</option></select></div><div class="field"><label>部位</label><select id="editShotSite"><option>腹部</option><option>左大腿</option><option>右大腿</option><option>左上臂</option><option>右上臂</option><option>其他</option></select></div></div>
+    <div class="field"><label>備註</label><textarea id="editShotNote" placeholder="可留白"></textarea></div>
+    <div class="toast-note" id="editShotStockHint">只有改變劑量時，才會重新計算這一針的庫存與成本。</div>
+  </div>
+  <div class="toast-actions"><button class="btn" id="saveShotEdit">儲存修改</button><button class="btn secondary" id="cancelShotEdit">取消</button></div>
+</div>
+<div class="toast-backdrop" id="toastBackdrop"></div>
+<div class="actual-toast" id="actualToast" role="dialog" aria-modal="true" aria-labelledby="actualToastTitle">
+  <div class="toast-head"><div><div class="label">實際執行</div><div class="toast-title" id="actualToastTitle">這餐最後吃了什麼？</div></div><button class="toast-close" id="closeActualToast" aria-label="關閉">×</button></div>
+  <div class="toast-plan" id="actualPlanText"></div>
+  <div class="toast-presets">
+    <button class="toast-preset" data-actual-mode="same">照原菜單</button>
+    <button class="toast-preset" data-actual-mode="half">約半份</button>
+    <button class="toast-preset" data-actual-mode="none">沒吃</button>
+    <button class="toast-preset" data-actual-mode="changed">有變動</button>
+  </div>
+  <div class="toast-form">
+    <div class="field"><label>實際吃了什麼</label><textarea id="actualFood" placeholder="例如：原本雞胸改成蝦仁＋毛豆，飯只吃半碗"></textarea></div>
+    <div class="food-calc">
+      <b>現場計算實際營養</b><div class="toast-note">從常吃食物庫選食物與份數。只要這裡有加入食物，今日統計就會優先使用實際計算結果，不再拿原菜單比例估算。</div>
+      <div class="food-picker" style="margin-top:8px"><div class="field"><label>食物</label><select id="actualFoodSelect"></select></div><div class="field"><label>份數</label><input id="actualFoodQty" type="number" min="0.1" step="0.25" value="1"></div><button class="smallbtn actual" id="addActualFood">＋ 加入這餐</button></div>
+      <div class="calc-list" id="actualCalcList"></div>
+      <div class="calc-total" id="actualCalcTotal">尚未加入食物。</div>
+      <div class="compare-box" id="actualCompare">加入食物後，這裡會顯示「實際 vs 原菜單」。</div>
+      <div class="suggest-box" id="actualSuggestion">若有明顯缺口，猛健錄會列出後續可補的常吃食物。</div>
+      <details class="temp-food"><summary style="cursor:pointer;font-weight:800">找不到食物？臨時輸入營養</summary>
+        <div class="form" style="margin-top:8px">
+          <div class="row"><div class="field"><label>食物名稱</label><input id="tempFoodName" placeholder="例如：便利商店雞胸"></div><div class="field"><label>這次份量</label><input id="tempFoodServing" placeholder="例如：1 包"></div></div>
+          <div class="temp-grid"><div class="field"><label>熱量</label><input id="tempKcal" type="number" min="0" step="1"></div><div class="field"><label>蛋白質 g</label><input id="tempProtein" type="number" min="0" step="0.1"></div><div class="field"><label>碳水 g</label><input id="tempCarbs" type="number" min="0" step="0.1"></div><div class="field"><label>脂肪 g</label><input id="tempFat" type="number" min="0" step="0.1"></div><div class="field"><label>纖維 g</label><input id="tempFiber" type="number" min="0" step="0.1"></div><div class="field"><label>鈣 mg</label><input id="tempCalcium" type="number" min="0" step="1"></div><div class="field"><label>鐵 mg</label><input id="tempIron" type="number" min="0" step="0.1"></div><div class="field"><label>鋅 mg</label><input id="tempZinc" type="number" min="0" step="0.1"></div><div class="field"><label>鈉 mg</label><input id="tempSodium" type="number" min="0" step="1" placeholder="不知道可留白"></div><div class="field"><label>鉀 mg</label><input id="tempPotassium" type="number" min="0" step="1" placeholder="不知道可留白"></div></div>
+          <label class="switch"><input id="saveTempToLibrary" type="checkbox"> 同時存進我的常吃食物庫</label>
+          <button class="smallbtn" id="addTempFood">＋ 加入這餐</button>
+        </div>
+      </details>
+    </div>
+    <div class="field"><label>沒有細算時，這餐營養如何計入今日統計</label><select id="actualFactor"><option value="1">約等於原餐 100%</option><option value="0.75">約 75%</option><option value="0.5">約 50%</option><option value="0.25">約 25%</option><option value="0">沒吃／0%</option><option value="skip">內容差很多，營養先不計</option></select></div>
+    <div class="field"><label>備註（可留白）</label><input id="actualNote" placeholder="例如：太飽、外食臨時更換、只吃幾口"></div>
+    <div class="toast-note">營養資料來自內建估值、妳輸入的包裝標示或自訂食物；品牌、烹調與份量仍會造成誤差。</div>
+  </div>
+  <div class="toast-actions"><button class="btn" id="saveActual">儲存實際執行</button><button class="btn danger" id="clearActual">清除這筆</button></div>
+</div>
+
+<div class="toast-backdrop" id="chatgptPasteBackdrop"></div>
+<div class="actual-toast" id="chatgptPasteToast" role="dialog" aria-modal="true" aria-labelledby="chatgptPasteTitle">
+  <div class="toast-head"><div><div class="label">飲食紀錄合併匯入</div><div class="toast-title" id="chatgptPasteTitle">貼上 ChatGPT 紀錄</div></div><button class="toast-close" id="closeChatgptPaste" aria-label="關閉">×</button></div>
+  <div class="toast-form">
+    <div class="toast-note">只接受固定的 <b>mengjianlu_meals_patch_v1</b> JSON，可包含餐次、補充劑或兩者。可以貼純 JSON，或完整的 <code>```json ... ```</code> 程式碼區塊；不會使用 AI 猜格式。</div>
+    <textarea id="chatgptPasteInput" class="chatgpt-paste-text" spellcheck="false" placeholder="貼上 ChatGPT 產生的 JSON…"></textarea>
+    <div class="actions"><button class="btn" id="previewChatgptPaste">解析並預覽</button><button class="btn secondary" id="clearChatgptPaste">清空</button><a class="btn secondary" href="https://virbunny.github.io/mjlog/猛健錄_ChatGPT飲食紀錄輸出格式規格_V1.md" download style="display:inline-block;text-decoration:none">下載輸出格式規格</a></div>
+    <div class="paste-error" id="chatgptPasteError" hidden></div>
+    <div id="chatgptPastePreview" hidden>
+      <div class="paste-summary" id="chatgptPasteSummary"></div>
+      <div class="paste-bulk" id="chatgptConflictBulk" hidden><button class="smallbtn" id="chatgptSkipAll">衝突全部略過</button><button class="smallbtn edit-shot" id="chatgptOverwriteAll">衝突全部覆蓋</button></div>
+      <div class="paste-preview" id="chatgptPastePreviewList"></div>
+      <div class="libsync-section" id="chatgptLibrarySyncSection" hidden><div class="libsync-title">同步常吃食物庫</div><div class="paste-summary" id="chatgptLibrarySummary"></div><div class="libsync-list" id="chatgptLibraryPreview"></div></div>
+      <div class="toast-actions"><button class="btn" id="applyChatgptPaste">確認匯入</button><button class="btn secondary" id="cancelChatgptPaste">取消</button></div>
+      <div class="toast-note">匯入只會改動上方列出的飲食「實際執行」餐次、常吃食物庫同步項目與當日補充劑紀錄；固定補充劑清單、注射、體重、藥物庫存、設定與每日症狀不會被修改。成功後可用「復原上次匯入」還原。</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-inner"><button class="btn secondary" id="installBtn" style="display:none">安裝猛健錄</button><button class="btn" id="quickFood">記飲食</button><button class="btn secondary" id="quickShot">記一針</button></div></div>
+<script id="inline-nutrition-full-js">
+window.NUTRITION_FULL_VERSION='0.6.4';
+const FULL_NUTRIENT_META=[
+  {key:'kcal',label:'熱量',unit:'kcal',digits:0,group:'macro'},
+  {key:'protein',label:'蛋白質',unit:'g',digits:1,group:'macro'},
+  {key:'carbs',label:'碳水化合物',unit:'g',digits:1,group:'macro'},
+  {key:'fat',label:'脂肪',unit:'g',digits:1,group:'macro'},
+  {key:'fiber',label:'膳食纖維',unit:'g',digits:1,group:'macro'},
+  {key:'sugar',label:'糖',unit:'g',digits:1,group:'macro'},
+  {key:'saturatedFat',label:'飽和脂肪',unit:'g',digits:1,group:'macro'},
+  {key:'transFat',label:'反式脂肪',unit:'g',digits:1,group:'macro'},
+  {key:'cholesterol',label:'膽固醇',unit:'mg',digits:0,group:'macro'},
+  {key:'vitaminA',label:'維生素 A',unit:'µg RAE',digits:0,group:'vitamin'},
+  {key:'vitaminB1',label:'維生素 B1',unit:'mg',digits:2,group:'vitamin'},
+  {key:'vitaminB2',label:'維生素 B2',unit:'mg',digits:2,group:'vitamin'},
+  {key:'vitaminB3',label:'菸鹼素 B3',unit:'mg',digits:1,group:'vitamin'},
+  {key:'vitaminB5',label:'泛酸 B5',unit:'mg',digits:1,group:'vitamin'},
+  {key:'vitaminB6',label:'維生素 B6',unit:'mg',digits:2,group:'vitamin'},
+  {key:'biotin',label:'生物素 B7',unit:'µg',digits:0,group:'vitamin'},
+  {key:'folate',label:'葉酸 B9',unit:'µg',digits:0,group:'vitamin'},
+  {key:'vitaminB12',label:'維生素 B12',unit:'µg',digits:1,group:'vitamin'},
+  {key:'vitaminC',label:'維生素 C',unit:'mg',digits:1,group:'vitamin'},
+  {key:'vitaminD',label:'維生素 D',unit:'µg',digits:1,group:'vitamin'},
+  {key:'vitaminE',label:'維生素 E',unit:'mg',digits:1,group:'vitamin'},
+  {key:'vitaminK',label:'維生素 K',unit:'µg',digits:0,group:'vitamin'},
+  {key:'choline',label:'膽鹼',unit:'mg',digits:1,group:'vitamin'},
+  {key:'calcium',label:'鈣',unit:'mg',digits:0,group:'mineral'},
+  {key:'iron',label:'鐵',unit:'mg',digits:1,group:'mineral'},
+  {key:'zinc',label:'鋅',unit:'mg',digits:1,group:'mineral'},
+  {key:'sodium',label:'鈉',unit:'mg',digits:0,group:'mineral'},
+  {key:'magnesium',label:'鎂',unit:'mg',digits:1,group:'mineral'},
+  {key:'potassium',label:'鉀',unit:'mg',digits:0,group:'mineral'},
+  {key:'phosphorus',label:'磷',unit:'mg',digits:0,group:'mineral'},
+  {key:'copper',label:'銅',unit:'mg',digits:2,group:'mineral'},
+  {key:'selenium',label:'硒',unit:'µg',digits:1,group:'mineral'},
+  {key:'manganese',label:'錳',unit:'mg',digits:2,group:'mineral'},
+  {key:'iodine',label:'碘',unit:'µg',digits:0,group:'mineral'},
+  {key:'omega3',label:'Omega-3',unit:'mg',digits:0,group:'fatty'},
+  {key:'epa',label:'EPA',unit:'mg',digits:0,group:'fatty'},
+  {key:'dha',label:'DHA',unit:'mg',digits:0,group:'fatty'}
+];
+const FULL_NUTRIENT_BY_KEY=Object.fromEntries(FULL_NUTRIENT_META.map(x=>[x.key,x]));
+const FULL_CORE_KEYS=new Set(['kcal','protein','carbs','fat','fiber','calcium','iron','zinc','sodium']);
+const FULL_SUPPLEMENT_EDIT_KEYS=FULL_NUTRIENT_META.filter(x=>!['calcium','iron','zinc','sodium'].includes(x.key)).map(x=>x.key);
+function fullFiniteNumber(v){if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)&&n>=0?n:null}
+function normalizeFullNutritionObject(raw,label){
+  if(raw===undefined||raw===null||raw==='')return {};
+  if(typeof raw!=='object'||Array.isArray(raw))throw Error((label||'營養成分')+' 必須是物件');
+  const out={};
+  for(const [k,v] of Object.entries(raw)){
+    if(k==='custom')continue;
+    if(!FULL_NUTRIENT_BY_KEY[k])throw Error((label||'營養成分')+' 不支援欄位 '+k);
+    const n=fullFiniteNumber(v);if(n===null){if(v!==null&&v!==''&&v!==undefined)throw Error((label||'營養成分')+' '+k+' 必須是非負數');continue}
+    out[k]=n;
+  }
+  if(raw.custom!==undefined){
+    if(!Array.isArray(raw.custom))throw Error((label||'營養成分')+' custom 必須是陣列');
+    out.custom=raw.custom.map((x,i)=>{
+      if(!x||typeof x!=='object'||Array.isArray(x))throw Error((label||'營養成分')+' custom['+i+'] 格式錯誤');
+      const name=String(x.name||'').trim(),unit=String(x.unit||'').trim(),value=fullFiniteNumber(x.value);
+      if(!name||name.length>120||!unit||unit.length>20||value===null)throw Error((label||'營養成分')+' custom['+i+'] 缺少有效 name/value/unit');
+      return {name,value,unit};
+    });
+  }
+  return out;
+}
+function normalizeExtendedNutritionObject(raw,label){
+  const all=normalizeFullNutritionObject(raw,label),out={};
+  for(const [k,v] of Object.entries(all)){if(k==='custom'||!FULL_CORE_KEYS.has(k))out[k]=structuredClone(v)}
+  return out;
+}
+function fullFormat(meta,v){if(v===null||v===undefined||!Number.isFinite(Number(v)))return '—';const n=Number(v),d=meta?.digits??1;return n.toLocaleString('zh-TW',{maximumFractionDigits:d,minimumFractionDigits:0})+' '+(meta?.unit||'')}
+function fullNutritionCompactText(nutrition){
+  const n=nutrition&&typeof nutrition==='object'?nutrition:{},parts=[];
+  for(const meta of FULL_NUTRIENT_META){if(Object.prototype.hasOwnProperty.call(n,meta.key)&&fullFiniteNumber(n[meta.key])!==null)parts.push(meta.label+' '+fullFormat(meta,n[meta.key]))}
+  if(Array.isArray(n.custom))for(const c of n.custom)parts.push(c.name+' '+c.value+' '+c.unit);
+  return parts.length>6?parts.slice(0,6).join('・')+'・另 '+(parts.length-6)+' 項':parts.join('・');
+}
+const INGREDIENT_ALIASES={
+  '維生素c':'vitaminC','vitaminc':'vitaminC','b12':'vitaminB12','維生素b12':'vitaminB12',
+  '生物素':'biotin','維生素b7':'biotin','維生素d':'vitaminD','維生素d3':'vitaminD',
+  '維生素a':'vitaminA','維生素e':'vitaminE','維生素k':'vitaminK',
+  '維生素b1':'vitaminB1','維生素b2':'vitaminB2','維生素b3':'vitaminB3','菸鹼素':'vitaminB3',
+  '維生素b5':'vitaminB5','泛酸':'vitaminB5','維生素b6':'vitaminB6','葉酸':'folate','維生素b9':'folate',
+  '熱量':'kcal','蛋白質':'protein','碳水化合物':'carbs','脂肪':'fat','膳食纖維':'fiber','糖':'sugar','飽和脂肪':'saturatedFat','反式脂肪':'transFat','膽固醇':'cholesterol','鈣':'calcium','鐵':'iron','鋅':'zinc','鈉':'sodium','鎂':'magnesium','鉀':'potassium','磷':'phosphorus','銅':'copper','硒':'selenium','錳':'manganese','碘':'iodine',
+  'omega-3':'omega3','omega3':'omega3','epa':'epa','dha':'dha','膽鹼':'choline'
+};
+function fullNormalizeUnit(u){const s=String(u||'').trim();if(/^(μg|ug|mcg)$/i.test(s))return 'µg';if(/^mg$/i.test(s))return 'mg';if(/^g$/i.test(s))return 'g';if(/^iu$/i.test(s))return 'IU';if(/^kcal$/i.test(s))return 'kcal';return s}
+function parseIngredientNutrition(text,structured){
+  const standard={},custom=[],seen=structured&&typeof structured==='object'?structured:{};
+  const seenCustom=new Set(Array.isArray(seen.custom)?seen.custom.map(c=>String(c.name||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'')+'|'+fullNormalizeUnit(c.unit)):[]);
+  String(text||'').split(/[、，,；;＋+]/).map(x=>x.trim()).filter(Boolean).forEach(part=>{
+    const m=part.match(/^(.+?)\s*(?:約)?\s*(\d+(?:\.\d+)?)\s*(µg|μg|ug|mcg|mg|g|IU|kcal)$/i);if(!m)return;
+    const rawName=m[1].trim(),value=Number(m[2]),unit=fullNormalizeUnit(m[3]),norm=rawName.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+    const key=INGREDIENT_ALIASES[norm];
+    if(key&&FULL_NUTRIENT_BY_KEY[key]&&FULL_NUTRIENT_BY_KEY[key].unit===unit){if(!Object.prototype.hasOwnProperty.call(seen,key))standard[key]=value;return}
+    const cid=norm+'|'+unit;if(!seenCustom.has(cid)){custom.push({name:rawName,value,unit});seenCustom.add(cid)}
+  });
+  return {standard,custom};
+}
+function fullAdd(map,key,value){const n=fullFiniteNumber(value);if(n===null)return;map[key]=(map[key]||0)+n}
+function fullAddCustom(map,item,factor){
+  const value=fullFiniteNumber(item?.value);if(value===null)return;const unit=fullNormalizeUnit(item.unit),name=String(item.name||'').trim();if(!name||!unit)return;
+  const id=name.normalize('NFKC').toLowerCase().replace(/\s+/g,'')+'|'+unit;
+  if(!map[id])map[id]={name,unit,value:0};map[id].value+=value*(factor||1);
+}
+function fullCollectDiet(date){
+  const standard={},custom={};const day=getMenuDay(date),log=getMenuLog(date);
+  for(const meal of day.meals){
+    const a=log.actual?.[meal.key];
+    if(a){
+      if(a.mode==='none')continue;
+      if(Array.isArray(a.foods)&&a.foods.length){
+        for(const food of a.foods){
+          const q=Number(food.qty||1);
+          for(const meta of FULL_NUTRIENT_META){
+            if(FULL_CORE_KEYS.has(meta.key)&&Object.prototype.hasOwnProperty.call(food,meta.key))fullAdd(standard,meta.key,Number(food[meta.key])*q);
+          }
+          const extra=food.extraNutrition&&typeof food.extraNutrition==='object'?food.extraNutrition:{};
+          for(const [k,v] of Object.entries(extra)){if(k==='custom')continue;if(FULL_NUTRIENT_BY_KEY[k])fullAdd(standard,k,Number(v)*q)}
+          if(Array.isArray(extra.custom))extra.custom.forEach(c=>fullAddCustom(custom,c,q));
+        }
+      }else if(a.nutrients){
+        for(const k of FULL_CORE_KEYS)if(Object.prototype.hasOwnProperty.call(a.nutrients,k))fullAdd(standard,k,a.nutrients[k]);
+      }
+    }else if(log.done?.[meal.key]){
+      for(const k of FULL_CORE_KEYS)if(Object.prototype.hasOwnProperty.call(meal,k))fullAdd(standard,k,meal[k]);
+    }
+  }
+  return {standard,custom};
+}
+function fullCollectSupplements(date){
+  const standard={},custom={},logs=db.supplements?.logs?.[date]||{};
+  for(const entry of Object.values(logs)){
+    const s=entry?.snapshot;if(!s)continue;
+    const n=s.nutrition&&typeof s.nutrition==='object'?s.nutrition:{};
+    for(const [k,v] of Object.entries(n)){if(k==='custom')continue;if(FULL_NUTRIENT_BY_KEY[k])fullAdd(standard,k,v)}
+    if(Array.isArray(n.custom))n.custom.forEach(c=>fullAddCustom(custom,c,1));
+    const parsed=parseIngredientNutrition(s.ingredients,n);
+    for(const [k,v] of Object.entries(parsed.standard))fullAdd(standard,k,v);
+    parsed.custom.forEach(c=>fullAddCustom(custom,c,1));
+  }
+  return {standard,custom};
+}
+function fullTargetText(key){
+  const t=db.settings?.nutritionTargets||{};
+  if(key==='sodium')return '提醒 '+Number(t.sodiumWarn||1500).toLocaleString('zh-TW')+' / 上限 '+Number(t.sodium||2000).toLocaleString('zh-TW')+' mg';
+  if(key==='potassium')return '上限 '+Number(t.potassium||2500).toLocaleString('zh-TW')+' mg';
+  if(['kcal','protein','fiber','calcium','iron','zinc'].includes(key)&&Number(t[key]||0)>0){const m=FULL_NUTRIENT_BY_KEY[key];return fullFormat(m,t[key])}
+  return '—';
+}
+function fullCustomRows(dietCustom,supCustom){
+  const ids=new Set([...Object.keys(dietCustom||{}),...Object.keys(supCustom||{})]),rows=[];
+  for(const id of ids){
+    const d=dietCustom?.[id]||null,s=supCustom?.[id]||null,base=d||s;if(!base)continue;
+    rows.push({name:base.name,unit:base.unit,diet:d?Number(d.value):null,supplement:s?Number(s.value):null,total:Number(d?.value||0)+Number(s?.value||0)});
+  }
+  return rows.sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
+}
+function renderFullNutrition(date){
+  const host=document.getElementById('fullNutritionTable'),customHost=document.getElementById('fullNutritionCustom');if(!host||!customHost)return;
+  const diet=fullCollectDiet(date),sup=fullCollectSupplements(date);
+  const rows=FULL_NUTRIENT_META.map(meta=>{
+    const dv=Object.prototype.hasOwnProperty.call(diet.standard,meta.key)?diet.standard[meta.key]:null;
+    const sv=Object.prototype.hasOwnProperty.call(sup.standard,meta.key)?sup.standard[meta.key]:null;
+    const tv=dv===null&&sv===null?null:Number(dv||0)+Number(sv||0);
+    return '<tr><th>'+meta.label+'</th><td>'+fullFormat(meta,dv)+'</td><td>'+fullFormat(meta,sv)+'</td><td><b>'+fullFormat(meta,tv)+'</b></td><td>'+fullTargetText(meta.key)+'</td></tr>';
+  }).join('');
+  host.innerHTML='<div class="full-nutrition-scroll"><table class="full-nutrition-table"><thead><tr><th>營養素</th><th>飲食</th><th>補充劑</th><th>合計</th><th>目標／上限</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  const custom=fullCustomRows(diet.custom,sup.custom);
+  customHost.innerHTML=custom.length?'<div class="full-custom-title">其他已記錄成分</div><div class="full-nutrition-scroll"><table class="full-nutrition-table"><thead><tr><th>成分</th><th>飲食</th><th>補充劑</th><th>合計</th></tr></thead><tbody>'+custom.map(x=>'<tr><th>'+esc(x.name)+'</th><td>'+(x.diet===null?'—':x.diet.toLocaleString('zh-TW',{maximumFractionDigits:2})+' '+esc(x.unit))+'</td><td>'+(x.supplement===null?'—':x.supplement.toLocaleString('zh-TW',{maximumFractionDigits:2})+' '+esc(x.unit))+'</td><td><b>'+x.total.toLocaleString('zh-TW',{maximumFractionDigits:2})+' '+esc(x.unit)+'</b></td></tr>').join('')+'</tbody></table></div>':'';
+}
+function renderSupplementExtendedFields(){
+  const host=document.getElementById('supplementExtendedFields');if(!host)return;
+  host.innerHTML=FULL_SUPPLEMENT_EDIT_KEYS.map(key=>{const m=FULL_NUTRIENT_BY_KEY[key];return '<div class="field"><label>'+m.label+' '+m.unit+'</label><input type="number" min="0" step="any" data-supp-ext="'+key+'" placeholder="選填"></div>'}).join('');
+}
+function readSupplementExtendedNutrition(){const out={};document.querySelectorAll('[data-supp-ext]').forEach(el=>{if(el.value!=='')out[el.dataset.suppExt]=Number(el.value)});return out}
+function fillSupplementExtendedNutritionFields(n){document.querySelectorAll('[data-supp-ext]').forEach(el=>{el.value=n&&Object.prototype.hasOwnProperty.call(n,el.dataset.suppExt)?n[el.dataset.suppExt]:''})}
+function clearSupplementExtendedNutritionFields(){fillSupplementExtendedNutritionFields({})}
+
+</script>
+<script id="inline-supplements-js">
+window.SUPPLEMENTS_MODULE_VERSION='0.6.4';
+/* 猛健錄 V0.5.0｜每日固定補充劑 */
+let supplementEditId=null;
+
+function supplementNullableNumber(v){
+  if(v===null||v===undefined||v==='')return null;
+  const n=Number(v);
+  return Number.isFinite(n)&&n>=0?n:null;
+}
+function normalizeSupplementItem(x){
+  const nutrition=x&&typeof x.nutrition==='object'&&!Array.isArray(x.nutrition)?x.nutrition:{};
+  return {id:String(x?.id||('supp_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8))),name:String(x?.name||'').trim().slice(0,120),dose:String(x?.dose||'').trim().slice(0,120),timing:String(x?.timing||'任意時間').trim().slice(0,60),ingredients:String(x?.ingredients||'').trim().slice(0,500),note:String(x?.note||'').trim().slice(0,500),active:x?.active!==false,nutrition:normalizeFullNutritionObject(nutrition,'補充劑營養'),createdAt:String(x?.createdAt||new Date().toISOString()),updatedAt:String(x?.updatedAt||x?.createdAt||new Date().toISOString())};
+}
+function normalizeSupplementsData(raw){
+  const src=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+  const items=Array.isArray(src.items)?src.items.map(normalizeSupplementItem).filter(x=>x.name):[];
+  const logs=src.logs&&typeof src.logs==='object'&&!Array.isArray(src.logs)?src.logs:{};
+  const cleanLogs={};
+  for(const [date,entries] of Object.entries(logs)){
+    if(!entries||typeof entries!=='object'||Array.isArray(entries))continue;
+    cleanLogs[date]={};
+    for(const [id,entry] of Object.entries(entries)){
+      if(!entry||typeof entry!=='object')continue;
+      const snapshot=normalizeSupplementItem(entry.snapshot||{id,name:entry.name||'已刪除補充劑',dose:entry.dose||'',timing:entry.timing||'',ingredients:entry.ingredients||'',note:entry.note||'',nutrition:entry.nutrition||{}});
+      cleanLogs[date][id]={takenAt:String(entry.takenAt||''),snapshot};
+    }
+    if(!Object.keys(cleanLogs[date]).length)delete cleanLogs[date];
+  }
+  return {items,logs:cleanLogs};
+}
+function supplementSnapshot(item){
+  const x=normalizeSupplementItem(item);
+  return {id:x.id,name:x.name,dose:x.dose,timing:x.timing,ingredients:x.ingredients,note:x.note,active:x.active,nutrition:structuredClone(x.nutrition),createdAt:x.createdAt,updatedAt:x.updatedAt};
+}
+function supplementNutrientsForDate(date){
+  const out={count:0,details:[]};FULL_NUTRIENT_META.forEach(m=>out[m.key]=0);
+  const logs=db?.supplements?.logs?.[date]||{};
+  for(const entry of Object.values(logs)){if(!entry?.snapshot)continue;out.count++;const n=entry.snapshot.nutrition||{};for(const meta of FULL_NUTRIENT_META){if(Object.prototype.hasOwnProperty.call(n,meta.key)&&fullFiniteNumber(n[meta.key])!==null)out[meta.key]+=Number(n[meta.key])}out.details.push(entry.snapshot.name||'補充劑')}
+  return out;
+}
+function mergeSupplementNutrientsInto(total,date){
+  if(!total||!date)return total;
+  const s=supplementNutrientsForDate(date);
+  for(const k of ['kcal','protein','carbs','fat','fiber','calcium','iron','zinc','sodium'])total[k]=Number(total[k]||0)+Number(s[k]||0);
+  total._supplementCount=s.count;
+  return total;
+}
+function supplementNutritionText(item){
+  const direct=fullNutritionCompactText(item?.nutrition||{});if(direct)return direct;
+  const parsed=parseIngredientNutrition(item?.ingredients||'',{}),parts=[];
+  for(const [k,v] of Object.entries(parsed.standard)){const m=FULL_NUTRIENT_BY_KEY[k];parts.push(m.label+' '+fullFormat(m,v))}
+  parsed.custom.forEach(c=>parts.push(c.name+' '+c.value+' '+c.unit));
+  return parts.length>6?parts.slice(0,6).join('・')+'・另 '+(parts.length-6)+' 項':parts.join('・');
+}
+function supplementTodayRows(date){
+  const items=db.supplements?.items||[],logs=db.supplements?.logs?.[date]||{},rows=[];
+  for(const item of items){
+    if(item.active||logs[item.id])rows.push({id:item.id,item,logged:logs[item.id]||null,historical:false});
+  }
+  for(const [id,entry] of Object.entries(logs)){
+    if(items.some(x=>x.id===id))continue;
+    rows.push({id,item:entry.snapshot,logged:entry,historical:true});
+  }
+  return rows.sort((a,b)=>String(a.item.timing||'').localeCompare(String(b.item.timing||''),'zh-Hant')||String(a.item.name||'').localeCompare(String(b.item.name||''),'zh-Hant'));
+}
+function renderSupplements(){
+  if(typeof supplementDate==='undefined'||!db?.supplements)return;
+  const date=supplementDate.value||ymd(),rows=supplementTodayRows(date),logs=db.supplements.logs[date]||{};
+  supplementTodayList.innerHTML=rows.length?rows.map(r=>{
+    const checked=!!logs[r.id],meta=[r.item.dose,r.item.timing,r.item.ingredients].filter(Boolean).map(esc).join('｜'),nut=supplementNutritionText(r.item);
+    return '<div class="supplement-row '+(!r.item.active?'inactive':'')+'"><label class="supplement-check"><input type="checkbox" data-supplement-taken="'+esc(r.id)+'" '+(checked?'checked':'')+'><span><span class="supplement-name">'+esc(r.item.name)+'</span>'+(r.historical?' <span class="badge">歷史項目</span>':'')+'<div class="supplement-meta">'+(meta||'未填劑量／時段')+(nut?'<br>'+esc(nut):'')+(r.item.note?'<br>備註：'+esc(r.item.note):'')+'</div></span></label></div>';
+  }).join(''):'<div class="empty">尚未建立固定補充劑。</div>';
+  supplementTodayList.querySelectorAll('[data-supplement-taken]').forEach(el=>el.onchange=()=>toggleSupplementTaken(date,el.dataset.supplementTaken,el.checked));
+
+  const sum=supplementNutrientsForDate(date);
+  const parts=[];
+  if(sum.calcium)parts.push('鈣 '+nfmt(sum.calcium,0)+' mg');
+  if(sum.iron)parts.push('鐵 '+nfmt(sum.iron,1)+' mg');
+  if(sum.zinc)parts.push('鋅 '+nfmt(sum.zinc,1)+' mg');
+  if(sum.sodium)parts.push('鈉 '+nfmt(sum.sodium,0)+' mg');
+  supplementDaySummary.innerHTML='<b>'+fmtDate(date)+'：</b>已勾選 '+sum.count+' 項'+(parts.length?'｜計入營養：'+parts.join('・'):'｜目前沒有可計入的鈣／鐵／鋅／鈉數值');
+
+  const items=db.supplements.items||[];
+  supplementMasterList.innerHTML=items.length?items.map(item=>{
+    const meta=[item.dose,item.timing,item.ingredients].filter(Boolean).map(esc).join('｜'),nut=supplementNutritionText(item);
+    return '<div class="supplement-row '+(!item.active?'inactive':'')+'"><div><span class="supplement-name">'+esc(item.name)+'</span> '+(item.active?'<span class="badge">每日啟用</span>':'<span class="badge">已停用</span>')+'<div class="supplement-meta">'+(meta||'未填劑量／成分')+(nut?'<br>'+esc(nut):'')+(item.note?'<br>備註：'+esc(item.note):'')+'</div></div><div class="supplement-tools"><button class="smallbtn edit-shot" data-supplement-edit="'+esc(item.id)+'">編輯</button><button class="smallbtn" data-supplement-toggle="'+esc(item.id)+'">'+(item.active?'停用':'啟用')+'</button><button class="smallbtn delete-shot" data-supplement-delete="'+esc(item.id)+'">刪除</button></div></div>';
+  }).join(''):'<div class="hint">尚未新增固定補充劑。</div>';
+  supplementMasterList.querySelectorAll('[data-supplement-edit]').forEach(b=>b.onclick=()=>openSupplementEdit(b.dataset.supplementEdit));
+  supplementMasterList.querySelectorAll('[data-supplement-toggle]').forEach(b=>b.onclick=()=>toggleSupplementActive(b.dataset.supplementToggle));
+  supplementMasterList.querySelectorAll('[data-supplement-delete]').forEach(b=>b.onclick=()=>deleteSupplementItem(b.dataset.supplementDelete));
+}
+function toggleSupplementTaken(date,id,checked){
+  if(!db.supplements.logs[date])db.supplements.logs[date]={};
+  if(checked){
+    const item=db.supplements.items.find(x=>x.id===id);
+    if(!item)return;
+    db.supplements.logs[date][id]={takenAt:new Date().toISOString(),snapshot:supplementSnapshot(item)};
+  }else{
+    delete db.supplements.logs[date][id];
+    if(!Object.keys(db.supplements.logs[date]).length)delete db.supplements.logs[date];
+  }
+  save();
+}
+function readSupplementForm(){
+  const name=supplementName.value.trim();if(!name){alert('請輸入補充劑名稱');return null}
+  const existing=supplementEditId?db.supplements.items.find(x=>x.id===supplementEditId):null;
+  return normalizeSupplementItem({...(existing||{}),id:existing?.id||uid('supp'),name,dose:supplementDose.value.trim(),timing:supplementTiming.value||'任意時間',ingredients:supplementIngredients.value.trim(),note:supplementNote.value.trim(),active:existing?.active!==false,nutrition:{calcium:supplementCalcium.value===''?null:Number(supplementCalcium.value),iron:supplementIron.value===''?null:Number(supplementIron.value),zinc:supplementZinc.value===''?null:Number(supplementZinc.value),sodium:supplementSodium.value===''?null:Number(supplementSodium.value),...readSupplementExtendedNutrition()},createdAt:existing?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()});
+}
+function clearSupplementForm(){
+  supplementEditId=null;[supplementName,supplementDose,supplementIngredients,supplementCalcium,supplementIron,supplementZinc,supplementSodium,supplementNote].forEach(x=>x.value='');supplementTiming.value='早餐後';clearSupplementExtendedNutritionFields();saveSupplementItem.textContent='加入固定補充劑';cancelSupplementEdit.style.display='none';
+}
+function saveSupplementItemRecord(){
+  const item=readSupplementForm();if(!item)return;
+  const i=db.supplements.items.findIndex(x=>x.id===item.id);
+  if(i>=0)db.supplements.items[i]=item;else db.supplements.items.push(item);
+  clearSupplementForm();supplementEditorDetails.open=false;save();
+}
+function openSupplementEdit(id){
+  const item=db.supplements.items.find(x=>x.id===id);if(!item)return;supplementEditId=id;supplementEditorDetails.open=true;supplementName.value=item.name||'';supplementDose.value=item.dose||'';supplementTiming.value=item.timing||'任意時間';supplementIngredients.value=item.ingredients||'';supplementNote.value=item.note||'';supplementCalcium.value=item.nutrition?.calcium??'';supplementIron.value=item.nutrition?.iron??'';supplementZinc.value=item.nutrition?.zinc??'';supplementSodium.value=item.nutrition?.sodium??'';fillSupplementExtendedNutritionFields(item.nutrition||{});saveSupplementItem.textContent='儲存修改';cancelSupplementEdit.style.display='inline-block';supplementName.focus();
+}
+function toggleSupplementActive(id){
+  const item=db.supplements.items.find(x=>x.id===id);if(!item)return;
+  item.active=!item.active;item.updatedAt=new Date().toISOString();save();
+}
+function deleteSupplementItem(id){
+  const item=db.supplements.items.find(x=>x.id===id);if(!item)return;
+  const usedDates=Object.entries(db.supplements.logs||{}).filter(([,v])=>v&&v[id]).length;
+  const msg='確定刪除「'+item.name+'」？'+(usedDates?'\n過去 '+usedDates+' 天的已服用紀錄會保留為歷史快照，不會一起刪除。':'');
+  if(!confirm(msg))return;
+  db.supplements.items=db.supplements.items.filter(x=>x.id!==id);
+  if(supplementEditId===id)clearSupplementForm();
+  save();
+}
+function initSupplementsUI(){
+  renderSupplementExtendedFields();saveSupplementItem.onclick=saveSupplementItemRecord;cancelSupplementEdit.onclick=clearSupplementForm;supplementDate.onchange=()=>renderSupplements();
+}
+
+</script>
+<script>
+const APP_VERSION='0.6.4';
+const KEY='mengjianlu_v030';
+const PREV_KEYS=['mengjianlu_v024','mengjianlu_v023','mengjianlu_v022','mengjianlu_v021','mengjianlu_v020','mengjianlu_v016','mengjianlu_v015','mengjianlu_v014','mengjianlu_v013','mengjianlu_v012','mengjianlu_v011'];
+const LEGACY_KEY='mj_helper_v010';
+const LEGACY_DEMO_BACKUP_KEYS=['mengjianlu_demo_backup_v030','mengjianlu_demo_backup_v024','mengjianlu_demo_backup_v023','mengjianlu_demo_backup_v022','mengjianlu_demo_backup_v020'];
+const MEALS_PATCH_UNDO_KEY='mengjianlu_meals_patch_undo_v030';
+const defaultMenu=[
+  {label:'週一',kind:'工作日',meals:[
+    {key:'breakfast',name:'早餐',text:'水煮蛋 2 顆＋無糖豆漿 400 ml＋全麥吐司 1 片＋香蕉 1 根',protein:27,starch:'全麥吐司',kcal:450,carbs:50,fat:16,fiber:7,calcium:180,iron:4,zinc:2},
+    {key:'lunch',name:'午餐',text:'雞胸／去皮雞腿 120 g＋半碗飯＋青菜',protein:28,starch:'半碗飯',kcal:390,carbs:45,fat:9,fiber:5,calcium:100,iron:2,zinc:2.5},
+    {key:'snack',name:'加餐',text:'無糖希臘優格 1 杯',protein:10,starch:'—',kcal:120,carbs:12,fat:3,fiber:0,calcium:180,iron:0.2,zinc:1},
+    {key:'dinner',name:'晚餐',text:'板豆腐 150 g＋毛豆 50 g＋杏鮑菇＋小地瓜 1 條',protein:18,starch:'小地瓜',kcal:400,carbs:55,fat:11,fiber:10,calcium:300,iron:5,zinc:3}]},
+  {label:'週二',kind:'工作日',meals:[
+    {key:'breakfast',name:'早餐',text:'即食燕麥 35 g＋鮮奶 300 ml＋半根香蕉＋蛋 1 顆',protein:20,starch:'燕麥',kcal:480,carbs:58,fat:18,fiber:7,calcium:350,iron:3,zinc:2.5},
+    {key:'lunch',name:'午餐',text:'瘦豬肉 120 g＋半碗飯＋青菜',protein:26,starch:'半碗飯',kcal:420,carbs:45,fat:12,fiber:5,calcium:100,iron:3,zinc:4},
+    {key:'snack',name:'加餐',text:'高蛋白飲 1 份',protein:20,starch:'—',kcal:160,carbs:12,fat:3,fiber:2,calcium:250,iron:1,zinc:1.5},
+    {key:'dinner',name:'晚餐',text:'蝦仁 100 g＋馬鈴薯 1 顆＋青菜',protein:22,starch:'馬鈴薯',kcal:360,carbs:45,fat:8,fiber:7,calcium:130,iron:2.5,zinc:2}]},
+  {label:'週三',kind:'工作日',meals:[
+    {key:'breakfast',name:'早餐',text:'水煮蛋 2 顆＋無糖豆漿 400 ml＋全麥吐司 1 片',protein:27,starch:'全麥吐司',kcal:350,carbs:25,fat:16,fiber:4,calcium:170,iron:3.5,zinc:2},
+    {key:'lunch',name:'午餐',text:'水煮鮪魚 1 罐＋豆腐 100 g＋半碗飯＋青菜',protein:23,starch:'半碗飯',kcal:420,carbs:45,fat:12,fiber:5,calcium:250,iron:4,zinc:2.5},
+    {key:'snack',name:'加餐',text:'無糖優格 1 杯',protein:10,starch:'—',kcal:120,carbs:12,fat:3,fiber:0,calcium:180,iron:0.2,zinc:1},
+    {key:'dinner',name:'晚餐',text:'雞肉 120 g＋玉米 1 份＋青菜',protein:28,starch:'玉米',kcal:420,carbs:45,fat:12,fiber:7,calcium:100,iron:2.5,zinc:2.5}]},
+  {label:'週四',kind:'工作日',meals:[
+    {key:'breakfast',name:'早餐',text:'即食燕麥 35 g＋鮮奶 300 ml＋蛋 1 顆',protein:20,starch:'燕麥',kcal:400,carbs:39,fat:17,fiber:5,calcium:350,iron:3,zinc:2.5},
+    {key:'lunch',name:'午餐',text:'蝦仁 100 g＋毛豆 50 g＋半碗飯＋青菜',protein:28,starch:'半碗飯',kcal:430,carbs:48,fat:12,fiber:8,calcium:160,iron:3.5,zinc:2.5},
+    {key:'snack',name:'加餐',text:'無糖豆漿 300 ml',protein:9,starch:'—',kcal:100,carbs:6,fat:4,fiber:1.5,calcium:75,iron:1.5,zinc:1},
+    {key:'dinner',name:'晚餐',text:'豆腐 200 g＋瘦肉 60 g＋馬鈴薯＋杏鮑菇',protein:28,starch:'馬鈴薯',kcal:430,carbs:45,fat:15,fiber:8,calcium:350,iron:5,zinc:4}]},
+  {label:'週五',kind:'工作日',meals:[
+    {key:'breakfast',name:'早餐',text:'水煮蛋 2 顆＋無糖豆漿 400 ml＋香蕉 1 根',protein:24,starch:'香蕉',kcal:380,carbs:35,fat:16,fiber:5,calcium:150,iron:3,zinc:1.8},
+    {key:'lunch',name:'午餐',text:'雞肉 120 g＋半碗飯＋青菜',protein:28,starch:'半碗飯',kcal:390,carbs:45,fat:9,fiber:5,calcium:100,iron:2,zinc:2.5},
+    {key:'snack',name:'加餐',text:'無糖優格 1 杯＋原味堅果 1 小份',protein:13,starch:'—',kcal:200,carbs:14,fat:10,fiber:2,calcium:200,iron:1,zinc:2},
+    {key:'dinner',name:'晚餐',text:'水煮鮪魚 1 罐＋毛豆 50 g＋豆腐 100 g＋小地瓜',protein:29,starch:'小地瓜',kcal:460,carbs:50,fat:15,fiber:9,calcium:300,iron:5,zinc:3.5}]},
+  {label:'週六',kind:'休假日',meals:[
+    {key:'breakfast',name:'早餐／早午餐',text:'蛋 2 顆＋全麥吐司 2 片＋鮮奶 300 ml',protein:27,starch:'全麥吐司',kcal:480,carbs:42,fat:22,fiber:4,calcium:400,iron:3.5,zinc:3},
+    {key:'lunch',name:'午餐',text:'蝦仁 120 g＋馬鈴薯＋杏鮑菇＋青菜',protein:26,starch:'馬鈴薯',kcal:390,carbs:45,fat:8,fiber:8,calcium:130,iron:2.5,zinc:2},
+    {key:'snack',name:'加餐',text:'無糖優格 1 杯',protein:10,starch:'—',kcal:120,carbs:12,fat:3,fiber:0,calcium:180,iron:0.2,zinc:1},
+    {key:'dinner',name:'晚餐',text:'瘦肉 120 g＋半碗飯＋青菜',protein:26,starch:'半碗飯',kcal:420,carbs:45,fat:12,fiber:5,calcium:100,iron:3,zinc:4}]},
+  {label:'週日',kind:'休假日',meals:[
+    {key:'breakfast',name:'早餐',text:'即食燕麥 35 g＋鮮奶 300 ml＋半根香蕉＋蛋 1 顆',protein:20,starch:'燕麥',kcal:480,carbs:58,fat:18,fiber:7,calcium:350,iron:3,zinc:2.5},
+    {key:'lunch',name:'午餐',text:'雞肉 120 g＋半碗飯＋青菜',protein:28,starch:'半碗飯',kcal:390,carbs:45,fat:9,fiber:5,calcium:100,iron:2,zinc:2.5},
+    {key:'snack',name:'加餐',text:'高蛋白飲 1 份',protein:20,starch:'—',kcal:160,carbs:12,fat:3,fiber:2,calcium:250,iron:1,zinc:1.5},
+    {key:'dinner',name:'晚餐',text:'豆腐 150 g＋毛豆 50 g＋杏鮑菇＋小地瓜',protein:18,starch:'小地瓜',kcal:400,carbs:55,fat:11,fiber:10,calcium:300,iron:5,zinc:3}]}
+];
+const baseFoods=[
+  {id:'egg',name:'雞蛋',serving:'1 顆',kcal:72,protein:6.3,carbs:0.4,fat:4.8,fiber:0,calcium:28,iron:0.9,zinc:0.6},
+  {id:'soy300',name:'無糖豆漿',serving:'300 ml',kcal:100,protein:9,carbs:6,fat:4,fiber:1.5,calcium:75,iron:1.5,zinc:1},
+  {id:'milk300',name:'鮮奶',serving:'300 ml',kcal:190,protein:10,carbs:15,fat:10,fiber:0,calcium:330,iron:0.1,zinc:1.2},
+  {id:'yogurt',name:'無糖／希臘優格',serving:'1 杯',kcal:120,protein:10,carbs:12,fat:3,fiber:0,calcium:180,iron:0.2,zinc:1},
+  {id:'tofu100',name:'板豆腐',serving:'100 g',kcal:88,protein:8,carbs:3,fat:5,fiber:1,calcium:200,iron:2.5,zinc:1},
+  {id:'edamame50',name:'毛豆',serving:'50 g',kcal:70,protein:6,carbs:5,fat:3,fiber:2.5,calcium:35,iron:1.3,zinc:0.7},
+  {id:'shrimp100',name:'蝦仁',serving:'100 g',kcal:100,protein:21,carbs:0,fat:1,fiber:0,calcium:70,iron:0.8,zinc:1.5},
+  {id:'tuna',name:'水煮鮪魚',serving:'1 罐',kcal:120,protein:25,carbs:0,fat:1,fiber:0,calcium:15,iron:1.2,zinc:0.8},
+  {id:'chicken120',name:'雞胸／去皮雞腿',serving:'120 g',kcal:200,protein:28,carbs:0,fat:8,fiber:0,calcium:20,iron:1.2,zinc:1.8},
+  {id:'pork120',name:'瘦豬肉',serving:'120 g',kcal:230,protein:26,carbs:0,fat:13,fiber:0,calcium:20,iron:1.5,zinc:3.5},
+  {id:'ricehalf',name:'白飯',serving:'半碗',kcal:140,protein:3,carbs:31,fat:0.3,fiber:0.5,calcium:5,iron:0.4,zinc:0.5},
+  {id:'sweetpotato',name:'小地瓜',serving:'1 條',kcal:130,protein:2,carbs:30,fat:0.2,fiber:3,calcium:30,iron:0.8,zinc:0.3},
+  {id:'potato',name:'馬鈴薯',serving:'1 顆',kcal:150,protein:4,carbs:34,fat:0.2,fiber:3,calcium:12,iron:1.5,zinc:0.5},
+  {id:'oats35',name:'即食燕麥',serving:'35 g',kcal:135,protein:4.5,carbs:23,fat:2.5,fiber:3.5,calcium:20,iron:1.5,zinc:1},
+  {id:'banana',name:'香蕉',serving:'1 根',kcal:105,protein:1.3,carbs:27,fat:0.3,fiber:3,calcium:6,iron:0.3,zinc:0.2},
+  {id:'toast',name:'全麥吐司',serving:'1 片',kcal:75,protein:3,carbs:13,fat:1,fiber:2,calcium:35,iron:0.8,zinc:0.5},
+  {id:'nuts15',name:'原味堅果',serving:'15 g',kcal:90,protein:3,carbs:3,fat:8,fiber:1.5,calcium:20,iron:0.7,zinc:0.8},
+  {id:'proteinDrink',name:'高蛋白飲',serving:'1 份',kcal:160,protein:20,carbs:12,fat:3,fiber:2,calcium:250,iron:1,zinc:1.5},
+  {id:'mushroom100',name:'杏鮑菇',serving:'100 g',kcal:40,protein:3,carbs:7,fat:0.5,fiber:3,calcium:3,iron:0.3,zinc:0.5},
+  {id:'veg',name:'青菜',serving:'1 份',kcal:70,protein:3,carbs:10,fat:2,fiber:4,calcium:100,iron:1.5,zinc:0.5},
+  {id:'corn',name:'玉米',serving:'1 份',kcal:110,protein:3.5,carbs:25,fat:1.5,fiber:3,calcium:4,iron:0.7,zinc:0.6}
+];
+function foodLibrary(){return [...baseFoods,...(db.foodLibrary?.custom||[])]}
+const defaultData={settings:{startWeight:85,goalWeight:70,nutritionTargets:{kcal:1400,protein:80,fiber:25,calcium:1000,iron:10,zinc:8,sodium:2000,sodiumWarn:1500,potassium:2500}},shots:[],weights:[],daily:[],inventory:[],menu:{template:defaultMenu,logs:{}},foodLibrary:{custom:[]},supplements:{items:[],logs:{}},travelDelay:null,reminder:{enabled:false,daysBefore:0,time:'09:00',lastNotifiedKey:null},meta:{appVersion:APP_VERSION}};
+let db=load(); let deferredPrompt=null;
+function upgradeMenuTemplate(tpl){if(!Array.isArray(tpl)||tpl.length!==7)return structuredClone(defaultMenu);return defaultMenu.map((baseDay,i)=>{const oldDay=tpl[i]||{};const oldMeals=Array.isArray(oldDay.meals)?oldDay.meals:[];return {...baseDay,...oldDay,meals:baseDay.meals.map(baseMeal=>{const old=oldMeals.find(m=>m.key===baseMeal.key)||{};return {...baseMeal,...old}})}})}
+function uid(prefix='id'){return prefix+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
+function normalize(x={}){const merged={...structuredClone(defaultData),...x,settings:{...defaultData.settings,...(x.settings||{}),nutritionTargets:{...defaultData.settings.nutritionTargets,...(x.settings?.nutritionTargets||{})}},reminder:{...defaultData.reminder,...(x.reminder||{})},inventory:Array.isArray(x.inventory)?x.inventory:[],meta:{...defaultData.meta,...(x.meta||{}),appVersion:APP_VERSION}};if(!Number(merged.settings.nutritionTargets.sodium||0))merged.settings.nutritionTargets.sodium=2000;if(!Number(merged.settings.nutritionTargets.sodiumWarn||0))merged.settings.nutritionTargets.sodiumWarn=1500;if(!Number(merged.settings.nutritionTargets.potassium||0))merged.settings.nutritionTargets.potassium=2500;merged.shots=(Array.isArray(x.shots)?x.shots:[]).map(s=>({...s,id:s.id||uid('shot')}));merged.weights=(Array.isArray(x.weights)?x.weights:[]).map(w=>({...w,id:w.id||uid('weight')}));merged.menu={template:upgradeMenuTemplate(x.menu?.template),logs:(x.menu?.logs&&typeof x.menu.logs==='object')?x.menu.logs:{}};merged.foodLibrary={custom:Array.isArray(x.foodLibrary?.custom)?x.foodLibrary.custom:[]};merged.supplements=normalizeSupplementsData(x.supplements);delete merged.meta.demo;merged.daily=(Array.isArray(x.daily)?x.daily:[]).map(d=>{if(d.scale===10)return d;const side=d.sideEffect||'無';return {...d,appetite:Math.max(0,Math.min(10,Number(d.appetite||0)*2)),nausea:side==='噁心'?Number(d.severity||0)*2:0,fullness:side==='胃脹'?Number(d.severity||0)*2:0,symptoms:{vomiting:false,constipation:side==='便祕',diarrhea:side==='腹瀉',fatigue:side==='疲倦',dizzy:side==='頭暈',other:side==='其他'},waterMl:null,scale:10}});return merged}
+function storageAvailable(){try{const k='__mjlog_storage_test__';localStorage.setItem(k,k);localStorage.removeItem(k);return true}catch(e){return false}}
+function normalizeLoadedData(raw){
+  if(raw?.meta?.demo){
+    for(const k of LEGACY_DEMO_BACKUP_KEYS){
+      try{
+        const backup=localStorage.getItem(k);
+        if(backup){
+          const restored=normalize(JSON.parse(backup));
+          LEGACY_DEMO_BACKUP_KEYS.forEach(x=>localStorage.removeItem(x));
+          return restored;
+        }
+      }catch(e){}
+    }
+    return structuredClone(defaultData);
+  }
+  return normalize(raw);
+}
+function load(){try{if(!storageAvailable())return structuredClone(defaultData);const raw=localStorage.getItem(KEY);if(raw){const migrated=normalizeLoadedData(JSON.parse(raw));localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}for(const k of PREV_KEYS){const prev=localStorage.getItem(k);if(prev){const migrated=normalizeLoadedData(JSON.parse(prev));localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}}const legacy=localStorage.getItem(LEGACY_KEY);if(legacy){const migrated=normalizeLoadedData(JSON.parse(legacy));localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}return structuredClone(defaultData)}catch(e){return structuredClone(defaultData)}}
+function persistDb(){try{if(!storageAvailable())throw Error('localStorage 不可用');localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){alert('資料無法寫入瀏覽器本機儲存。請先匯出備份，並檢查 Firefox 的網站資料／隱私設定。');return false}}
+function save(){persistDb();render();updateBackupStatus()}
+function ymd(d=new Date()){const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)}
+function fmtDate(s){if(!s)return'—';const d=new Date(s+'T00:00:00');return `${d.getMonth()+1}/${d.getDate()}`}
+function addDays(s,n){const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+Number(n));return ymd(d)}
+function latest(arr,key='date'){return [...arr].sort((a,b)=>b[key].localeCompare(a[key]))[0]}
+function getBaseNext(){const l=latest(db.shots);return l?addDays(l.date,7):null}
+function getNext(){const base=getBaseNext();if(!base)return null;return db.travelDelay?.original===base?db.travelDelay.newDate:base}
+function diffDays(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)}
+function shotForDate(date){return [...db.shots].filter(x=>x.date<=date).sort((a,b)=>b.date.localeCompare(a.date))[0]||null}
+function cycleDay(date){const shot=shotForDate(date);if(!shot)return null;const d=diffDays(shot.date,date);return d>=0&&d<=6?d:null}
+function symptomNames(x){const m={vomiting:'嘔吐',constipation:'便祕',diarrhea:'腹瀉',fatigue:'疲倦',dizzy:'頭暈',other:'其他'};return Object.entries(x||{}).filter(([,v])=>v).map(([k])=>m[k]).filter(Boolean)}
+function renderCycleWeek(){const shot=latest(db.shots);if(!shot){cycleBadge.textContent='尚未開始';cycleWeekGrid.innerHTML=Array.from({length:7},(_,i)=>`<div class="cycle-day"><div class="d">Day ${i}</div><div class="s">—</div></div>`).join('');return}const today=ymd();const td=diffDays(shot.date,today);cycleBadge.textContent=td>=0&&td<=6?`Day ${td}`:`最近一針 ${fmtDate(shot.date)}`;cycleWeekGrid.innerHTML=Array.from({length:7},(_,i)=>{const d=addDays(shot.date,i),log=[...db.daily].filter(x=>x.date===d).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''))[0];return `<div class="cycle-day ${d===today?'current':''} ${log?'haslog':''}"><div class="d">Day ${i}</div><div class="s">${fmtDate(d)}${log?`<br>食慾 ${Number(log.appetite)}/10<br>噁心 ${Number(log.nausea||0)}/10`:''}</div></div>`}).join('')}
+
+function esc(s=''){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function menuIndexForDate(s){const d=new Date(s+'T00:00:00').getDay();return d===0?6:d-1}
+function getMenuDay(s){return db.menu.template[menuIndexForDate(s)]||db.menu.template[0]}
+function getMenuLog(s){if(!db.menu.logs[s])db.menu.logs[s]={done:{},swaps:{},actual:{},deleted:{}};const x=db.menu.logs[s];if(!x.done)x.done={};if(!x.swaps)x.swaps={};if(!x.actual)x.actual={};if(!x.deleted)x.deleted={};return x}
+function menuMealText(date,meal){const log=db.menu.logs[date];return log?.swaps?.[meal.key]?.trim()||meal.text}
+function editMenuMeal(date,key){const day=getMenuDay(date),meal=day.meals.find(x=>x.key===key);if(!meal)return;const log=getMenuLog(date);const now=log.swaps?.[key]||'';const v=prompt(`${meal.name}臨時改吃什麼？\n留白＝恢復預設`,now);if(v===null)return;log.swaps[key]=v.trim();save()}
+function deleteMenuMeal(date,key){const day=getMenuDay(date),meal=day.meals.find(x=>x.key===key);if(!meal)return;if(!confirm(`刪除「${meal.name}」的今日計畫？\n實際執行紀錄會保留。`))return;const log=getMenuLog(date);log.deleted[key]=true;delete log.done[key];delete log.swaps[key];save()}
+function clearTodayMenuPlan(date){const day=getMenuDay(date);if(!confirm(`清空 ${fmtDate(date)} 的整天計畫菜單？\n實際執行紀錄會保留。`))return;const log=getMenuLog(date);day.meals.forEach(m=>{log.deleted[m.key]=true;delete log.done[m.key];delete log.swaps[m.key]});save()}
+function resetTodayMenuPlan(date){const log=getMenuLog(date);log.deleted={};log.swaps={};log.done={};save()}
+let actualContext=null; let actualCalcItems=[];
+function actualLabel(a){if(!a)return'';return a.mode==='same'?'照原菜單':a.mode==='half'?'約半份':a.mode==='none'?'沒吃':'有變動'}
+function closeActual(){actualToast.classList.remove('show');toastBackdrop.classList.remove('show');actualContext=null;actualCalcItems=[]}
+function zeroNutrients(){return {kcal:0,protein:0,carbs:0,fat:0,fiber:0,calcium:0,iron:0,zinc:0,sodium:0,_sodiumKnown:true}}
+function hasSodiumValue(v){return v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0}
+function calcItemsTotal(items=actualCalcItems){const out=zeroNutrients();items.forEach(it=>{const qty=Number(it.qty||1);nutrientMeta.forEach(n=>{if(n.key==='sodium'){if(hasSodiumValue(it.sodium))out.sodium+=Number(it.sodium)*qty;else out._sodiumKnown=false}else out[n.key]+=Number(it[n.key]||0)*qty})});return out}
+function describeCalcItems(){return actualCalcItems.map(x=>`${x.name} ${Number(x.qty||1).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1')}份（${x.serving}）`).join('＋')}
+function fillFoodSelect(){const all=foodLibrary();actualFoodSelect.innerHTML=all.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}｜${esc(f.serving)}</option>`).join('')}
+function formatDiff(v,d=0,unit=''){const x=Number(v||0);const cls=x>0.05?'diff-pos':x<-0.05?'diff-neg':'diff-zero';const sign=x>0?'+':'';return `<span class="${cls}">${sign}${nfmt(x,d)}${unit}</span>`}
+function foodSuggestions(plan,actual){const deficits={protein:plan.protein-actual.protein,fiber:plan.fiber-actual.fiber,calcium:plan.calcium-actual.calcium,iron:plan.iron-actual.iron,zinc:plan.zinc-actual.zinc};const picks=[];if(deficits.protein>5)picks.push(baseFoods.find(x=>x.id==='soy300'));if(deficits.fiber>2)picks.push(baseFoods.find(x=>x.id==='edamame50'));if(deficits.calcium>120)picks.push(baseFoods.find(x=>x.id==='yogurt'));if(deficits.iron>1.2)picks.push(baseFoods.find(x=>x.id==='tofu100'));if(deficits.zinc>1)picks.push(baseFoods.find(x=>x.id==='egg'));const uniq=[...new Map(picks.filter(Boolean).map(x=>[x.id,x])).values()].slice(0,3);if(!uniq.length)return '這餐和原計畫差距不大，不需要特別補。';return '如果今天後面要補，可優先考慮：'+uniq.map(x=>`${x.name} ${x.serving}（蛋白 ${nfmt(x.protein,1)}g、纖維 ${nfmt(x.fiber,1)}g、鈣 ${nfmt(x.calcium)}mg）`).join('；')+'。這只是營養缺口提示，不是一定要加吃。'}
+function renderActualCalculator(){if(!actualContext)return;const day=getMenuDay(actualContext.date),meal=day.meals.find(x=>x.key===actualContext.key);const total=calcItemsTotal();actualCalcList.innerHTML=actualCalcItems.length?actualCalcItems.map((x,i)=>`<div class="calc-item"><div><b>${esc(x.name)}</b> × ${nfmt(x.qty,2)}｜${esc(x.serving)}<div class="food-lib-meta">${nfmt(x.kcal*x.qty)} kcal・P ${nfmt(x.protein*x.qty,1)}g・纖維 ${nfmt(x.fiber*x.qty,1)}g</div></div><button class="calc-remove" data-remove-calc="${i}">×</button></div>`).join(''):'<div class="hint">尚未加入食物。</div>';actualCalcList.querySelectorAll('[data-remove-calc]').forEach(b=>b.onclick=()=>{actualCalcItems.splice(Number(b.dataset.removeCalc),1);renderActualCalculator()});actualCalcTotal.innerHTML=actualCalcItems.length?`<b>實際加總</b>｜${nfmt(total.kcal)} kcal・蛋白 ${nfmt(total.protein,1)}g・碳水 ${nfmt(total.carbs,1)}g・脂肪 ${nfmt(total.fat,1)}g・纖維 ${nfmt(total.fiber,1)}g<br>鈣 ${nfmt(total.calcium)}mg・鐵 ${nfmt(total.iron,1)}mg・鋅 ${nfmt(total.zinc,1)}mg・鈉 ${total._sodiumKnown?nfmt(total.sodium)+'mg':'—'}`:'尚未加入食物。';if(actualCalcItems.length&&meal){actualCompare.innerHTML=`<b>和原菜單相比</b>｜熱量 ${formatDiff(total.kcal-meal.kcal,0,' kcal')}・蛋白 ${formatDiff(total.protein-meal.protein,1,'g')}・碳水 ${formatDiff(total.carbs-meal.carbs,1,'g')}・脂肪 ${formatDiff(total.fat-meal.fat,1,'g')}・纖維 ${formatDiff(total.fiber-meal.fiber,1,'g')}<br>鈣 ${formatDiff(total.calcium-meal.calcium,0,'mg')}・鐵 ${formatDiff(total.iron-meal.iron,1,'mg')}・鋅 ${formatDiff(total.zinc-meal.zinc,1,'mg')}・鈉 ${(total._sodiumKnown&&hasSodiumValue(meal.sodium))?formatDiff(total.sodium-meal.sodium,0,'mg'):'—'}`;actualSuggestion.textContent=foodSuggestions(meal,total)}else{actualCompare.textContent='加入食物後，這裡會顯示「實際 vs 原菜單」。';actualSuggestion.textContent='若有明顯缺口，猛健錄會列出後續可補的常吃食物。'}}
+function openActual(date,key){const day=getMenuDay(date),meal=day.meals.find(x=>x.key===key);if(!meal)return;const log=getMenuLog(date),a=log.actual?.[key];actualContext={date,key};actualCalcItems=Array.isArray(a?.foods)?structuredClone(a.foods):[];actualToastTitle.textContent=`${meal.name}・${fmtDate(date)}`;actualPlanText.innerHTML=`<b>今天的計畫：</b>${esc(menuMealText(date,meal))}`;document.querySelectorAll('[data-actual-mode]').forEach(b=>b.classList.toggle('active',b.dataset.actualMode===(a?.mode||'')));actualFood.value=a?.text||'';actualNote.value=a?.note||'';actualFactor.value=a?.nutritionFactor===null?'skip':String(a?.nutritionFactor??1);fillFoodSelect();actualFoodQty.value='1';renderActualCalculator();actualToast.classList.add('show');toastBackdrop.classList.add('show');setTimeout(()=>actualFood.focus(),120)}
+function setActualPreset(mode){if(!actualContext)return;const day=getMenuDay(actualContext.date),meal=day.meals.find(x=>x.key===actualContext.key);if(!meal)return;document.querySelectorAll('[data-actual-mode]').forEach(b=>b.classList.toggle('active',b.dataset.actualMode===mode));const plan=menuMealText(actualContext.date,meal);if(mode==='same'){actualFood.value=plan;actualFactor.value='1';actualCalcItems=[]}else if(mode==='half'){actualFood.value=plan;actualFactor.value='0.5';actualCalcItems=[]}else if(mode==='none'){actualFood.value='未吃';actualFactor.value='0';actualCalcItems=[]}else{if(actualFood.value===plan||actualFood.value==='未吃')actualFood.value='';actualFactor.value='skip';actualFood.focus()}actualContext.mode=mode;renderActualCalculator()}
+function addCalcFood(food,qty=1){if(!food||!(qty>0))return;const old=actualCalcItems.find(x=>x.id===food.id&&x.serving===food.serving);if(old)old.qty=Number(old.qty)+Number(qty);else actualCalcItems.push({...structuredClone(food),qty:Number(qty)});actualContext.mode='changed';document.querySelectorAll('[data-actual-mode]').forEach(b=>b.classList.toggle('active',b.dataset.actualMode==='changed'));actualFactor.value='skip';actualFood.value=describeCalcItems();renderActualCalculator()}
+function saveActualExecution(){if(!actualContext)return;const log=getMenuLog(actualContext.date);let mode=actualContext.mode||log.actual?.[actualContext.key]?.mode||'changed';const text=actualFood.value.trim();if(mode==='changed'&&!text&&!actualCalcItems.length)return alert('請寫下實際吃了什麼，或用食物庫加入這餐');const f=actualFactor.value==='skip'?null:Number(actualFactor.value);const nutrients=actualCalcItems.length?calcItemsTotal():null;log.actual[actualContext.key]={mode,text:text||describeCalcItems()||'—',nutritionFactor:nutrients?null:f,nutrients,foods:structuredClone(actualCalcItems),note:actualNote.value.trim(),updatedAt:new Date().toISOString()};log.done[actualContext.key]=mode!=='none';save();closeActual()}
+function clearActualExecution(){if(!actualContext)return;const log=getMenuLog(actualContext.date);delete log.actual[actualContext.key];log.done[actualContext.key]=false;save();closeActual()}
+const nutrientMeta=[
+  {key:'kcal',label:'熱量',unit:'kcal',digits:0},{key:'protein',label:'蛋白質',unit:'g',digits:0},{key:'carbs',label:'碳水',unit:'g',digits:0},{key:'fat',label:'脂肪',unit:'g',digits:0},{key:'fiber',label:'膳食纖維',unit:'g',digits:1},{key:'calcium',label:'鈣',unit:'mg',digits:0},{key:'iron',label:'鐵',unit:'mg',digits:1},{key:'zinc',label:'鋅',unit:'mg',digits:1},{key:'sodium',label:'鈉',unit:'mg',digits:0}
+];
+function sumNutrients(day,log,doneOnly=false){const out=zeroNutrients();day.meals.forEach(m=>{const deleted=!!log.deleted?.[m.key];if(!doneOnly&&deleted)return;if(doneOnly&&deleted&&!log.actual?.[m.key])return;let factor=1;if(doneOnly){const a=log.actual?.[m.key];if(a?.nutrients){nutrientMeta.filter(n=>n.key!=='sodium').forEach(n=>out[n.key]+=Number(a.nutrients[n.key]||0));if(a.mode==='none'){/* 已知為 0 */}else if(Array.isArray(a.foods)&&a.foods.length){const t=calcItemsTotal(a.foods);out.sodium+=Number(t.sodium||0);if(!t._sodiumKnown)out._sodiumKnown=false}else if(hasSodiumValue(a.nutrients.sodium))out.sodium+=Number(a.nutrients.sodium);else out._sodiumKnown=false;return}if(a){if(a.nutritionFactor===null)return;factor=Number(a.nutritionFactor||0)}else{if(!log.done?.[m.key])return;factor=1}}nutrientMeta.forEach(n=>{if(n.key==='sodium'){if(factor===0)return;if(hasSodiumValue(m.sodium))out.sodium+=Number(m.sodium)*factor;else out._sodiumKnown=false}else out[n.key]+=Number(m[n.key]||0)*factor})});return out}
+function nfmt(v,d=0){return Number(v||0).toFixed(d).replace(/\.0$/,'')}
+function nutrientStatus(total,key,known=true){
+  const t=Number(db.settings.nutritionTargets?.[key]||0),v=Number(total||0);
+  if(key==='carbs'||key==='fat')return {cls:'nutri-neutral',text:'⚪ 未設定目標',pct:null};
+  if(key==='sodium'){
+    if(!known)return {cls:'nutri-neutral',text:'⚪ 部分資料未記錄',pct:null};
+    const limit=Number(db.settings.nutritionTargets?.sodium||2000),warn=Number(db.settings.nutritionTargets?.sodiumWarn||1500),p=Math.round(v/Math.max(1,limit)*100);
+    if(v>=limit)return {cls:'nutri-red',text:'🔴 已達／超過上限',pct:p};
+    if(v>=warn)return {cls:'nutri-orange',text:'🟠 已達提醒值',pct:p};
+    return {cls:'nutri-green',text:'🟢 提醒值以下',pct:p};
+  }
+  if(!t)return {cls:'nutri-neutral',text:'⚪ 未設定目標',pct:null};
+  const r=v/t,p=Math.round(r*100);
+  if(key==='kcal'){
+    if(r<.7)return {cls:'nutri-red',text:'🔴 過低',pct:p};
+    if(r<.85)return {cls:'nutri-orange',text:'🟠 偏低',pct:p};
+    if(r<.9)return {cls:'nutri-yellow',text:'🟡 接近',pct:p};
+    if(r<=1.1)return {cls:'nutri-green',text:'🟢 目標範圍',pct:p};
+    if(r<=1.2)return {cls:'nutri-yellow',text:'🟡 稍高',pct:p};
+    if(r<=1.4)return {cls:'nutri-orange',text:'🟠 偏高',pct:p};
+    return {cls:'nutri-red',text:'🔴 過高',pct:p};
+  }
+  if(r>=.9)return {cls:'nutri-green',text:'🟢 達標',pct:p};
+  if(r>=.7)return {cls:'nutri-yellow',text:'🟡 接近',pct:p};
+  if(r>=.5)return {cls:'nutri-orange',text:'🟠 偏低',pct:p};
+  return {cls:'nutri-red',text:'🔴 太低',pct:p};
+}
+function nutrientStatusHtml(status){return `<div class="nutrition-status ${status.cls}">${status.text}${status.pct===null?'':`・${status.pct}%`}</div>`}
+function potassiumSummaryForDate(date){const diet=fullCollectDiet(date),sup=fullCollectSupplements(date),hasDiet=Object.prototype.hasOwnProperty.call(diet.standard,'potassium'),hasSup=Object.prototype.hasOwnProperty.call(sup.standard,'potassium'),dietValue=hasDiet?Number(diet.standard.potassium):null,suppValue=hasSup?Number(sup.standard.potassium):null;return {known:hasDiet||hasSup,diet:dietValue,supplement:suppValue,total:(hasDiet||hasSup)?Number(dietValue||0)+Number(suppValue||0):null}}
+function potassiumStatus(summary){if(!summary?.known)return {cls:'nutri-neutral',text:'⚪ 尚無資料',pct:null};const limit=Number(db.settings?.nutritionTargets?.potassium||2500),v=Number(summary.total||0),pct=Math.round(v/Math.max(1,limit)*100);if(v>=limit)return {cls:'nutri-red',text:'🔴 已達／超過上限',pct};return {cls:'nutri-green',text:'🟢 上限以下',pct}}
+function renderMenu(){
+  const date=menuDate.value||ymd(),day=getMenuDay(date),log=getMenuLog(date),eaten=sumNutrients(day,log,true);mergeSupplementNutrientsInto(eaten,date);const potassium=potassiumSummaryForDate(date),potassiumState=potassiumStatus(potassium),potassiumLimit=Number(db.settings.nutritionTargets.potassium||2500);
+  menuDayType.value=`${day.label}・${day.kind}`;
+  nutritionGrid.innerHTML=nutrientMeta.map(n=>{
+    const known=n.key!=='sodium'||eaten._sodiumKnown,status=nutrientStatus(eaten[n.key],n.key,known),target=Number(db.settings.nutritionTargets?.[n.key]||0);
+    if(n.key==='sodium'){const ev=known?nfmt(eaten.sodium):'—',limit=Number(db.settings.nutritionTargets.sodium||2000);return `<div class="nutrition-card ${status.cls}"><div class="nutrition-name">鈉</div><div class="nutrition-value">${ev} <small>mg</small></div><div class="nutrition-sub">上限 ${nfmt(limit)} mg</div>${nutrientStatusHtml(status)}</div>`}
+    const targetText=target>0?` / ${nfmt(target,n.digits)}`:'';
+    return `<div class="nutrition-card ${status.cls}"><div class="nutrition-name">${n.label}</div><div class="nutrition-value">${nfmt(eaten[n.key],n.digits)}${targetText} <small>${n.unit}</small></div><div class="nutrition-sub">${target>0?'實際已攝取 / 參考值':'實際已攝取'}</div>${nutrientStatusHtml(status)}</div>`
+  }).join('')+`<div class="nutrition-card ${potassiumState.cls}"><div class="nutrition-name">鉀</div><div class="nutrition-value">${potassium.known?nfmt(potassium.total):'—'} / ${nfmt(potassiumLimit)} <small>mg</small></div><div class="nutrition-sub">${potassium.known?'已記錄攝取量 / 個人上限':'尚無鉀資料'}</div>${nutrientStatusHtml(potassiumState)}</div>`;
+  const gapKeys=['protein','fiber','calcium','iron','zinc'],gapNames={protein:'蛋白質',fiber:'膳食纖維',calcium:'鈣',iron:'鐵',zinc:'鋅'},targetUnits={protein:'g',fiber:'g',calcium:'mg',iron:'mg',zinc:'mg'};
+  const kt=Number(db.settings.nutritionTargets.kcal||0),kgap=Math.max(0,kt-eaten.kcal),st=Number(db.settings.nutritionTargets.sodium||2000),swarn=Number(db.settings.nutritionTargets.sodiumWarn||1500);
+  nutritionGap.innerHTML=`<b>${date===ymd()?'目前尚差':'當日尚差'}（依實際紀錄）</b><br>熱量：${nfmt(kgap)} kcal・`+gapKeys.map(k=>{const t=Number(db.settings.nutritionTargets[k]||0),g=Math.max(0,t-eaten[k]);return `${gapNames[k]}：尚差 ${nfmt(g,k==='fiber'||k==='iron'||k==='zinc'?1:0)} ${targetUnits[k]}`}).join('・')+`<br>鈉：${eaten._sodiumKnown?`${nfmt(eaten.sodium)} mg｜提醒 ${nfmt(swarn)}・上限 ${nfmt(st)} mg`:'—（部分資料未記錄鈉）'}<br>鉀：${potassium.known?(potassium.total>=potassiumLimit?`已達／超過上限 ${nfmt(potassium.total-potassiumLimit)} mg`:`距上限 ${nfmt(potassiumLimit-potassium.total)} mg`):'—（尚無資料）'}<br><span class="hint">只依已記錄的實際飲食＋已服用補充劑計算；參考菜單不會自動算進來。鉀僅加總有資料的項目。</span>`;
+  renderFullNutrition(date);
+  menuMealList.innerHTML=day.meals.map(m=>{
+    const a=log.actual?.[m.key],legacy=!a&&!!log.done?.[m.key],has=a||legacy;
+    const label=a?(a.mode==='none'?'已記：未吃':'已記錄'):legacy?'舊版已勾選':'尚未記錄';
+    const text=a?(a.text||actualLabel(a)):legacy?`舊版紀錄：${menuMealText(date,m)}`:'今天還沒有這餐的實際紀錄';
+    let meta='';
+    if(a?.nutrients)meta=`${nfmt(a.nutrients.kcal)} kcal・蛋白 ${nfmt(a.nutrients.protein,1)}g・纖維 ${nfmt(a.nutrients.fiber,1)}g・鈉 ${a.nutrients._sodiumKnown===false?'—':nfmt(a.nutrients.sodium)}mg`;
+    else if(legacy)meta=`${nfmt(m.kcal)} kcal・蛋白 ${nfmt(m.protein,1)}g（舊版依參考菜單記錄）`;
+    return `<div class="meal-card"><div class="meal-row"><div class="meal-main"><div class="meal-name">${esc(m.name)} <span class="actual-badge">${label}</span></div><div class="meal-text ${has?'':'hint'}">${esc(text)}</div>${meta?`<div class="nutri-line">${meta}</div>`:''}<div class="meal-actions"><button class="smallbtn actual" data-meal-actual="${m.key}">${a?'修改實際紀錄':legacy?'補完整紀錄':'＋ 新增實際紀錄'}</button></div></div></div></div>`
+  }).join('');
+  menuMealList.querySelectorAll('[data-meal-actual]').forEach(el=>el.onclick=()=>openActual(date,el.dataset.mealActual));
+  menuWeek.innerHTML=db.menu.template.map(d=>{const totals=sumNutrients(d,{done:{}},false);return `<details class="week-day"><summary>${esc(d.label)}・${esc(d.kind)}｜${nfmt(totals.kcal)} kcal・蛋白 ${nfmt(totals.protein)}g・纖維 ${nfmt(totals.fiber,1)}g</summary><div class="week-meals">${d.meals.map(m=>`<div><b>${esc(m.name)}：</b>${esc(m.text)} <span class="badge">${Number(m.kcal)} kcal / P${Number(m.protein)}g</span></div>`).join('')}</div></details>`}).join('');
+  renderFoodLibrary();
+}
+function renderFoodLibrary(){const custom=db.foodLibrary?.custom||[];foodLibraryList.innerHTML=custom.length?custom.map(f=>`<div class="food-lib-row"><div><b>${esc(f.name)}</b>｜${esc(f.serving)}<div class="food-lib-meta">${nfmt(f.kcal)} kcal・P ${nfmt(f.protein,1)}g・碳水 ${nfmt(f.carbs,1)}g・脂肪 ${nfmt(f.fat,1)}g・纖維 ${nfmt(f.fiber,1)}g・鈉 ${hasSodiumValue(f.sodium)?nfmt(f.sodium)+'mg':'—'}・鉀 ${fullFiniteNumber(f.extraNutrition?.potassium)!==null?nfmt(f.extraNutrition.potassium)+'mg':'—'}</div></div><button class="smallbtn" data-delete-food="${esc(f.id)}">刪除</button></div>`).join(''):`<div class="hint">內建已有 ${baseFoods.length} 種常用食物；妳自己新增的品牌／固定份量會顯示在這裡。</div>`;foodLibraryList.querySelectorAll('[data-delete-food]').forEach(b=>b.onclick=()=>{db.foodLibrary.custom=db.foodLibrary.custom.filter(x=>x.id!==b.dataset.deleteFood);save()})}
+
+function money(n){return Math.round(Number(n)||0).toLocaleString('zh-TW')}
+function unitCost(lot){return Number(lot.qty)>0?Number(lot.totalCost||0)/Number(lot.qty):0}
+function makeId(){return 'lot_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)}
+function eligibleInventoryLots(dose,shotDate){return db.inventory.filter(x=>x.dose===dose&&Number(x.remaining)>0&&(!shotDate||!x.date||x.date<=shotDate)).sort((a,b)=>((a.date||'').localeCompare(b.date||''))||String(a.id||'').localeCompare(String(b.id||'')))}
+function deductInventory(dose,shotDate){const lots=eligibleInventoryLots(dose,shotDate);if(!lots.length)return null;const lot=lots[0];lot.remaining=Number(lot.remaining)-1;return {lotId:lot.id,cost:unitCost(lot)}}
+function restoreShotInventory(shot){if(!shot?.inventoryLotId)return false;const lot=db.inventory.find(x=>x.id===shot.inventoryLotId);if(!lot)return false;lot.remaining=Math.min(Number(lot.qty||0),Number(lot.remaining||0)+1);return true}
+function reconcileUnlinkedShots(){let matched=0;const shots=[...db.shots].filter(s=>!s.inventoryLotId).sort((a,b)=>(String(a.date||'')+String(a.time||'')).localeCompare(String(b.date||'')+String(b.time||'')));for(const shot of shots){const used=deductInventory(shot.dose,shot.date);if(!used)continue;shot.inventoryLotId=used.lotId;shot.cost=used.cost;matched++}return matched}
+function repairInventoryAssignments(){let repaired=0;for(const shot of db.shots){if(!shot.inventoryLotId)continue;const lot=db.inventory.find(x=>x.id===shot.inventoryLotId);const invalid=!lot||lot.dose!==shot.dose||(lot.date&&shot.date&&lot.date>shot.date);if(!invalid)continue;if(lot)lot.remaining=Math.min(Number(lot.qty||0),Number(lot.remaining||0)+1);shot.inventoryLotId=null;shot.cost=0;repaired++}const matched=reconcileUnlinkedShots();return {repaired,matched,changed:repaired>0||matched>0}}
+function rebuildInventoryAssignments(){for(const lot of db.inventory){lot.qty=Math.max(0,Number(lot.qty||0));lot.remaining=lot.qty}for(const shot of db.shots){shot.inventoryLotId=null;shot.cost=0}let matched=0,unmatched=0;const shots=[...db.shots].sort((a,b)=>(String(a.date||'')+String(a.time||'')).localeCompare(String(b.date||'')+String(b.time||'')));for(const shot of shots){const used=deductInventory(shot.dose,shot.date);if(used){shot.inventoryLotId=used.lotId;shot.cost=used.cost;matched++}else unmatched++}return {matched,unmatched}}
+function stockUsageCount(id){return db.shots.filter(s=>s.inventoryLotId===id).length}
+let editStockId=null;
+function clearStockForm(){editStockId=null;stockFormTitle.textContent='新增購入批次';addStock.textContent='＋ 加入庫存';cancelStockEdit.style.display='none';stockDate.value=ymd();stockDose.value='2.5 mg';stockQty.value='4';stockCost.value='';stockSource.value='';stockExpiry.value=''}
+function openStockEdit(id){const lot=db.inventory.find(x=>x.id===id);if(!lot)return;editStockId=id;stockFormTitle.textContent='修改購入批次';addStock.textContent='儲存修改';cancelStockEdit.style.display='inline-block';stockDate.value=lot.date||'';stockDose.value=lot.dose||'2.5 mg';stockQty.value=String(Number(lot.qty||0));stockCost.value=String(Number(lot.totalCost||0));stockSource.value=lot.source||'';stockExpiry.value=lot.expiry||'';stockForm.scrollIntoView({behavior:'smooth',block:'start'});stockDate.focus()}
+function saveStockRecord(){const qty=Number(stockQty.value),cost=Number(stockCost.value);if(!stockDate.value||!Number.isInteger(qty)||qty<1||!Number.isFinite(cost)||cost<0||stockCost.value==='')return alert('請輸入有效的購入日期、整數劑數與總價');const editing=!!editStockId;const data={date:stockDate.value,dose:stockDose.value,qty,totalCost:cost,source:stockSource.value.trim(),expiry:stockExpiry.value||''};if(editing){const lot=db.inventory.find(x=>x.id===editStockId);if(!lot)return clearStockForm();Object.assign(lot,data)}else db.inventory.push({id:makeId(),remaining:qty,...data});const result=rebuildInventoryAssignments();save();const action=editing?'庫存批次已修改':'庫存已加入';clearStockForm();if(result.unmatched>0)alert(action+'，已重新計算 FIFO。另有 '+result.unmatched+' 筆注射找不到符合日期＋劑量的庫存，因此沒有計入庫存成本。')}
+function deleteStockRecord(id){const lot=db.inventory.find(x=>x.id===id);if(!lot)return;const used=stockUsageCount(id);let msg='確定刪除 '+fmtDate(lot.date)+'・'+lot.dose+' 這個購入批次？\n購入 '+Number(lot.qty)+' 劑，總價 $'+money(lot.totalCost)+'。';if(used)msg+='\n目前有 '+used+' 筆注射連結到這批；刪除後會自動重新配對其他庫存。';msg+='\n注射紀錄本身不會刪除。';if(!confirm(msg))return;db.inventory=db.inventory.filter(x=>x.id!==id);if(editStockId===id)clearStockForm();const result=rebuildInventoryAssignments();save();if(result.unmatched>0)alert('批次已刪除並重新計算 FIFO。另有 '+result.unmatched+' 筆注射找不到符合庫存，因此沒有計入庫存成本。')}
+let editShotId=null;
+function openShotEdit(id){const shot=db.shots.find(x=>x.id===id);if(!shot)return;editShotId=id;editShotDate.value=shot.date||ymd();editShotTime.value=shot.time||'';editShotDose.value=shot.dose||'2.5 mg';editShotSite.value=shot.site||'腹部';editShotNote.value=shot.note||'';editShotStockHint.textContent=shot.inventoryLotId?`目前這一針已連結庫存，成本 $${money(shot.cost||0)}。改變日期或劑量時會重新檢查庫存。`:'這一針目前沒有連結庫存；改變日期或劑量時會嘗試配對符合日期的庫存。';shotEditToast.classList.add('show');shotEditBackdrop.classList.add('show')}
+function closeShotEditor(){shotEditToast.classList.remove('show');shotEditBackdrop.classList.remove('show');editShotId=null}
+function saveShotEditRecord(){const shot=db.shots.find(x=>x.id===editShotId);if(!shot)return closeShotEditor();if(!editShotDate.value)return alert('請選日期');const oldDose=shot.dose,oldDate=shot.date,newDose=editShotDose.value,newDate=editShotDate.value;let stockWarning='';if(oldDose!==newDose||oldDate!==newDate){restoreShotInventory(shot);shot.inventoryLotId=null;shot.cost=0;const used=deductInventory(newDose,newDate);shot.inventoryLotId=used?.lotId||null;shot.cost=used?.cost||0;if(!used)stockWarning='日期／劑量已修改，但找不到「購入日不晚於注射日」且劑量相同的庫存，所以這一針目前沒有扣庫存／計成本。'}shot.date=newDate;shot.time=editShotTime.value;shot.dose=newDose;shot.site=editShotSite.value;shot.note=editShotNote.value.trim();db.travelDelay=null;db.reminder.lastNotifiedKey=null;save();closeShotEditor();if(stockWarning)alert(stockWarning)}
+function deleteShotRecord(id){const shot=db.shots.find(x=>x.id===id);if(!shot)return;const cost=Number(shot.cost||0);const linked=!!shot.inventoryLotId;const msg=`確定刪除 ${fmtDate(shot.date)}・${shot.dose} 這筆注射紀錄？${linked?`\n會同步回補 1 劑庫存${cost?`，並扣回已施打成本 $${money(cost)}`:''}。`:''}\n這個動作無法復原。`;if(!confirm(msg))return;restoreShotInventory(shot);db.shots=db.shots.filter(x=>x.id!==id);db.travelDelay=null;db.reminder.lastNotifiedKey=null;db.meta.live=db.shots.length>0;save()}
+async function showSystemNotification(title,body){
+  if(!('Notification'in window))return false;
+  if(Notification.permission!=='granted')return false;
+  try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:'./icon.svg',badge:'./icon.svg',tag:'mengjianlu-shot',renotify:true});return true}new Notification(title,{body});return true}catch(e){return false}
+}
+function reminderTarget(){const ns=getNext();if(!ns)return null;const days=Number(db.reminder.daysBefore||0);return addDays(ns,-days)}
+async function checkReminder(force=false){
+  if(!db.reminder.enabled&&!force)return;
+  const ns=getNext();if(!ns)return;
+  const rd=reminderTarget();const now=new Date();const today=ymd(now);const hhmm=now.toTimeString().slice(0,5);const targetTime=db.reminder.time||'09:00';
+  const key=`${ns}|${db.reminder.daysBefore}|${targetTime}`;
+  if(!force && db.reminder.lastNotifiedKey===key)return;
+  const due=(today>rd)||(today===rd&&hhmm>=targetTime);
+  if(!due&&!force)return;
+  const dd=diffDays(today,ns);const body=force?'這是一則測試通知。':dd>0?`${dd} 天後（${fmtDate(ns)}）是下一針。`:dd===0?`今天（${fmtDate(ns)}）是下一針。`:`原定施打日已過 ${Math.abs(dd)} 天，請確認紀錄。`;
+  const ok=await showSystemNotification('猛健錄・施打提醒',body);if(ok&&!force){db.reminder.lastNotifiedKey=key;localStorage.setItem(KEY,JSON.stringify(db));render()}
+}
+function weightChartData(){
+  const all=(Array.isArray(db.weights)?db.weights:[]).filter(x=>x&&validYmdStrict(x.date)&&Number.isFinite(Number(x.value))).map(x=>({date:x.date,value:Number(x.value),id:x.id||''})).sort((a,b)=>a.date.localeCompare(b.date));
+  const sel=document.getElementById('weightChartRange'),range=sel?.value||'all';
+  if(range==='all'||!all.length)return all;
+  const days=Number(range),last=all[all.length-1].date,cut=addDays(last,-days+1);
+  return all.filter(x=>x.date>=cut);
+}
+function renderWeightChart(){
+  const host=document.getElementById('weightChart'),summary=document.getElementById('weightChartSummary');
+  if(!host||!summary)return;
+  const data=weightChartData(),sw=Number(db.settings.startWeight||85),gw=Number(db.settings.goalWeight||70);
+  if(!data.length){host.innerHTML='<div class="weight-chart-empty">新增第一筆體重後，這裡會自動畫出曲線。</div>';summary.textContent=`起始 ${sw.toFixed(1)} kg・目標 ${gw.toFixed(1)} kg`;return}
+  const W=720,H=300,pad={l:48,r:18,t:24,b:42};
+  const vals=data.map(x=>x.value),rawMin=Math.min(...vals,sw),rawMax=Math.max(...vals,sw),span=Math.max(1,rawMax-rawMin),extra=Math.max(.6,span*.18);
+  let yMin=Math.floor((rawMin-extra)*2)/2,yMax=Math.ceil((rawMax+extra)*2)/2;if(yMax-yMin<2){const mid=(yMax+yMin)/2;yMin=mid-1;yMax=mid+1}
+  const t0=new Date(data[0].date+'T00:00:00').getTime(),t1=new Date(data[data.length-1].date+'T00:00:00').getTime();
+  const xOf=(d,i)=>data.length===1?(pad.l+(W-pad.l-pad.r)/2):(pad.l+((new Date(d+'T00:00:00').getTime()-t0)/Math.max(1,t1-t0))*(W-pad.l-pad.r));
+  const yOf=v=>pad.t+(yMax-v)/(yMax-yMin)*(H-pad.t-pad.b);
+  const pts=data.map((d,i)=>({x:xOf(d.date,i),y:yOf(d.value),...d}));
+  const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+  const ticks=5,grid=Array.from({length:ticks+1},(_,i)=>{const v=yMax-(yMax-yMin)*i/ticks,y=pad.t+(H-pad.t-pad.b)*i/ticks;return `<line class="weight-chart-grid" x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}"/><text class="weight-chart-axis" x="${pad.l-7}" y="${y+3}" text-anchor="end">${v.toFixed(1)}</text>`}).join('');
+  const first=data[0],last=data[data.length-1],dateLabels=data.length===1?
+    `<text class="weight-chart-axis" x="${W/2}" y="${H-13}" text-anchor="middle">${fmtDate(first.date)}</text>`:
+    `<text class="weight-chart-axis" x="${pad.l}" y="${H-13}" text-anchor="start">${fmtDate(first.date)}</text><text class="weight-chart-axis" x="${W-pad.r}" y="${H-13}" text-anchor="end">${fmtDate(last.date)}</text>`;
+  const startY=(sw>=yMin&&sw<=yMax)?`<line class="weight-chart-start" x1="${pad.l}" y1="${yOf(sw)}" x2="${W-pad.r}" y2="${yOf(sw)}"/><text class="weight-chart-axis" x="${W-pad.r-2}" y="${yOf(sw)-5}" text-anchor="end">起始 ${sw.toFixed(1)}</text>`:'';
+  const goalY=(gw>=yMin&&gw<=yMax)?`<line class="weight-chart-goal" x1="${pad.l}" y1="${yOf(gw)}" x2="${W-pad.r}" y2="${yOf(gw)}"/><text class="weight-chart-axis" x="${W-pad.r-2}" y="${yOf(gw)-5}" text-anchor="end">目標 ${gw.toFixed(1)}</text>`:'';
+  const pointLabels=data.length<=12?pts.map(p=>`<text class="weight-chart-point-label" x="${p.x}" y="${p.y-10}" text-anchor="middle">${p.value.toFixed(1)}</text>`).join(''):`<text class="weight-chart-point-label" x="${pts[pts.length-1].x}" y="${pts[pts.length-1].y-10}" text-anchor="end">${last.value.toFixed(1)}</text>`;
+  const circles=pts.map(p=>`<circle class="weight-chart-point" cx="${p.x}" cy="${p.y}" r="4.5"><title>${p.date}｜${p.value.toFixed(1)} kg</title></circle>`).join('');
+  host.innerHTML=`<svg class="weight-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="體重曲線圖">${grid}${startY}${goalY}<path class="weight-chart-line" d="${path}"/>${circles}${pointLabels}${dateLabels}</svg>`;
+  const delta=last.value-first.value,fromStart=last.value-sw;
+  summary.innerHTML=`共 <b>${data.length}</b> 筆｜第一筆 ${first.value.toFixed(1)} kg → 最新 <b>${last.value.toFixed(1)} kg</b>｜區間變化 <b>${delta>0?'+':''}${delta.toFixed(1)} kg</b>｜相較起始 ${fromStart>0?'+':''}${fromStart.toFixed(1)} kg`;
+}
+function renderTodayDashboard(){
+  const date=ymd(),day=getMenuDay(date),log=getMenuLog(date),eaten=sumNutrients(day,log,true);mergeSupplementNutrientsInto(eaten,date);const potassium=potassiumSummaryForDate(date),potassiumState=potassiumStatus(potassium),potassiumLimit=Number(db.settings.nutritionTargets.potassium||2500);
+  todayDashboardDate.textContent='今天・'+date.replaceAll('-','/');
+  todayKcal.textContent=nfmt(eaten.kcal);todayProtein.textContent=nfmt(eaten.protein,1);todaySodium.textContent=eaten._sodiumKnown?nfmt(eaten.sodium):'—';todayPotassium.textContent=potassium.known?nfmt(potassium.total):'—';
+  todayMealList.innerHTML=day.meals.map(m=>{
+    const a=log.actual?.[m.key],legacy=!a&&!!log.done?.[m.key],status=a?(a.mode==='none'?'已記：未吃':'已記錄'):legacy?'舊版紀錄':'尚未記錄',text=a?(a.text||actualLabel(a)):legacy?menuMealText(date,m):'今天沒有紀錄';
+    let meta='';if(a?.nutrients)meta=`${nfmt(a.nutrients.kcal)} kcal・蛋白 ${nfmt(a.nutrients.protein,1)}g`;else if(legacy)meta=`${nfmt(m.kcal)} kcal・蛋白 ${nfmt(m.protein,1)}g`;
+    return `<div class="today-meal"><div class="today-meal-main"><div class="today-meal-name">${esc(m.name)} <span class="today-status ${a||legacy?'done':''}">${status}</span></div><div class="today-meal-text">${esc(text)}</div>${meta?`<div class="today-meal-meta">${meta}</div>`:''}</div><button class="smallbtn ${a||legacy?'':'actual'}" data-today-meal="${m.key}">${a?'修改':legacy?'補完整':'＋ 新增'}</button></div>`
+  }).join('');
+  todayMealList.querySelectorAll('[data-today-meal]').forEach(b=>b.onclick=()=>{menuDate.value=date;activateTabPanel('menu');render();openActual(date,b.dataset.todayMeal)});
+  const srows=supplementTodayRows(date),logs=db.supplements?.logs?.[date]||{},taken=srows.filter(r=>!!logs[r.id]).length;
+  todaySuppCount.textContent=taken+' / '+srows.length;
+  todaySupplementList.innerHTML=srows.length?srows.map(r=>{const checked=!!logs[r.id],meta=[r.item.dose,r.item.timing].filter(Boolean).map(esc).join('・');return `<label class="today-supp"><input type="checkbox" data-today-supp="${esc(r.id)}" ${checked?'checked':''}><span><b>${esc(r.item.name)}</b>${r.historical?' <span class="badge">歷史項目</span>':''}<div class="meta">${meta||'未填劑量／時段'}</div></span></label>`}).join(''):'<div class="hint">尚未建立固定補充劑。</div>';
+  todaySupplementList.querySelectorAll('[data-today-supp]').forEach(el=>el.onchange=()=>toggleSupplementTaken(date,el.dataset.todaySupp,el.checked));todaySupplementSummary.textContent=srows.length?`已吃 ${taken} / ${srows.length} 項`:'尚無補充劑';
+  const keys=[['熱量','kcal'],['蛋白質','protein'],['膳食纖維','fiber'],['鈉','sodium']];
+  todayNutritionGrid.innerHTML=keys.map(([label,key])=>{const known=key!=='sodium'||eaten._sodiumKnown,status=nutrientStatus(eaten[key],key,known),unit=key==='kcal'?'kcal':key==='sodium'?'mg':'g';let sub='';if(key==='sodium')sub=`提醒 ${nfmt(db.settings.nutritionTargets.sodiumWarn||1500)}・上限 ${nfmt(db.settings.nutritionTargets.sodium||2000)}`;else{const t=Number(db.settings.nutritionTargets[key]||0);sub=t?`參考 ${nfmt(t,key==='kcal'?0:1)} ${unit}`:'實際攝取'}return `<div class="today-nutri ${status.cls}"><div class="k">${label}</div><div class="v">${known?nfmt(eaten[key],key==='kcal'||key==='sodium'?0:1):'—'} ${unit}</div><div class="s">${sub}</div></div>`}).join('')+`<div class="today-nutri ${potassiumState.cls}"><div class="k">鉀</div><div class="v">${potassium.known?nfmt(potassium.total):'—'} / ${nfmt(potassiumLimit)} mg</div><div class="s">${potassium.known?potassiumState.text.replace(/^[^ ]+ /,''):'尚無鉀資料'}</div></div>`;
+  const kt=Number(db.settings.nutritionTargets.kcal||0),pt=Number(db.settings.nutritionTargets.protein||0),ft=Number(db.settings.nutritionTargets.fiber||0),warn=Number(db.settings.nutritionTargets.sodiumWarn||1500),limit=Number(db.settings.nutritionTargets.sodium||2000);
+  const sodiumGap=!eaten._sodiumKnown?'部分資料未記錄':eaten.sodium<warn?`距提醒值 ${nfmt(warn-eaten.sodium)} mg`:eaten.sodium<limit?`已過提醒值；距上限 ${nfmt(limit-eaten.sodium)} mg`:`已達／超過上限 ${nfmt(Math.max(0,eaten.sodium-limit))} mg`;
+  todayGapGrid.innerHTML=`<div class="today-gap"><span>熱量</span><b>${kt?('約還有 '+nfmt(Math.max(0,kt-eaten.kcal))+' kcal'):'未設定'}</b></div><div class="today-gap"><span>蛋白質</span><b>${pt?('尚差 '+nfmt(Math.max(0,pt-eaten.protein),1)+' g'):'未設定'}</b></div><div class="today-gap"><span>膳食纖維</span><b>${ft?('尚差 '+nfmt(Math.max(0,ft-eaten.fiber),1)+' g'):'未設定'}</b></div><div class="today-gap"><span>鈉</span><b>${sodiumGap}</b></div><div class="today-gap"><span>鉀</span><b>${potassium.known?(potassium.total>=potassiumLimit?('已達／超過上限 '+nfmt(potassium.total-potassiumLimit)+' mg'):('距上限 '+nfmt(potassiumLimit-potassium.total)+' mg')):'尚無資料'}</b></div>`;
+  const lw=latest(db.weights),ns=getNext(),todayDaily=[...db.daily].filter(x=>x.date===date).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''))[0];
+  todayWeightInfo.textContent=lw?Number(lw.value).toFixed(1)+' kg':'—';todayShotInfo.textContent=ns?fmtDate(ns):'尚未設定';todayAppetiteInfo.textContent=todayDaily?Number(todayDaily.appetite)+'/10':'—';
+}
+function render(){
+  const sw=Number(db.settings.startWeight||85), gw=Number(db.settings.goalWeight||70); const lw=latest(db.weights); const cw=lw?Number(lw.value):sw; const total=Math.max(.1,sw-gw); const prog=Math.max(0,Math.min(100,(sw-cw)/total*100));
+  currentWeight.textContent=cw.toFixed(1); startWeightTxt.textContent=sw.toFixed(1); goalWeightTxt.textContent=gw.toFixed(1); lossPct.textContent=((sw-cw)/sw*100).toFixed(1)+'%'; progressBar.style.width=prog+'%'; remainKg.textContent=Math.max(0,cw-gw).toFixed(1);
+  const ns=getNext(); const today=ymd();
+  if(ns){const dd=diffDays(today,ns);nextShot.textContent=fmtDate(ns);nextShotSub.textContent=dd>0?`還有 ${dd} 天`:dd===0?'就是今天':`已過 ${Math.abs(dd)} 天`;}else{nextShot.textContent='尚未設定';nextShotSub.textContent='新增第一筆注射紀錄後自動計算'}
+  const ls=latest(db.shots); lastDose.textContent=ls?ls.dose:'—';lastDoseSub.textContent=ls?`${fmtDate(ls.date)}・${ls.site}`:'每週一次紀錄';
+  const recent=[...db.daily].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7); appetiteSummary.textContent=recent.length?(recent.reduce((s,x)=>s+Number(x.appetite),0)/recent.length).toFixed(1)+'/10':'—';
+  const md=ymd();const mday=getMenuDay(md);const mlog=getMenuLog(md);const mplan=sumNutrients(mday,mlog,false);const meat=sumNutrients(mday,mlog,true);mergeSupplementNutrientsInto(meat,md);const mactive=mday.meals.filter(m=>!mlog.deleted?.[m.key]);const mdone=mactive.filter(m=>mlog.actual?.[m.key]?mlog.actual[m.key].mode!=='none':mlog.done?.[m.key]).length;menuHomeTitle.textContent=mactive.length?`${mday.label}・${mday.kind}｜完成 ${mdone}/${mactive.length}`:`${mday.label}・${mday.kind}｜今日菜單已清空`;menuHomeList.innerHTML=mactive.length?mactive.map(m=>{const a=mlog.actual?.[m.key];const done=a?a.mode!=='none':mlog.done?.[m.key];return `<div>${done?'✓':'○'} <b>${esc(m.name)}</b> ${esc(menuMealText(md,m))}${a?' <span class="actual-badge">已記實際</span>':''}</div>`}).join(''):'<div>今天沒有計畫菜單；實際執行紀錄仍會保留。</div>';const homeKgap=Math.max(0,Number(db.settings.nutritionTargets.kcal||0)-meat.kcal),homePgap=Math.max(0,Number(db.settings.nutritionTargets.protein||0)-meat.protein);const homeStatuses=[['熱量',nutrientStatus(meat.kcal,'kcal')],['蛋白',nutrientStatus(meat.protein,'protein')],['纖維',nutrientStatus(meat.fiber,'fiber')],['鈉',nutrientStatus(meat.sodium,'sodium',meat._sodiumKnown)]];menuHomeProtein.innerHTML=`已攝取：${nfmt(meat.kcal)} kcal・蛋白 ${nfmt(meat.protein)}g・纖維 ${nfmt(meat.fiber,1)}g｜目前尚差：${nfmt(homeKgap)} kcal・蛋白 ${nfmt(homePgap,1)}g。<div class="home-nutri-indicators">${homeStatuses.map(([label,s])=>`<span class="home-nutri-chip ${s.cls}">${label} ${s.text.replace(/^[^ ]+ /,'')}${s.pct===null?'':` ${s.pct}%`}</span>`).join('')}</div>`;
+  shotList.innerHTML=db.shots.length?[...db.shots].sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))).slice(0,12).map(x=>`<div class="item"><div class="item-top"><div class="item-title">${fmtDate(x.date)}・${esc(x.dose)}</div><span class="badge">${esc(x.site)}</span></div><div class="item-meta">${esc(x.time||'')} ${x.note?'｜'+esc(x.note):''}${Number(x.cost||0)>0?'｜成本 $'+money(x.cost):''}</div><div class="shot-actions"><button class="smallbtn edit-shot" data-shot-edit="${esc(x.id)}">編輯</button><button class="smallbtn delete-shot" data-shot-delete="${esc(x.id)}">刪除</button></div></div>`).join(''):'<div class="empty">還沒有注射紀錄</div>';
+  renderWeightChart();
+  weightList.innerHTML=db.weights.length?[...db.weights].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15).map(x=>`<div class="item"><div class="item-top"><div class="item-title">${fmtDate(x.date)}</div><b>${Number(x.value).toFixed(1)} kg</b></div><div class="shot-actions"><button class="smallbtn delete-shot" data-weight-delete="${esc(x.id)}">刪除</button></div></div>`).join(''):'<div class="empty">還沒有體重紀錄</div>';
+  const marks=[80.8,76.5,70];milestones.innerHTML=marks.map(m=>`<div class="mile ${cw<=m?'done':''}"><span>${m===80.8?'−5%':m===76.5?'−10%':'主要目標'}</span><b>${m.toFixed(1)} kg ${cw<=m?'✓':''}</b></div>`).join('');
+  dailyList.innerHTML=db.daily.length?[...db.daily].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14).map(x=>{const cd=cycleDay(x.date),sy=symptomNames(x.symptoms);return `<div class="item"><div class="item-top"><div class="item-title">${fmtDate(x.date)}${cd!==null?'・Day '+cd:''}・食慾 ${Number(x.appetite)}/10</div><span class="badge">噁心 ${Number(x.nausea||0)}/10・飽脹 ${Number(x.fullness||0)}/10</span></div><div class="item-meta">飲水：${x.waterMl?Number(x.waterMl)+' ml':'未記'}　蛋白質：${x.protein==='yes'?'✓':x.protein==='no'?'未達':'未確認'}${sy.length?'｜'+sy.join('、'):''}${x.note?'｜'+esc(x.note):''}</div></div>`}).join(''):'<div class="empty">還沒有每日狀況</div>';
+  const remaining=db.inventory.reduce((s,x)=>s+Number(x.remaining||0),0);const value=db.inventory.reduce((s,x)=>s+Number(x.remaining||0)*unitCost(x),0);const purchased=db.inventory.reduce((s,x)=>s+Number(x.totalCost||0),0);const used=db.shots.reduce((s,x)=>s+Number(x.cost||0),0);
+  stockRemaining.textContent=remaining;stockValue.textContent=money(value);totalPurchased.textContent=money(purchased);totalUsedCost.textContent=money(used);
+  const currentDose=ls?.dose;const currentCount=currentDose?db.inventory.filter(x=>x.dose===currentDose).reduce((s,x)=>s+Number(x.remaining||0),0):0;stockCurrentDose.textContent=currentDose?`${currentDose} 還有 ${currentCount} 劑`:'尚無目前劑量';
+  stockList.innerHTML=db.inventory.length?[...db.inventory].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>'<div class="item"><div class="item-top"><div class="item-title">'+fmtDate(x.date)+'・'+esc(x.dose)+'</div><span class="badge">剩 '+Number(x.remaining)+'/'+Number(x.qty)+' 劑</span></div><div class="item-meta">已用 '+Math.max(0,Number(x.qty)-Number(x.remaining))+' 劑｜單劑 $'+money(unitCost(x))+'｜總價 $'+money(x.totalCost)+(x.source?'｜'+esc(x.source):'')+(x.expiry?'｜效期 '+fmtDate(x.expiry):'')+'</div><div class="shot-actions"><button class="smallbtn" data-stock-edit="'+esc(x.id)+'">編輯</button><button class="smallbtn delete-shot" data-stock-delete="'+esc(x.id)+'">刪除</button></div></div>').join(''):'<div class="empty">還沒有藥物庫存</div>';
+  reminderDays.value=String(db.reminder.daysBefore??0);reminderTime.value=db.reminder.time||'09:00';const ns2=getNext();const rt=reminderTarget();reminderStatus.textContent=db.reminder.enabled?'已開啟':'未開啟';reminderNext.textContent=ns2?(db.reminder.enabled?`預計 ${fmtDate(rt)} ${db.reminder.time} 提醒；下一針 ${fmtDate(ns2)}`:`下一針 ${fmtDate(ns2)}`):'尚未設定下一針';
+  startWeight.value=sw;goalWeight.value=gw;targetKcal.value=db.settings.nutritionTargets.kcal;targetProtein.value=db.settings.nutritionTargets.protein;targetFiber.value=db.settings.nutritionTargets.fiber;targetCalcium.value=db.settings.nutritionTargets.calcium;targetIron.value=db.settings.nutritionTargets.iron;targetZinc.value=db.settings.nutritionTargets.zinc;targetSodiumWarn.value=db.settings.nutritionTargets.sodiumWarn??1500;targetSodium.value=db.settings.nutritionTargets.sodium??2000;targetPotassium.value=db.settings.nutritionTargets.potassium??2500;travelOriginal.value=getBaseNext()||'';previewDelay();renderMenu();renderCycleWeek();renderSupplements();renderTodayDashboard();
+  const realShots=db.shots.length>0;liveStrip.classList.toggle('active',realShots);if(realShots){const ld=cycleDay(today);liveCopy.textContent='正式療程進行中';liveModeText.textContent=ld!==null?`今天是 Day ${ld}｜最近一針 ${fmtDate(ls.date)}・${ls.dose}`:`最近一針 ${fmtDate(ls.date)}・${ls.dose}`;}else{liveCopy.textContent='正式療程尚未啟動';liveModeText.textContent='記下第一針後，猛健錄會自動開始 Day 0～6 追蹤。'}activateLive.textContent=realShots?'記下一針':'記第一針';goDaily.style.display=realShots?'inline-block':'none';
+}
+function previewDelay(){const base=getBaseNext();if(!base){travelNewDate.textContent='—';travelHint.textContent='先新增一筆注射紀錄';return}const n=Number(delayDays.value||0);const nd=addDays(base,n);travelNewDate.textContent=fmtDate(nd);travelHint.textContent=n<=4?`比原定日期晚 ${n} 天`:`比原定日期晚 ${n} 天；已超過 4 天，請依仿單／醫師確認這次是否應跳過。`;}
+addShot.onclick=()=>{const date=shotDate.value;if(!date)return alert('請選日期');const used=deductInventory(shotDose.value,date);db.shots.push({id:uid('shot'),date,time:shotTime.value,dose:shotDose.value,site:shotSite.value,note:shotNote.value.trim(),inventoryLotId:used?.lotId||null,cost:used?.cost||0});db.meta.live=true;db.travelDelay=null;db.reminder.lastNotifiedKey=null;save();shotNote.value='';if(!used)alert('注射紀錄已儲存，但找不到「購入日不晚於注射日」且相同劑量的庫存，所以這一針沒有扣庫存／計成本。')};
+shotList.onclick=e=>{const eb=e.target.closest('[data-shot-edit]');if(eb)return openShotEdit(eb.dataset.shotEdit);const dbtn=e.target.closest('[data-shot-delete]');if(dbtn)return deleteShotRecord(dbtn.dataset.shotDelete)};closeShotEdit.onclick=closeShotEditor;cancelShotEdit.onclick=closeShotEditor;shotEditBackdrop.onclick=closeShotEditor;saveShotEdit.onclick=saveShotEditRecord;
+function deleteWeightRecord(id){const row=db.weights.find(x=>x.id===id);if(!row)return;if(!confirm(`確定刪除 ${fmtDate(row.date)}・${Number(row.value).toFixed(1)} kg 這筆體重紀錄？`))return;db.weights=db.weights.filter(x=>x.id!==id);save()}
+weightList.onclick=e=>{const b=e.target.closest('[data-weight-delete]');if(b)deleteWeightRecord(b.dataset.weightDelete)};
+addWeight.onclick=()=>{const v=Number(weightValue.value);if(!weightDate.value||!v)return alert('請輸入日期與體重');db.weights.push({id:uid('weight'),date:weightDate.value,value:v});save()};
+addDaily.onclick=()=>{if(!dailyDate.value)return alert('請選日期');db.daily=db.daily.filter(x=>x.date!==dailyDate.value);db.daily.push({date:dailyDate.value,appetite:Number(appetite.value),nausea:Number(nausea.value),fullness:Number(fullness.value),symptoms:{vomiting:symVomiting.checked,constipation:symConstipation.checked,diarrhea:symDiarrhea.checked,fatigue:symFatigue.checked,dizzy:symDizzy.checked,other:symOther.checked},waterMl:waterMl.value===''?null:Number(waterMl.value),protein:protein.value,scale:10,note:dailyNote.value.trim(),updatedAt:new Date().toISOString()});save();dailyNote.value=''};
+document.querySelectorAll('[data-actual-mode]').forEach(b=>b.onclick=()=>setActualPreset(b.dataset.actualMode));
+addActualFood.onclick=()=>{const f=foodLibrary().find(x=>x.id===actualFoodSelect.value);const q=Number(actualFoodQty.value||0);if(!f||q<=0)return alert('請選食物並輸入份數');addCalcFood(f,q);actualFoodQty.value='1'};
+addTempFood.onclick=()=>{const name=tempFoodName.value.trim();if(!name)return alert('請輸入食物名稱');const f={id:'temp_'+Date.now(),name,serving:tempFoodServing.value.trim()||'這次份量',kcal:Number(tempKcal.value||0),protein:Number(tempProtein.value||0),carbs:Number(tempCarbs.value||0),fat:Number(tempFat.value||0),fiber:Number(tempFiber.value||0),calcium:Number(tempCalcium.value||0),iron:Number(tempIron.value||0),zinc:Number(tempZinc.value||0),sodium:tempSodium.value===''?null:Number(tempSodium.value),extraNutrition:tempPotassium.value===''?{}:{potassium:Number(tempPotassium.value)}};addCalcFood(f,1);if(saveTempToLibrary.checked){const saved={...f,id:'custom_'+Date.now()};db.foodLibrary.custom.push(saved)};[tempFoodName,tempFoodServing,tempKcal,tempProtein,tempCarbs,tempFat,tempFiber,tempCalcium,tempIron,tempZinc,tempSodium,tempPotassium].forEach(x=>x.value='');saveTempToLibrary.checked=false};
+addLibraryFood.onclick=()=>{const name=libFoodName.value.trim(),serving=libFoodServing.value.trim();if(!name||!serving)return alert('請輸入食物名稱與 1 份的定義');db.foodLibrary.custom.push({id:'custom_'+Date.now(),name,serving,kcal:Number(libKcal.value||0),protein:Number(libProtein.value||0),carbs:Number(libCarbs.value||0),fat:Number(libFat.value||0),fiber:Number(libFiber.value||0),calcium:Number(libCalcium.value||0),iron:Number(libIron.value||0),zinc:Number(libZinc.value||0),sodium:libSodium.value===''?null:Number(libSodium.value),extraNutrition:libPotassium.value===''?{}:{potassium:Number(libPotassium.value)}});[libFoodName,libFoodServing,libKcal,libProtein,libCarbs,libFat,libFiber,libCalcium,libIron,libZinc,libSodium,libPotassium].forEach(x=>x.value='');save()};
+closeActualToast.onclick=closeActual;toastBackdrop.onclick=closeActual;saveActual.onclick=saveActualExecution;clearActual.onclick=clearActualExecution;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(actualToast.classList.contains('show'))closeActual();if(shotEditToast.classList.contains('show'))closeShotEditor()});
+menuDate.onchange=()=>render();weightChartRange.onchange=()=>renderWeightChart();
+resetTodayMenu.onclick=()=>{const d=menuDate.value||ymd();if(!confirm(`還原 ${fmtDate(d)} 的預設菜單？\n臨時換餐與勾選狀態會清除，但實際執行紀錄會保留。`))return;resetTodayMenuPlan(d)};
+clearTodayMenu.onclick=()=>clearTodayMenuPlan(menuDate.value||ymd());
+function activateTabPanel(name){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===name));
+}
+document.getElementById('openMenu').addEventListener('click',()=>{menuDate.value=ymd();activateTabPanel('menu');render();document.getElementById('menu').scrollIntoView({behavior:'smooth',block:'start'})});
+delayDays.oninput=previewDelay;applyDelay.onclick=()=>{const base=getBaseNext();if(!base)return alert('請先新增一筆注射紀錄');const n=Number(delayDays.value||0);if(n<1||n>14)return alert('請輸入 1～14 天');db.travelDelay={original:base,newDate:addDays(base,n),days:n};db.reminder.lastNotifiedKey=null;save()};clearDelay.onclick=()=>{db.travelDelay=null;db.reminder.lastNotifiedKey=null;save()};
+addStock.onclick=saveStockRecord;cancelStockEdit.onclick=clearStockForm;stockList.onclick=e=>{const eb=e.target.closest('[data-stock-edit]');if(eb)return openStockEdit(eb.dataset.stockEdit);const dbtn=e.target.closest('[data-stock-delete]');if(dbtn)return deleteStockRecord(dbtn.dataset.stockDelete)};
+reminderDays.onchange=()=>{db.reminder.daysBefore=Number(reminderDays.value);db.reminder.lastNotifiedKey=null;save()};reminderTime.onchange=()=>{db.reminder.time=reminderTime.value||'09:00';db.reminder.lastNotifiedKey=null;save()};
+enableReminder.onclick=async()=>{if(!('Notification'in window))return alert('這個瀏覽器不支援系統通知。');const p=await Notification.requestPermission();if(p!=='granted')return alert('通知權限沒有開啟。請到瀏覽器／手機設定允許「猛健錄」通知。');db.reminder.enabled=true;db.reminder.daysBefore=Number(reminderDays.value);db.reminder.time=reminderTime.value||'09:00';db.reminder.lastNotifiedKey=null;save();await checkReminder()};
+disableReminder.onclick=()=>{db.reminder.enabled=false;db.reminder.lastNotifiedKey=null;save()};
+testReminder.onclick=async()=>{if(!('Notification'in window))return alert('這個瀏覽器不支援系統通知。');if(Notification.permission!=='granted'){const p=await Notification.requestPermission();if(p!=='granted')return alert('通知權限沒有開啟。')}const ok=await showSystemNotification('猛健錄・測試通知','通知成功。之後會依「下一針」日期提醒妳。');if(!ok)alert('這次沒有成功送出通知。')};
+
+function validateFullBackup(raw){if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('備份根節點必須是物件');if(raw.format==='mengjianlu_meals_patch_v1')throw Error('這是飲食合併檔，不是完整備份');if(!raw.settings||typeof raw.settings!=='object'||Array.isArray(raw.settings))throw Error('缺少 settings');for(const k of ['shots','weights','daily','inventory'])if(!Array.isArray(raw[k]))throw Error(`缺少或無效的 ${k}`);if(!raw.menu||typeof raw.menu!=='object'||Array.isArray(raw.menu))throw Error('缺少 menu');return true}
+function validYmdStrict(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||'')))return false;const d=new Date(v+'T00:00:00');return !Number.isNaN(d.getTime())&&ymd(d)===v}
+function mealKeysAllowed(){return new Set(db.menu.template.flatMap(d=>d.meals.map(m=>m.key)))}
+function safeNum(v,label,max=100000){if(v===null||v===undefined||v==='')throw Error(label+' 不可留白');const n=Number(v);if(!Number.isFinite(n)||n<0||n>max)throw Error(label+' 必須是合理的非負數');return n}
+function normalizePatchFood(x,day,key,i){if(!x||typeof x!=='object'||Array.isArray(x))throw Error(`${day} ${key} 第 ${i+1} 項食物格式錯誤`);const name=String(x.name||'').trim();if(!name||name.length>120)throw Error(`${day} ${key} 第 ${i+1} 項缺少食物名稱`);const qty=x.qty===undefined?1:safeNum(x.qty,`${day} ${key} ${name} 份數`,100);if(!(qty>0))throw Error(`${day} ${key} ${name} 份數必須大於 0`);const source=String(x.source||'').trim().toLowerCase();if(source&&!['label','estimated','unknown','package','packaging','estimate'].includes(source))throw Error(`${day} ${key} ${name} source 不支援`);return {id:String(x.id||`import_${day}_${key}_${i}`),name,serving:String(x.serving||'1 份').slice(0,120),qty,kcal:safeNum(x.kcal,`${name} 熱量`,10000),protein:safeNum(x.protein,`${name} 蛋白質`,1000),carbs:safeNum(x.carbs,`${name} 碳水`,1000),fat:safeNum(x.fat,`${name} 脂肪`,1000),fiber:safeNum(x.fiber,`${name} 纖維`,1000),calcium:safeNum(x.calcium,`${name} 鈣`,100000),iron:safeNum(x.iron,`${name} 鐵`,10000),zinc:safeNum(x.zinc,`${name} 鋅`,10000),sodium:safeNum(x.sodium,`${name} 鈉`,100000),extraNutrition:normalizeExtendedNutritionObject(x.extraNutrition||x.micros||{},`${name} extraNutrition`),source,sourceNote:String(x.sourceNote||'').trim().slice(0,800)} }
+function validateMealsPatch(raw){if(!raw||typeof raw!=='object'||raw.format!=='mengjianlu_meals_patch_v1')throw Error('不是猛健錄飲食合併檔（format 應為 mengjianlu_meals_patch_v1）');if(!Array.isArray(raw.days)||raw.days.length<1||raw.days.length>366)throw Error('days 必須包含 1～366 天');const allowed=mealKeysAllowed(),seenDates=new Set();const days=raw.days.map(day=>{if(!day||typeof day!=='object'||!validYmdStrict(day.date))throw Error('日期格式錯誤，需為有效的 YYYY-MM-DD');if(seenDates.has(day.date))throw Error(`日期 ${day.date} 重複出現`);seenDates.add(day.date);if(!day.meals||typeof day.meals!=='object'||Array.isArray(day.meals))throw Error(`${day.date} 缺少 meals`);const entries=Object.entries(day.meals);if(!entries.length)throw Error(`${day.date} 沒有任何餐次`);const meals={};for(const [key,m] of entries){if(!allowed.has(key))throw Error(`${day.date} 不支援餐次 ${key}`);if(!m||typeof m!=='object'||Array.isArray(m))throw Error(`${day.date} ${key} 格式錯誤`);const mode=String(m.mode||'changed');if(!['same','half','none','changed'].includes(mode))throw Error(`${day.date} ${key} mode 不支援`);const foods=Array.isArray(m.foods)?m.foods.map((x,i)=>normalizePatchFood(x,day.date,key,i)):[];if(mode!=='none'&&!foods.length)throw Error(`${day.date} ${key} 必須至少有一項 foods；若未吃請用 mode: none`);const text=String(m.text||foods.map(x=>x.name).join('＋')||(mode==='none'?'未吃':'')).trim().slice(0,1200);const note=String(m.note||'').trim().slice(0,1200);meals[key]={mode,text,note,foods}}return {date:day.date,meals}});return {format:'mengjianlu_meals_patch_v1',days}}
+function actualComparable(a){if(!a)return null;const norm=(src,n)=>n.key==='sodium'?(hasSodiumValue(src?.sodium)?Number(src.sodium):null):Number(src?.[n.key]||0);return {mode:a.mode||'changed',text:String(a.text||''),note:String(a.note||''),nutritionFactor:a.nutritionFactor===null?null:Number(a.nutritionFactor??0),nutrients:a.nutrients?Object.fromEntries(nutrientMeta.map(n=>[n.key,norm(a.nutrients,n)])):null,foods:Array.isArray(a.foods)?a.foods.map(x=>({name:String(x.name||''),serving:String(x.serving||''),qty:Number(x.qty||1),...Object.fromEntries(nutrientMeta.map(n=>[n.key,norm(x,n)])),extraNutrition:normalizeExtendedNutritionObject(x.extraNutrition||{})})):[]}}
+function patchMealToActual(m){if(m.mode==='none')return {mode:'none',text:m.text||'未吃',nutritionFactor:0,nutrients:zeroNutrients(),foods:[],note:m.note,updatedAt:new Date().toISOString(),source:'meals_patch_v1'};const nutrients=calcItemsTotal(m.foods);return {mode:m.mode,text:m.text,nutritionFactor:null,nutrients,foods:structuredClone(m.foods),note:m.note,updatedAt:new Date().toISOString(),source:'meals_patch_v1'}}
+function saveMealsPatchUndo(entries){try{localStorage.setItem(MEALS_PATCH_UNDO_KEY,JSON.stringify({format:'mengjianlu_meals_patch_undo_v1',createdAt:new Date().toISOString(),entries}));return true}catch(e){return false}}
+function refreshUndoMealsPatchButton(){undoMealsPatch.style.display=storageAvailable()&&localStorage.getItem(MEALS_PATCH_UNDO_KEY)?'inline-block':'none'}
+function importMealsPatch(raw,fileName=''){const patch=validateMealsPatch(raw);let changes=[],identical=0,conflicts=0;for(const day of patch.days){const log=getMenuLog(day.date);for(const [key,m] of Object.entries(day.meals)){const next=patchMealToActual(m),prev=log.actual?.[key]||null;if(JSON.stringify(actualComparable(prev))===JSON.stringify(actualComparable(next))){identical++;continue}if(prev)conflicts++;changes.push({date:day.date,key,next,prev:prev?structuredClone(prev):null,hadDone:Object.prototype.hasOwnProperty.call(log.done,key),prevDone:log.done?.[key]})}}if(!changes.length){alert(`沒有需要更新的餐次。${identical?` 已有 ${identical} 筆內容相同，已略過。`:''}`);return}const dates=[...new Set(changes.map(x=>x.date))];const msg=`將更新 ${changes.length} 筆飲食實際執行，涉及 ${dates.length} 天：\n${dates.join('、')}\n\n${conflicts?`其中 ${conflicts} 筆會取代既有的同日同餐紀錄。\n`:''}${identical?`${identical} 筆內容完全相同會略過。\n`:''}\n注射、體重、庫存、設定、每日症狀不會被修改。確定匯入？`;if(!confirm(msg))return;const undo=changes.map(x=>({date:x.date,key:x.key,prev:x.prev,hadDone:x.hadDone,prevDone:x.prevDone}));if(!saveMealsPatchUndo(undo))return alert('無法建立匯入前回復點，因此已取消匯入。請先確認本機儲存可用。');for(const c of changes){const log=getMenuLog(c.date);log.actual[c.key]=c.next;log.done[c.key]=c.next.mode!=='none'}db.meta.lastMealsPatchImport={at:new Date().toISOString(),fileName:String(fileName||''),dates,count:changes.length};if(!persistDb())return;menuDate.value=dates[0];render();refreshUndoMealsPatchButton();document.querySelector('[data-tab="menu"]').click();alert(`飲食合併完成：更新 ${changes.length} 筆${identical?`，略過相同 ${identical} 筆`:''}。`)}
+function undoLastMealsPatch(){let raw;try{raw=localStorage.getItem(MEALS_PATCH_UNDO_KEY)}catch(e){}if(!raw)return alert('沒有可復原的飲食合併');let b;try{b=JSON.parse(raw)}catch(e){return alert('回復點已損壞')};if(!Array.isArray(b.entries)||!confirm(`復原上次飲食合併的 ${b.entries.length} 筆餐次？\n只復原這些餐次，不影響之後新增的注射、體重或庫存。`))return;for(const x of b.entries){if(!validYmdStrict(x.date))continue;const log=getMenuLog(x.date);if(x.prev)log.actual[x.key]=x.prev;else delete log.actual[x.key];if(x.hadDone)log.done[x.key]=x.prevDone;else delete log.done[x.key]}localStorage.removeItem(MEALS_PATCH_UNDO_KEY);persistDb();render();refreshUndoMealsPatchButton();alert('已復原上次飲食合併')}
+function isStandaloneMode(){return window.matchMedia?.('(display-mode: standalone)').matches===true}
+const OFFICIAL_SITE='https://virbunny.github.io/mjlog/';
+function isOfficialPagesOrigin(){return location.hostname==='virbunny.github.io'&&location.pathname.startsWith('/mjlog')}
+function updateStorageModeHint(){const ok=storageAvailable(),fileMode=location.protocol==='file:';if(!ok){storageModeHint.innerHTML='<b style="color:var(--danger)">localStorage 目前不可用，請勿繼續正式記錄；先匯出可取得的資料並檢查 Firefox 隱私／網站資料設定。</b>';storageModeCard.style.borderColor='var(--danger)';return}storageModeCard.style.borderColor='var(--line)';if(fileMode){storageModeHint.innerHTML='<b>目前是 file:// 緊急相容模式。</b>資料仍可存，但 Service Worker／離線 PWA 不會啟用。正式使用請開啟 <b>'+OFFICIAL_SITE+'</b>。'}else if(isOfficialPagesOrigin()){storageModeHint.innerHTML='目前是 <b>GitHub Pages・Local-first PWA</b>。程式由 GitHub Pages 提供，但注射、體重、飲食、庫存等紀錄只存在這個瀏覽器的 localStorage，不會自動上傳到 GitHub；跨裝置請使用完整 JSON 匯出／匯入。'}else{storageModeHint.innerHTML='目前透過其他網站來源執行；猛健錄仍只把紀錄存在這個來源的瀏覽器 localStorage，不會自動雲端同步。正式主線網址：<b>'+OFFICIAL_SITE+'</b>'}}
+function hasMeaningfulData(){return !!(db.shots?.length||db.weights?.length||db.daily?.length||db.inventory?.length||Object.keys(db.menu?.logs||{}).length||db.foodLibrary?.custom?.length||db.supplements?.items?.length||Object.keys(db.supplements?.logs||{}).length)}
+function backupAgeDays(){const iso=db.meta?.lastFullBackupAt;if(!iso)return null;const t=new Date(iso).getTime();return Number.isFinite(t)?Math.floor((Date.now()-t)/86400000):null}
+function updateBackupStatus(){const age=backupAgeDays(),has=hasMeaningfulData();if(age===null){backupStatusHint.innerHTML=has?'尚未記錄完整 JSON 備份。<b>正式療程資料已存在，建議現在先備份一次。</b>':'尚未建立完整備份；目前也還沒有需要保護的正式紀錄。'}else backupStatusHint.textContent=`上次完整備份：${new Date(db.meta.lastFullBackupAt).toLocaleString('zh-TW')}（約 ${Math.max(0,age)} 天前）`;const warn=has&&(age===null||age>=7);backupStrip.hidden=!warn;if(warn)backupStripText.innerHTML=age===null?'<b>正式資料尚未做過完整備份</b><br>建議匯出一份 JSON，之後換電腦或清除瀏覽器資料時才能還原。':`<b>距離上次完整備份約 ${age} 天</b><br>建議再留一份最新 JSON。`}
+function updatePwaStatus(){const fileMode=location.protocol==='file:',sw='serviceWorker'in navigator,standalone=isStandaloneMode();let html='';if(fileMode)html='<span class="pwa-dot bad"></span><b>PWA 未啟用。</b> 請從 GitHub Pages 正式網址開啟猛健錄。';else if(!sw)html='<span class="pwa-dot bad"></span>這個瀏覽器不支援 Service Worker，僅能當一般網頁使用。';else if(standalone)html='<span class="pwa-dot ok"></span><b>已以獨立 App 視窗執行。</b> 離線快取可用。';else html='<span class="pwa-dot warn"></span>PWA 環境已可用，但目前仍在一般瀏覽器分頁。Firefox Windows 可用網址列的「網路應用程式」按鈕安裝到工作列。';pwaModeHint.innerHTML=html;installBtn.style.display=(!fileMode&&!standalone)?'block':'none'}
+saveSettings.onclick=()=>{db.settings.startWeight=Number(startWeight.value);db.settings.goalWeight=Number(goalWeight.value);db.settings.nutritionTargets={kcal:Number(targetKcal.value||0),protein:Number(targetProtein.value||0),fiber:Number(targetFiber.value||0),calcium:Number(targetCalcium.value||0),iron:Number(targetIron.value||0),zinc:Number(targetZinc.value||0),sodiumWarn:Number(targetSodiumWarn.value||1500),sodium:Number(targetSodium.value||2000),potassium:Number(targetPotassium.value||2500)};save()};
+function exportFullBackup(){db.meta.lastFullBackupAt=new Date().toISOString();persistDb();const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`猛健錄_完整備份_${ymd()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);updateBackupStatus()}
+exportJson.onclick=exportFullBackup;backupNow.onclick=exportFullBackup;
+importJson.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=JSON.parse(r.result);validateFullBackup(raw);if(!confirm('匯入「完整備份」會以備份內容取代目前猛健錄全部資料。確定？'))return;db=normalize(raw);save();alert('完整備份匯入完成')}catch(err){alert('完整備份匯入失敗：'+err.message)}finally{e.target.value=''}};r.readAsText(f)};
+importMealsPatch.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{importMealsPatch(JSON.parse(r.result),f.name)}catch(err){alert('飲食合併匯入失敗：'+err.message)}finally{e.target.value=''}};r.readAsText(f)};
+undoMealsPatch.onclick=undoLastMealsPatch;
+resetAll.onclick=()=>{if(confirm('確定清空全部紀錄？這個動作無法復原。')){db=structuredClone(defaultData);save()}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>activateTabPanel(b.dataset.tab));
+quickFood.onclick=()=>{menuDate.value=ymd();activateTabPanel("menu");render()};quickShot.onclick=()=>document.querySelector('[data-tab="shot"]').click();activateLive.onclick=()=>document.querySelector('[data-tab="shot"]').click();goDaily.onclick=()=>document.querySelector('[data-tab="daily"]').click();document.querySelectorAll("[data-go-tab]").forEach(b=>b.onclick=()=>{activateTabPanel(b.dataset.goTab);if(b.dataset.goTab==="menu")menuDate.value=ymd();if(b.dataset.goTab==="supplement")supplementDate.value=ymd();render()});todayPasteChatgpt.onclick=()=>openChatgptPaste.click();todayUndoImport.onclick=()=>undoMealsPatchMenu.click();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;updatePwaStatus()});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;updatePwaStatus()});
+installBtn.onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;updatePwaStatus();return}alert('Firefox Windows：請從 GitHub Pages 正式網址開啟猛健錄，再點網址列右側的「網路應用程式」圖示，把猛健錄加入工作列／開始功能表。')};
+let updateRegistration=null, reloadingForUpdate=false;
+function offerAppUpdate(reg){updateRegistration=reg;updateStrip.hidden=false}
+applyUpdate.onclick=()=>{const w=updateRegistration?.waiting;if(w)w.postMessage({type:'SKIP_WAITING'});else location.reload()};
+async function registerPwa(){if(!('serviceWorker'in navigator)||location.protocol==='file:')return;try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});if(reg.waiting&&navigator.serviceWorker.controller)offerAppUpdate(reg);reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offerAppUpdate(reg)})});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadingForUpdate)return;reloadingForUpdate=true;location.reload()});reg.update().catch(()=>{})}catch(e){pwaModeHint.innerHTML='<span class="pwa-dot bad"></span>Service Worker 註冊失敗：'+String(e.message||e)}}
+registerPwa();
+const t=ymd();todayPill.textContent=t;shotDate.value=t;weightDate.value=t;dailyDate.value=t;stockDate.value=t;menuDate.value=t;supplementDate.value=t;initSupplementsUI();const stockRepair=repairInventoryAssignments();if(stockRepair.changed)persistDb();render();updateStorageModeHint();updatePwaStatus();updateBackupStatus();refreshUndoMealsPatchButton();setTimeout(()=>checkReminder(),1200);setInterval(()=>checkReminder(),60000);
+</script>
+<script id="inline-chatgpt-paste-js">
+window.CHATGPT_PASTE_APP_VERSION='0.6.4';
+let chatgptPatchPreview=null;
+const CHATGPT_REQUIRED_FOOD_FIELDS=['name','serving','qty','kcal','protein','carbs','fat','fiber','calcium','iron','zinc','sodium'];
+function chatgptMealName(key){return ({breakfast:'早餐',lunch:'午餐',snack:'加餐',dinner:'晚餐'})[key]||key}
+function validateChatgptPatchCompleteness(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('最外層必須是 JSON 物件');
+  if(raw.format!=='mengjianlu_meals_patch_v1')throw Error('format 必須是 mengjianlu_meals_patch_v1');
+  if(!Array.isArray(raw.days)||!raw.days.length)throw Error('days 必須至少有 1 天');
+  raw.days.forEach((day,di)=>{
+    if(!day||typeof day!=='object'||Array.isArray(day))throw Error(`days[${di}] 格式錯誤`);
+    if(!Object.prototype.hasOwnProperty.call(day,'date'))throw Error(`days[${di}] 缺少 date`);
+    if(!day.meals||typeof day.meals!=='object'||Array.isArray(day.meals))throw Error(`${day.date||`days[${di}]`} 缺少 meals`);
+    for(const [key,m] of Object.entries(day.meals)){
+      if(!m||typeof m!=='object'||Array.isArray(m))throw Error(`${day.date} ${key} 格式錯誤`);
+      for(const req of ['mode','text','foods'])if(!Object.prototype.hasOwnProperty.call(m,req))throw Error(`${day.date} ${key} 缺少 ${req}`);
+      if(typeof m.text!=='string'||!m.text.trim())throw Error(`${day.date} ${key} text 不可留白`);
+      if(!Array.isArray(m.foods))throw Error(`${day.date} ${key} foods 必須是陣列`);
+      if(m.mode==='none'){
+        if(m.foods.length)throw Error(`${day.date} ${key} mode 為 none 時 foods 必須是空陣列`);
+      }else{
+        if(!m.foods.length)throw Error(`${day.date} ${key} foods 不可為空`);
+        m.foods.forEach((food,fi)=>{
+          if(!food||typeof food!=='object'||Array.isArray(food))throw Error(`${day.date} ${key} 第 ${fi+1} 項食物格式錯誤`);
+          for(const field of CHATGPT_REQUIRED_FOOD_FIELDS){if(!Object.prototype.hasOwnProperty.call(food,field)||food[field]===null||food[field]==='')throw Error(`${day.date} ${key} 第 ${fi+1} 項食物缺少 ${field}`)}
+        });
+      }
+    }
+  });
+  return true;
+}
+function parseChatgptMealsText(text){
+  let body=String(text||'').trim();if(!body)throw Error('尚未貼上內容');
+  const fenced=body.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);if(fenced)body=fenced[1].trim();
+  let raw;try{raw=JSON.parse(body)}catch(e){throw Error('JSON 解析失敗：'+e.message)}
+  const supplements=validateChatgptSupplements(raw);
+  const mealDays=raw.days.filter(day=>Object.keys(day.meals||{}).length);
+  let patch={format:raw.format,days:[]};
+  if(mealDays.length){const mealsRaw={...raw,days:mealDays};validateChatgptPatchCompleteness(mealsRaw);patch=validateMealsPatch(mealsRaw)}
+  for(const day of raw.days){
+    let target=patch.days.find(x=>x.date===day.date);
+    if(!target){target={date:day.date,meals:{}};patch.days.push(target)}
+    target.supplements=supplements.get(day.date)||[];
+  }
+  return patch;
+}
+function peekMenuLog(date){const x=db.menu?.logs?.[date];return x&&typeof x==='object'?x:{done:{},swaps:{},actual:{},deleted:{}}}
+function buildChatgptPatchPreview(patch,sourceText){
+  const entries=[];for(const day of patch.days){const log=peekMenuLog(day.date);for(const [key,m] of Object.entries(day.meals)){const next=patchMealToActual(m),prev=log.actual?.[key]||null,conflict=!!prev;entries.push({date:day.date,key,meal:m,next,prev:prev?structuredClone(prev):null,conflict,identical:conflict&&JSON.stringify(actualComparable(prev))===JSON.stringify(actualComparable(next)),decision:conflict?'skip':'add',hadDone:Object.prototype.hasOwnProperty.call(log.done||{},key),prevDone:log.done?.[key]})}}
+  return {patch,entries,supplementEntries:buildSupplementPreview(patch),sourceText:String(sourceText||'')};
+}
+function nutrientInline(n){return `${nfmt(n.kcal)} kcal・蛋白 ${nfmt(n.protein,1)}g・碳水 ${nfmt(n.carbs,1)}g・脂肪 ${nfmt(n.fat,1)}g・纖維 ${nfmt(n.fiber,1)}g・鈣 ${nfmt(n.calcium)}mg・鐵 ${nfmt(n.iron,1)}mg・鋅 ${nfmt(n.zinc,1)}mg・鈉 ${n._sodiumKnown===false?'—':nfmt(n.sodium)}mg`}
+function renderChatgptPastePreview(){
+  if(!chatgptPatchPreview)return;const entries=chatgptPatchPreview.entries,conflicts=entries.filter(x=>x.conflict).length,days=[...new Set(entries.map(x=>x.date))];
+  chatgptPasteSummary.innerHTML=`已完整驗證 <b>${days.length}</b> 天、<b>${entries.length}</b> 餐。${conflicts?`其中 <b>${conflicts}</b> 餐已有既有紀錄，預設「略過」，可逐餐改成覆蓋。`:'沒有既有餐次衝突。'}<br><span class="paste-ok">尚未寫入任何資料；按「確認匯入」才會正式儲存。</span>`;chatgptConflictBulk.hidden=!conflicts;
+  const grouped=new Map();for(const x of entries){if(!grouped.has(x.date))grouped.set(x.date,[]);grouped.get(x.date).push(x)}
+  chatgptPastePreviewList.innerHTML=[...grouped.entries()].map(([date,list])=>{const dayTotal=zeroNutrients();for(const x of list){const t=calcItemsTotal(x.meal.foods);nutrientMeta.forEach(n=>dayTotal[n.key]+=Number(t[n.key]||0));if(!t._sodiumKnown)dayTotal._sodiumKnown=false}return `<div class="paste-day"><div class="paste-day-title"><span>${esc(date)}</span><span>${list.length} 餐</span></div><div class="paste-day-total">貼上內容合計：${nutrientInline(dayTotal)}</div>`+list.map(x=>{const t=calcItemsTotal(x.meal.foods),foods=x.meal.mode==='none'?'未吃':x.meal.foods.map(f=>`${esc(f.name)} × ${nfmt(f.qty,2)}（${esc(f.serving)}）`).join('；');const conflict=x.conflict?`<div class="paste-conflict"><b>${x.identical?'既有內容相同':'已有這一餐的實際紀錄'}</b><br>請選擇：<select data-chatgpt-decision="${esc(x.date)}|${esc(x.key)}"><option value="skip" ${x.decision==='skip'?'selected':''}>略過，不修改既有紀錄</option><option value="overwrite" ${x.decision==='overwrite'?'selected':''}>覆蓋該餐</option></select></div>`:'<div class="paste-ok" style="margin-top:6px">新增這一餐</div>';return `<div class="paste-meal"><div class="paste-meal-head"><div><div class="paste-meal-name">${esc(chatgptMealName(x.key))}｜${esc(x.meal.text)}</div><div class="paste-meal-meta">${nutrientInline(t)}</div></div></div><div class="paste-foods">${foods}</div>${x.meal.note?`<div class="paste-meal-meta">備註：${esc(x.meal.note)}</div>`:''}${conflict}</div>`}).join('')+'</div>'}).join('');
+  chatgptPastePreviewList.querySelectorAll('[data-chatgpt-decision]').forEach(el=>el.onchange=()=>{const [date,key]=el.dataset.chatgptDecision.split('|');const x=chatgptPatchPreview.entries.find(v=>v.date===date&&v.key===key);if(x)x.decision=el.value});chatgptPastePreview.hidden=false;
+}
+function setChatgptConflictDecision(value){if(!chatgptPatchPreview)return;chatgptPatchPreview.entries.filter(x=>x.conflict).forEach(x=>x.decision=value);renderChatgptPastePreview()}
+function resetChatgptPreview(){chatgptPatchPreview=null;chatgptPastePreview.hidden=true;chatgptPastePreviewList.innerHTML='';chatgptPasteError.hidden=true;chatgptPasteError.textContent=''}
+function openChatgptPasteDialog(){resetChatgptPreview();chatgptPasteToast.classList.add('show');chatgptPasteBackdrop.classList.add('show');setTimeout(()=>chatgptPasteInput.focus(),120)}
+function closeChatgptPasteDialog(){chatgptPasteToast.classList.remove('show');chatgptPasteBackdrop.classList.remove('show');resetChatgptPreview()}
+function previewChatgptPasteText(){resetChatgptPreview();try{const patch=parseChatgptMealsText(chatgptPasteInput.value);chatgptPatchPreview=buildChatgptPatchPreview(patch,chatgptPasteInput.value);renderChatgptPastePreview()}catch(e){chatgptPasteError.textContent='無法匯入：'+String(e.message||e);chatgptPasteError.hidden=false}}
+function ensureMenuLogOn(target,date){if(!target.menu.logs[date])target.menu.logs[date]={done:{},swaps:{},actual:{},deleted:{}};const x=target.menu.logs[date];if(!x.done)x.done={};if(!x.swaps)x.swaps={};if(!x.actual)x.actual={};if(!x.deleted)x.deleted={};return x}
+function applyChatgptPastePreview(){
+  if(!chatgptPatchPreview)return alert('請先解析並預覽');if(chatgptPatchPreview.sourceText!==chatgptPasteInput.value)return alert('貼上的內容已變更，請重新按「解析並預覽」。');
+  const selected=chatgptPatchPreview.entries.filter(x=>!x.conflict||x.decision==='overwrite');if(!selected.length)return alert('目前所有衝突餐次都選擇略過，沒有資料需要寫入。');
+  const nextDb=structuredClone(db),undo=selected.map(x=>({date:x.date,key:x.key,prev:x.prev,hadDone:x.hadDone,prevDone:x.prevDone})),dates=[...new Set(selected.map(x=>x.date))];for(const x of selected){const log=ensureMenuLogOn(nextDb,x.date);log.actual[x.key]=structuredClone(x.next);log.done[x.key]=x.next.mode!=='none'}nextDb.meta={...(nextDb.meta||{}),lastMealsPatchImport:{at:new Date().toISOString(),fileName:'貼上 ChatGPT 紀錄',dates,count:selected.length}};
+  let oldUndo=null;try{oldUndo=localStorage.getItem(MEALS_PATCH_UNDO_KEY);localStorage.setItem(MEALS_PATCH_UNDO_KEY,JSON.stringify({format:'mengjianlu_meals_patch_undo_v1',createdAt:new Date().toISOString(),entries:undo}));localStorage.setItem(KEY,JSON.stringify(nextDb))}catch(e){try{if(oldUndo===null)localStorage.removeItem(MEALS_PATCH_UNDO_KEY);else localStorage.setItem(MEALS_PATCH_UNDO_KEY,oldUndo)}catch(_){}return alert('資料寫入失敗，因此這次沒有套用任何餐次。請先匯出完整備份並檢查瀏覽器儲存空間。')}
+  db=nextDb;menuDate.value=dates[0];render();refreshChatgptUndoButton();closeChatgptPasteDialog();document.querySelector('[data-tab="menu"]').click();alert(`ChatGPT 飲食紀錄匯入完成：寫入 ${selected.length} 餐。`)
+}
+function refreshChatgptUndoButton(){let show=false;try{show=storageAvailable()&&!!localStorage.getItem(MEALS_PATCH_UNDO_KEY)}catch(e){}undoMealsPatchMenu.style.display=show?'inline-block':'none'}
+const _refreshUndoMealsPatchButton=refreshUndoMealsPatchButton;refreshUndoMealsPatchButton=function(){_refreshUndoMealsPatchButton();refreshChatgptUndoButton()};
+openChatgptPaste.onclick=openChatgptPasteDialog;closeChatgptPaste.onclick=closeChatgptPasteDialog;cancelChatgptPaste.onclick=closeChatgptPasteDialog;chatgptPasteBackdrop.onclick=closeChatgptPasteDialog;previewChatgptPaste.onclick=previewChatgptPasteText;applyChatgptPaste.onclick=applyChatgptPastePreview;clearChatgptPaste.onclick=()=>{chatgptPasteInput.value='';resetChatgptPreview();chatgptPasteInput.focus()};chatgptSkipAll.onclick=()=>setChatgptConflictDecision('skip');chatgptOverwriteAll.onclick=()=>setChatgptConflictDecision('overwrite');undoMealsPatchMenu.onclick=undoLastMealsPatch;refreshChatgptUndoButton();
+
+
+/* V0.3.6 ChatGPT 飲食匯入 → 常吃食物庫同步 */
+let libSyncCandidates=[];
+let libSyncChoices=new Map();
+const LIBSYNC_NUTRIENTS=['kcal','protein','carbs','fat','fiber','calcium','iron','zinc','sodium'];
+const LIBSYNC_ABS_TOL={kcal:2,protein:.2,carbs:.2,fat:.2,fiber:.2,calcium:5,iron:.1,zinc:.1,sodium:5};
+function libSyncNormalizeName(name){return String(name||'').normalize('NFKC').toLowerCase().trim().replace(/[\s\u3000・·._\-‐‑–—()（）【】\[\]「」『』]/g,'')}
+function libSyncNormalizeServingText(v){return String(v||'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ')}
+function libSyncParseServing(v){let s=libSyncNormalizeServingText(v).replace(/,/g,'').replace(/^半\s*/,'0.5 ');const m=s.match(/^(\d+(?:\.\d+)?)\s*(kg|公斤|g|公克|克|ml|毫升|l|公升|顆|個|包|瓶|片|杯|份|罐|條)$/i);if(!m)return null;let amount=Number(m[1]),unit=m[2].toLowerCase();if(!(amount>0))return null;if(unit==='kg'||unit==='公斤'){amount*=1000;unit='g'}else if(unit==='公克'||unit==='克')unit='g';else if(unit==='l'||unit==='公升'){amount*=1000;unit='ml'}else if(unit==='毫升')unit='ml';else if(unit==='顆'||unit==='個')unit='count';return {amount:amount,unit:unit}}
+function libSyncClose(a,b,key){a=Number(a);b=Number(b);const d=Math.abs(a-b),base=Math.max(Math.abs(a),Math.abs(b),1);return d<=Math.max(LIBSYNC_ABS_TOL[key]||.1,base*.03)}
+function libSyncCanonical(food,serv){const base=(serv.unit==='g'||serv.unit==='ml')?100:1,factor=base/serv.amount,out={};LIBSYNC_NUTRIENTS.forEach(function(k){out[k]=Number(food[k]||0)*factor});return out}
+function libSyncCanonicalExtra(food,serv){const base=(serv.unit==='g'||serv.unit==='ml')?100:1,factor=base/serv.amount,src=food.extraNutrition||{},out={};for(const [k,v] of Object.entries(src)){if(k==='custom')continue;if(FULL_NUTRIENT_BY_KEY[k])out[k]=Number(v||0)*factor}if(Array.isArray(src.custom))out.custom=src.custom.map(x=>({name:String(x.name||''),unit:String(x.unit||''),value:Number(x.value||0)*factor})).sort((a,b)=>(a.name+'|'+a.unit).localeCompare(b.name+'|'+b.unit));return out}
+function libSyncCompareNutrition(aFood,bFood){
+  if(!hasSodiumValue(aFood.sodium)||!hasSodiumValue(bFood.sodium))return {equal:false,convertible:false,reason:'既有或匯入資料未記錄鈉，不能判定營養相同',diffs:[]};
+  const a=libSyncParseServing(aFood.serving),b=libSyncParseServing(bFood.serving);let av,bv,ae,be,reason;
+  if(a&&b&&a.unit===b.unit){av=libSyncCanonical(aFood,a);bv=libSyncCanonical(bFood,b);ae=libSyncCanonicalExtra(aFood,a);be=libSyncCanonicalExtra(bFood,b);reason='可換算份量：'+aFood.serving+' ↔ '+bFood.serving}
+  else if(libSyncNormalizeServingText(aFood.serving)===libSyncNormalizeServingText(bFood.serving)){av={};bv={};LIBSYNC_NUTRIENTS.forEach(function(k){av[k]=Number(aFood[k]||0);bv[k]=Number(bFood[k]||0)});ae=structuredClone(aFood.extraNutrition||{});be=structuredClone(bFood.extraNutrition||{});reason='相同份量：'+aFood.serving}
+  else return {equal:false,convertible:false,reason:'份量無法安全換算：'+aFood.serving+' ↔ '+bFood.serving,diffs:[]};
+  const diffs=LIBSYNC_NUTRIENTS.filter(function(k){return !libSyncClose(av[k],bv[k],k)}),extraDiff=JSON.stringify(ae||{})!==JSON.stringify(be||{});
+  return {equal:diffs.length===0&&!extraDiff,convertible:true,reason,diffs,av,bv,extraDiff};
+}
+function libSyncSourceInfo(food,mealNote){const raw=String(food.source||'').trim().toLowerCase(),note=String(food.sourceNote||mealNote||'').trim();if(raw==='label'||raw==='package'||raw==='packaging')return {type:'label',note:note};if(raw==='estimated'||raw==='estimate')return {type:'estimated',note:note};if(raw==='unknown')return {type:'unknown',note:note};if(/估算|推估|一般食品|資料庫/.test(note))return {type:'estimated',note:note};if(/包裝|營養標示|食品標示|標示/.test(note))return {type:'label',note:note};return {type:'unknown',note:note}}
+function libSyncSourceLabel(v){return ({label:'包裝標示',estimated:'估算',mixed:'混合來源',unknown:'來源未標示'})[v]||'來源未標示'}
+function libSyncMergeSource(a,b){if(!a)return b;const notes=[a.note,b.note].filter(Boolean);return {type:a.type===b.type?a.type:'mixed',note:Array.from(new Set(notes)).join('；').slice(0,800)}}
+function libSyncFoodSignature(food){const s=libSyncParseServing(food.serving),basis={};if(s){basis.unit=s.unit;basis.n=libSyncCanonical(food,s);basis.extra=libSyncCanonicalExtra(food,s)}else{basis.serving=libSyncNormalizeServingText(food.serving);basis.n={};LIBSYNC_NUTRIENTS.forEach(function(k){basis.n[k]=Number(food[k]||0)});basis.extra=structuredClone(food.extraNutrition||{})}return libSyncNormalizeName(food.name)+'|'+JSON.stringify(basis)}
+function libSyncEffectiveEntries(){if(!chatgptPatchPreview)return [];return chatgptPatchPreview.entries.filter(function(x){return !x.conflict||x.decision==='overwrite'||x.identical})}
+function libSyncBuildCandidates(){const groups=new Map();libSyncEffectiveEntries().forEach(function(entry){if(entry.meal.mode==='none')return;(entry.meal.foods||[]).forEach(function(food){if(!(Number(food.qty)>0))return;const n=libSyncNormalizeName(food.name);if(!n)return;const arr=groups.get(n)||[],same=arr.find(function(c){return libSyncCompareNutrition(food,c.food).equal}),src=libSyncSourceInfo(food,entry.meal.note);if(same)same.source=libSyncMergeSource(same.source,src);else arr.push({food:structuredClone(food),source:src});groups.set(n,arr)})});const existing=(db.foodLibrary&&Array.isArray(db.foodLibrary.custom)?db.foodLibrary.custom:[]).map(function(x){return {food:x}}),out=[];groups.forEach(function(variants,normName){variants.forEach(function(c){const sameName=existing.filter(function(e){return libSyncNormalizeName(e.food.name)===normName}),equal=sameName.find(function(e){return libSyncCompareNutrition(c.food,e.food).equal}),sig=libSyncFoodSignature(c.food);if(equal){out.push(Object.assign({},c,{signature:sig,status:'same',existing:equal}));return}if(sameName.length){const ex=sameName[0];out.push(Object.assign({},c,{signature:sig,status:'conflict',existing:ex,compare:libSyncCompareNutrition(c.food,ex.food),replaceAllowed:sameName.length===1,multiple:sameName.length>1}));return}if(variants.length>1){out.push(Object.assign({},c,{signature:sig,status:'import_conflict'}));return}out.push(Object.assign({},c,{signature:sig,status:'new'}))})});return out}
+function libSyncDiffText(c){if(!c.compare)return '';if(!c.compare.convertible)return c.compare.reason;const labels={kcal:'熱量',protein:'蛋白',carbs:'碳水',fat:'脂肪',fiber:'纖維',calcium:'鈣',iron:'鐵',zinc:'鋅',sodium:'鈉'},units={kcal:'kcal',protein:'g',carbs:'g',fat:'g',fiber:'g',calcium:'mg',iron:'mg',zinc:'mg',sodium:'mg'},parts=[];if(c.compare.diffs.length)parts.push('差異：'+c.compare.diffs.map(function(k){const d=(k==='kcal'||k==='calcium'||k==='sodium')?0:1;return labels[k]+' '+nfmt(c.compare.av[k],d)+' ↔ '+nfmt(c.compare.bv[k],d)+' '+units[k]}).join('、'));if(c.compare.extraDiff)parts.push('完整營養資料不同');return c.compare.reason+(parts.length?'；'+parts.join('；'):'')}
+function libSyncRender(){if(!chatgptPatchPreview||!chatgptPatchPreview.entries.length){chatgptLibrarySyncSection.hidden=true;return}libSyncCandidates=libSyncBuildCandidates();chatgptLibrarySyncSection.hidden=false;const add=libSyncCandidates.filter(function(x){return x.status==='new'}).length,same=libSyncCandidates.filter(function(x){return x.status==='same'}).length,conf=libSyncCandidates.filter(function(x){return x.status==='conflict'||x.status==='import_conflict'}).length;chatgptLibrarySummary.innerHTML='檢查 <b>'+libSyncCandidates.length+'</b> 種已食用食物：新食物 '+add+'、已存在相同 '+same+'、需確認 '+conf+'。<br><span class="paste-ok">新食物預設加入；同名不同營養預設保留原資料。</span>';chatgptLibraryPreview.innerHTML=libSyncCandidates.length?libSyncCandidates.map(function(c,i){const src='<span class="libsync-source '+(c.source.type==='estimated'?'estimate':'')+'">'+esc(libSyncSourceLabel(c.source.type))+'</span>',nut=nfmt(c.food.kcal)+' kcal・P '+nfmt(c.food.protein,1)+'g・碳水 '+nfmt(c.food.carbs,1)+'g・脂肪 '+nfmt(c.food.fat,1)+'g・纖維 '+nfmt(c.food.fiber,1)+'g・鈉 '+nfmt(c.food.sodium)+'mg';if(c.status==='new'){const checked=libSyncChoices.has(c.signature)?libSyncChoices.get(c.signature)==='add':true;libSyncChoices.set(c.signature,checked?'add':'keep');return '<div class="libsync-item"><label class="libsync-check"><input type="checkbox" data-libsync-add="'+i+'" '+(checked?'checked':'')+'><span><b>'+esc(c.food.name)+'</b>｜'+esc(c.food.serving)+' '+src+'<br><span class="libsync-meta">'+nut+'</span></span></label></div>'}if(c.status==='same')return '<div class="libsync-item"><b>'+esc(c.food.name)+'</b>｜'+esc(c.food.serving)+' '+src+'<div class="libsync-meta">'+nut+'<br><span class="paste-ok">已存在且換算後營養相同，不重複新增。</span></div></div>';if(c.status==='import_conflict')return '<div class="libsync-item conflict"><b>'+esc(c.food.name)+'</b>｜'+esc(c.food.serving)+' '+src+'<div class="libsync-meta">'+nut+'<br><span class="gap-near">本次貼上內容內有同名但不同營養版本，這次不自動加入食物庫。</span></div></div>';const ex=c.existing.food,choice=libSyncChoices.get(c.signature)||'keep';libSyncChoices.set(c.signature,choice);const control=c.replaceAllowed?'<select data-libsync-conflict="'+i+'"><option value="keep" '+(choice==='keep'?'selected':'')+'>保留原資料</option><option value="replace" '+(choice==='replace'?'selected':'')+'>用此次資料取代</option></select>':'<div class="libsync-lock">常吃食物庫已有多筆同名資料，請先手動整理；本次不覆蓋。</div>';return '<div class="libsync-item conflict"><b>'+esc(c.food.name)+'</b>｜此次 '+esc(c.food.serving)+' '+src+'<div class="libsync-meta">'+nut+'<br>既有：'+esc(ex.name)+'｜'+esc(ex.serving)+'<br>'+esc(libSyncDiffText(c))+'</div>'+control+'</div>'}).join(''):'<div class="hint">目前沒有可同步的已食用食物。</div>';chatgptLibraryPreview.querySelectorAll('[data-libsync-add]').forEach(function(el){el.onchange=function(){const c=libSyncCandidates[Number(el.dataset.libsyncAdd)];if(c)libSyncChoices.set(c.signature,el.checked?'add':'keep')}});chatgptLibraryPreview.querySelectorAll('[data-libsync-conflict]').forEach(function(el){el.onchange=function(){const c=libSyncCandidates[Number(el.dataset.libsyncConflict)];if(c)libSyncChoices.set(c.signature,el.value)}})}
+function libSyncRecord(c,id){const f=c.food;return {id:id||('custom_cgpt_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)),name:String(f.name),serving:String(f.serving),kcal:Number(f.kcal),protein:Number(f.protein),carbs:Number(f.carbs),fat:Number(f.fat),fiber:Number(f.fiber),calcium:Number(f.calcium),iron:Number(f.iron),zinc:Number(f.zinc),sodium:Number(f.sodium),extraNutrition:structuredClone(f.extraNutrition||{}),nutritionSource:c.source.type,nutritionSourceNote:c.source.note||'',libraryOrigin:'chatgpt_meals_patch_v1',importedAt:new Date().toISOString()}}
+function libSyncActions(){return libSyncCandidates.reduce(function(a,c){if(c.status==='new'&&libSyncChoices.get(c.signature)==='add')a.push({type:'add',candidate:c});else if(c.status==='conflict'&&c.replaceAllowed&&libSyncChoices.get(c.signature)==='replace')a.push({type:'replace',candidate:c,existing:c.existing.food});return a},[])}
+function applyChatgptPastePreviewWithLibrary(){if(!chatgptPatchPreview)return alert('請先解析並預覽');if(chatgptPatchPreview.sourceText!==chatgptPasteInput.value)return alert('貼上的內容已變更，請重新按「解析並預覽」。');libSyncRender();const supplementSelected=selectedSupplementEntries();if(!supplementPreviewStillCurrent())return alert('補充劑資料已變更，請重新解析並預覽。');const selected=chatgptPatchPreview.entries.filter(function(x){return !x.conflict||x.decision==='overwrite'}),actions=libSyncActions();if(!selected.length&&!actions.length&&!supplementSelected.length)return alert('目前沒有資料需要寫入。');const nextDb=structuredClone(db),mealUndo=selected.map(function(x){return {date:x.date,key:x.key,prev:x.prev,hadDone:x.hadDone,prevDone:x.prevDone}}),dates=Array.from(new Set(selected.map(function(x){return x.date})));selected.forEach(function(x){const log=ensureMenuLogOn(nextDb,x.date);log.actual[x.key]=structuredClone(x.next);log.done[x.key]=x.next.mode!=='none'});if(!nextDb.foodLibrary)nextDb.foodLibrary={custom:[]};if(!Array.isArray(nextDb.foodLibrary.custom))nextDb.foodLibrary.custom=[];const libraryUndo=[];actions.forEach(function(a){if(a.type==='add'){const after=libSyncRecord(a.candidate);nextDb.foodLibrary.custom.push(after);libraryUndo.push({action:'add',id:after.id,after:structuredClone(after)})}else{const i=nextDb.foodLibrary.custom.findIndex(function(x){return x.id===a.existing.id});if(i<0)return;const prev=structuredClone(nextDb.foodLibrary.custom[i]),after=libSyncRecord(a.candidate,prev.id);nextDb.foodLibrary.custom[i]=after;libraryUndo.push({action:'replace',id:after.id,prev:prev,after:structuredClone(after)})}});const supplementUndo=applySupplementEntries(nextDb,supplementSelected);supplementSelected.forEach(x=>{if(!dates.includes(x.date))dates.push(x.date)});nextDb.meta=Object.assign({},nextDb.meta||{},{lastMealsPatchImport:{at:new Date().toISOString(),fileName:'貼上 ChatGPT 紀錄',dates:dates,count:selected.length,foodLibraryChanges:libraryUndo.length,supplementChanges:supplementUndo.length}});let oldUndo=null;try{oldUndo=localStorage.getItem(MEALS_PATCH_UNDO_KEY);localStorage.setItem(MEALS_PATCH_UNDO_KEY,JSON.stringify({format:'mengjianlu_meals_patch_undo_v2',createdAt:new Date().toISOString(),entries:mealUndo,libraryChanges:libraryUndo,supplementChanges:supplementUndo}));localStorage.setItem(KEY,JSON.stringify(nextDb))}catch(e){try{if(oldUndo===null)localStorage.removeItem(MEALS_PATCH_UNDO_KEY);else localStorage.setItem(MEALS_PATCH_UNDO_KEY,oldUndo)}catch(_){}return alert('資料寫入失敗，因此這次餐次、常吃食物庫與補充劑都沒有套用。')}db=nextDb;if(dates[0]){menuDate.value=dates[0];supplementDate.value=dates[0]}render();refreshChatgptUndoButton();closeChatgptPasteDialog();const targetTab=selected.length?'menu':'supplement';document.querySelector('[data-tab="'+targetTab+'"]').click();alert('ChatGPT 紀錄匯入完成：餐次 '+selected.length+' 筆；常吃食物庫新增／更新 '+libraryUndo.length+' 筆；補充劑 '+supplementSelected.length+' 項。')}
+function undoLastMealsPatchV036(){let raw;try{raw=localStorage.getItem(MEALS_PATCH_UNDO_KEY)}catch(e){}if(!raw)return alert('沒有可復原的飲食／補充劑匯入');let b;try{b=JSON.parse(raw)}catch(e){return alert('回復點已損壞')};const entries=Array.isArray(b.entries)?b.entries:[],changes=Array.isArray(b.libraryChanges)?b.libraryChanges:[];const supplementChanges=Array.isArray(b.supplementChanges)?b.supplementChanges:[];if(!entries.length&&!changes.length&&!supplementChanges.length)return alert('回復點沒有可復原內容');if(!confirm('復原上次匯入：'+entries.length+' 筆餐次、'+changes.length+' 筆常吃食物庫變更、'+supplementChanges.length+' 項補充劑？'))return;const next=structuredClone(db);entries.forEach(function(x){if(!validYmdStrict(x.date))return;if(!next.menu.logs[x.date])next.menu.logs[x.date]={done:{},swaps:{},actual:{},deleted:{}};const log=next.menu.logs[x.date];if(!log.done)log.done={};if(!log.actual)log.actual={};if(x.prev)log.actual[x.key]=structuredClone(x.prev);else delete log.actual[x.key];if(x.hadDone)log.done[x.key]=x.prevDone;else delete log.done[x.key]});if(!next.foodLibrary)next.foodLibrary={custom:[]};if(!Array.isArray(next.foodLibrary.custom))next.foodLibrary.custom=[];let restored=0,skipped=0;changes.forEach(function(c){const i=next.foodLibrary.custom.findIndex(function(x){return x.id===c.id});if(c.action==='add'){if(i<0)return;if(c.after&&JSON.stringify(next.foodLibrary.custom[i])!==JSON.stringify(c.after)){skipped++;return}next.foodLibrary.custom.splice(i,1);restored++}else if(c.action==='replace'){if(i<0){skipped++;return}if(c.after&&JSON.stringify(next.foodLibrary.custom[i])!==JSON.stringify(c.after)){skipped++;return}next.foodLibrary.custom[i]=structuredClone(c.prev);restored++}});const supplementResult=restoreSupplementEntries(next,supplementChanges);const old=db;db=next;if(!persistDb()){db=old;return}try{localStorage.removeItem(MEALS_PATCH_UNDO_KEY)}catch(e){}render();refreshUndoMealsPatchButton();refreshChatgptUndoButton();let msg='已復原上次匯入';if(changes.length)msg+='；食物庫復原 '+restored+' 筆'+(skipped?'，'+skipped+' 筆因後續已修改而保留':'');if(supplementChanges.length)msg+='；補充劑復原 '+supplementResult.restored+' 項'+(supplementResult.skipped?'，'+supplementResult.skipped+' 項因後續已修改而保留':'');alert(msg)}
+function renderFoodLibraryV036(){const custom=db.foodLibrary&&Array.isArray(db.foodLibrary.custom)?db.foodLibrary.custom:[];foodLibraryList.innerHTML=custom.length?custom.map(function(f){const src=f.nutritionSource?libSyncSourceLabel(f.nutritionSource):'',badge=src?' <span class="food-source-badge" title="'+esc(f.nutritionSourceNote||'')+'">'+esc(src)+'</span>':'';return '<div class="food-lib-row"><div><b>'+esc(f.name)+'</b>｜'+esc(f.serving)+badge+'<div class="food-lib-meta">'+nfmt(f.kcal)+' kcal・P '+nfmt(f.protein,1)+'g・碳水 '+nfmt(f.carbs,1)+'g・脂肪 '+nfmt(f.fat,1)+'g・纖維 '+nfmt(f.fiber,1)+'g・鈉 '+(hasSodiumValue(f.sodium)?nfmt(f.sodium)+'mg':'—')+'</div></div><button class="smallbtn" data-delete-food="'+esc(f.id)+'">刪除</button></div>'}).join(''):'<div class="hint">內建已有 '+baseFoods.length+' 種常用食物；妳自己新增的品牌／固定份量會顯示在這裡。</div>';foodLibraryList.querySelectorAll('[data-delete-food]').forEach(function(b){b.onclick=function(){db.foodLibrary.custom=db.foodLibrary.custom.filter(function(x){return x.id!==b.dataset.deleteFood});save()}})}
+const _libSyncOriginalRender=renderChatgptPastePreview;renderChatgptPastePreview=function(){_libSyncOriginalRender();libSyncRender();chatgptPastePreviewList.querySelectorAll('[data-chatgpt-decision]').forEach(function(el){el.addEventListener('change',function(){setTimeout(libSyncRender,0)})})};
+const _libSyncOriginalReset=resetChatgptPreview;resetChatgptPreview=function(){_libSyncOriginalReset();libSyncCandidates=[];libSyncChoices=new Map();chatgptLibrarySyncSection.hidden=true;chatgptLibraryPreview.innerHTML='';chatgptLibrarySummary.innerHTML=''};
+renderFoodLibrary=renderFoodLibraryV036;undoLastMealsPatch=undoLastMealsPatchV036;undoMealsPatch.onclick=undoLastMealsPatch;undoMealsPatchMenu.onclick=undoLastMealsPatch;applyChatgptPaste.onclick=applyChatgptPastePreviewWithLibrary;renderFoodLibrary();
+
+/* 補充劑貼上匯入。只建立當日快照，不變更每日固定清單。 */
+function normalizeSupplementImportName(name){return String(name||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase()}
+function validateOptionalSupplementText(item,key,max){const v=item[key];if(v===undefined||v===null)return '';if(typeof v!=='string')throw Error(item.name+' '+key+' 必須是文字');if(v.length>max)throw Error(item.name+' '+key+' 過長');return v.trim()}
+function validateChatgptSupplements(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.format!=='mengjianlu_meals_patch_v1'||!Array.isArray(raw.days)||!raw.days.length||raw.days.length>366)throw Error('請提供有效的飲食／補充劑 JSON');
+  const result=new Map();
+  for(const day of raw.days){
+    if(!day||typeof day!=='object'||Array.isArray(day)||!validYmdStrict(day.date)||result.has(day.date))throw Error('日期無效或重複');
+    if(day.meals!==undefined&&(!day.meals||typeof day.meals!=='object'||Array.isArray(day.meals)))throw Error(day.date+' meals 必須是物件');
+    const items=day.supplements===undefined?[]:day.supplements;if(!Array.isArray(items)||items.length>100)throw Error(day.date+' supplements 必須是陣列，最多 100 項');if(!items.length&&!Object.keys(day.meals||{}).length)throw Error(day.date+' 沒有餐次或補充劑');
+    const names=new Set();result.set(day.date,items.map(item=>{if(!item||typeof item!=='object'||Array.isArray(item)||typeof item.name!=='string'||!item.name.trim()||item.name.length>120)throw Error('補充劑名稱無效');if(typeof item.dose!=='string'||!item.dose.trim()||item.dose.length>120)throw Error(item.name+' 缺少用量');const name=item.name.trim(),normName=normalizeSupplementImportName(name);if(names.has(normName))throw Error(day.date+' 補充劑名稱重複：'+name);names.add(normName);const timing=validateOptionalSupplementText(item,'timing',60)||'任意時間',ingredients=validateOptionalSupplementText(item,'ingredients',500),note=validateOptionalSupplementText(item,'note',500),nutrition=normalizeFullNutritionObject(item.nutrition||{},name+' nutrition');return normalizeSupplementItem({...item,id:'paste_'+encodeURIComponent(normName),name,dose:item.dose.trim(),timing,ingredients,note,nutrition,active:false})}));
+  }
+  return result;
+}
+function supplementComparable(item){
+  if(!item)return null;
+  return {name:normalizeSupplementImportName(item.name),dose:item.dose,timing:item.timing,ingredients:item.ingredients,note:item.note,nutrition:item.nutrition};
+}
+function buildSupplementPreview(patch){
+  const entries=[];
+  const supplementDb=db.supplements||{items:[],logs:{}};
+  for(const day of patch.days){
+    const logs=supplementDb.logs?.[day.date]||{};
+    for(const item of day.supplements||[]){
+      const normName=normalizeSupplementImportName(item.name);
+      const matches=Object.entries(logs).filter(([,entry])=>normalizeSupplementImportName(entry.snapshot?.name)===normName);
+      if(matches.length>1)throw Error(day.date+' 有多筆同名補充劑，請先整理：'+item.name);
+      const master=(supplementDb.items||[]).filter(x=>normalizeSupplementImportName(x.name)===normName);
+      if(!matches.length&&master.length>1)throw Error('固定清單有多筆同名補充劑，請先整理：'+item.name);
+      const id=matches[0]?.[0]||master[0]?.id||item.id;
+      const prev=logs[id]||null;
+      if(prev&&normalizeSupplementImportName(prev.snapshot?.name)!==normName)throw Error('補充劑識別碼衝突');
+      const snapshot=supplementSnapshot({...item,id});
+      entries.push({date:day.date,id,prev:prev?structuredClone(prev):null,snapshot,conflict:!!prev,identical:!!prev&&JSON.stringify(supplementComparable(prev.snapshot))===JSON.stringify(supplementComparable(snapshot)),decision:prev?'skip':'add'});
+    }
+  }
+  return entries;
+}
+function selectedSupplementEntries(){return (chatgptPatchPreview?.supplementEntries||[]).filter(x=>!x.identical&&(!x.conflict||x.decision==='overwrite'))}
+function supplementPreviewStillCurrent(){return (chatgptPatchPreview?.supplementEntries||[]).every(x=>JSON.stringify(db.supplements?.logs?.[x.date]?.[x.id]||null)===JSON.stringify(x.prev))}
+function applySupplementEntries(target,entries){
+  if(!target.supplements)target.supplements={items:[],logs:{}};
+  if(!target.supplements.logs)target.supplements.logs={};
+  return entries.map(x=>{
+    if(!target.supplements.logs[x.date])target.supplements.logs[x.date]={};
+    const after={takenAt:new Date().toISOString(),snapshot:structuredClone(x.snapshot)};
+    target.supplements.logs[x.date][x.id]=after;
+    return {date:x.date,id:x.id,prev:x.prev,after:structuredClone(after)};
+  });
+}
+function restoreSupplementEntries(target,changes){
+  if(!target.supplements)target.supplements={items:[],logs:{}};
+  if(!target.supplements.logs)target.supplements.logs={};
+  let restored=0,skipped=0;
+  for(const change of changes){
+    const logs=target.supplements.logs[change.date];
+    if(!logs||JSON.stringify(logs[change.id])!==JSON.stringify(change.after)){skipped++;continue}
+    if(change.prev)logs[change.id]=structuredClone(change.prev);else delete logs[change.id];
+    if(!Object.keys(logs).length)delete target.supplements.logs[change.date];
+    restored++;
+  }
+  return {restored,skipped};
+}
+const renderMealsAndLibraryPreview=renderChatgptPastePreview;
+renderChatgptPastePreview=function(){
+  renderMealsAndLibraryPreview();
+  const entries=chatgptPatchPreview?.supplementEntries||[];
+  const mealEntries=chatgptPatchPreview?.entries||[];
+  const dayCount=new Set([...mealEntries.map(x=>x.date),...entries.map(x=>x.date)]).size;
+  const mealConflicts=mealEntries.filter(x=>x.conflict).length;
+  const supplementConflicts=entries.filter(x=>x.conflict&&!x.identical).length;
+  chatgptPasteSummary.innerHTML='已完整驗證 <b>'+dayCount+'</b> 天、<b>'+mealEntries.length+'</b> 餐、<b>'+entries.length+'</b> 項補充劑。'+((mealConflicts||supplementConflicts)?'其中有衝突，預設「略過」，可逐項改成覆蓋。':'沒有既有紀錄衝突。')+'<br><span class="paste-ok">尚未寫入任何資料；按「確認匯入」才會正式儲存。</span>';
+  chatgptConflictBulk.hidden=!mealConflicts&&!supplementConflicts;
+  if(!entries.length)return;
+  chatgptPastePreviewList.insertAdjacentHTML('beforeend','<div class="paste-day"><div class="paste-day-title"><span>補充劑</span><span>'+entries.length+' 項</span></div>'+entries.map((x,i)=>{
+    const item=x.snapshot;
+    const status=x.identical?'<div class="paste-ok">既有內容相同，自動略過</div>':x.conflict?'<div class="paste-conflict">已有這一天的同名補充劑紀錄<br><select data-supplement-decision="'+i+'"><option value="skip" '+(x.decision==='skip'?'selected':'')+'>略過，不修改既有紀錄</option><option value="overwrite" '+(x.decision==='overwrite'?'selected':'')+'>覆蓋當日紀錄</option></select></div>':'<div class="paste-ok">新增當日已吃紀錄</div>';
+    const meta=[item.timing,item.ingredients].filter(Boolean).map(esc).join('｜');
+    const nut=supplementNutritionText(item);
+    return '<div class="paste-meal"><div class="paste-meal-name">'+esc(x.date)+'｜'+esc(item.name)+'｜'+esc(item.dose)+'</div>'+(meta?'<div class="paste-meal-meta">'+meta+'</div>':'')+(nut?'<div class="paste-meal-meta">'+esc(nut)+'</div>':'')+(item.note?'<div class="paste-meal-meta">備註：'+esc(item.note)+'</div>':'')+status+'</div>';
+  }).join('')+'</div>');
+  chatgptPastePreviewList.querySelectorAll('[data-supplement-decision]').forEach(el=>el.onchange=()=>{const x=entries[Number(el.dataset.supplementDecision)];if(x)x.decision=el.value});
+};
+const setMealConflictDecision=setChatgptConflictDecision;
+setChatgptConflictDecision=function(value){
+  if(!chatgptPatchPreview)return;
+  (chatgptPatchPreview.supplementEntries||[]).filter(x=>x.conflict&&!x.identical).forEach(x=>x.decision=value);
+  setMealConflictDecision(value);
+};
+
+</script>
+<script>if(window.CHATGPT_PASTE_APP_VERSION!==APP_VERSION||window.NUTRITION_FULL_VERSION!==APP_VERSION||window.SUPPLEMENTS_MODULE_VERSION!==APP_VERSION){console.error("模組版本不一致",window.CHATGPT_PASTE_APP_VERSION,window.NUTRITION_FULL_VERSION,window.SUPPLEMENTS_MODULE_VERSION,APP_VERSION);const b=document.getElementById("openChatgptPaste");if(b){b.disabled=true;b.title="模組版本不一致，請重新整理更新";}setTimeout(()=>alert("猛健錄偵測到程式模組版本不一致。請重新整理頁面後再操作；這次不會寫入任何資料。"),0)}</script>
+</body></html>
